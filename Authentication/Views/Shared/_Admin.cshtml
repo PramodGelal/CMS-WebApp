@@ -6,6 +6,7 @@
         </head>
  <body>
      <header> 
+
      <div class="Banner">
          Admin DashBaord
      </div>
@@ -17,14 +18,17 @@
              <a href=""><li>Staff</li></a>
              <a href="#"><li>Subject</li></a>  
              <a href=""><li>Course</li></a>
-             <a href="#"><li></li></a>  
-             <a href=""><li></li></a>
              <ul>
+            <div class="Auth">
+                <a href="/Account/Login">Login</a>
+               <a href="/Account/Logout">Logout</a>
+
+            </div>
 
      </nav>
 
      </header>
-     <h1>Admin DashBoard </h1>
+     <hr/>
      @RenderBody()
 @await RenderSectionAsync("Scripts", required: false)
      </body>
