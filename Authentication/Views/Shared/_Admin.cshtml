@@ -5,10 +5,29 @@
     <link rel="stylesheet" href="~/css/admin.css"/>
         </head>
  <body>
+     <header> 
+     <div class="Banner">
+         Admin DashBaord
+     </div>
+     <nav>
+         <ul>
+             <a href="#"><li>Home</li></a>  
+             <a href=""><li>Studet Detail</li></a>
+             <a href="#"><li>Teacher Detail</li></a>  
+             <a href=""><li>Staff</li></a>
+             <a href="#"><li>Subject</li></a>  
+             <a href=""><li>Course</li></a>
+             <a href="#"><li></li></a>  
+             <a href=""><li></li></a>
+             <ul>
 
+     </nav>
+
+     </header>
      <h1>Admin DashBoard </h1>
      @RenderBody()
+@await RenderSectionAsync("Scripts", required: false)
      </body>
-
+                                      
 
     </html>
