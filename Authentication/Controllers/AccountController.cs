@@ -101,6 +101,8 @@ namespace Authentication.Controllers
 
             return RedirectToAction("Login");
         }
+
+
          [HttpGet]
     public IActionResult ForgotPassword()
     {
@@ -115,7 +117,6 @@ namespace Authentication.Controllers
 
         var user = await _userManager.FindByEmailAsync(model.Email);
 
-        // Always show same result for security
         if (user == null)
             return View("ForgotPasswordConfirmation");
 
