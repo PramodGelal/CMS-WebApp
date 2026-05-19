@@ -1,43 +1,8 @@
-﻿@model LoginViewModel
-
-
-
-<head>
-    <link rel="stylesheet" href="~/css/Login.css" />
-</head>
-
-@*Login Form *@
-
-<div class="login-wrapper">
-    <div class="login-card">
-        <h2 style="text-align:center; font-size:3rem; ">Login</h2>
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="All" class="text-danger"></div>
-            <div>
-                <label asp-for="Email"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email"></span>
-            </div>
-
-            <div>
-                <label asp-for="Password"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password"></span>
-            </div>
-
-            <button type="submit">Login</button> <br />
-
-            <div class="login-links">
-                <a href="/Account/Register"> Register</a>
- 
-                <a href="/Account/ForgotPassword">Forgot Password</a>
-            </div>
-
-        </form>
-    </div>
-</div>
-
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+﻿@{
+    ViewData["Title"] = "Home Page";
 }
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
