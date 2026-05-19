@@ -1,0 +1,99 @@
+﻿/* Wrapper — centers the card */
+.login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-width: 100vw;
+    background-color: gray;
+}
+
+/* Card container */
+.login-card {
+    background: #ffffff;
+    border: 1px solid #d0d0d0;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 380px;
+}
+
+    .login-card h2 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0 0 1.75rem;
+        color: #111111;
+    }
+
+    /* Form fields */
+    .login-card > div {
+        margin-bottom: 1.25rem;
+    }
+
+    .login-card label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #555555;
+        margin-bottom: 6px;
+        letter-spacing: 0.02em;
+    }
+
+    .login-card .form-control {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0 12px;
+        height: 40px;
+        border: 1px solid #cccccc;
+        border-radius: 8px;
+        font-size: 14px;
+        background: #f9f9f9;
+        color: #111111;
+        outline: none;
+        transition: border-color 0.15s;
+    }
+
+        .login-card .form-control:focus {
+            border-color: #111111;
+            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+        }
+
+    /* Submit button */
+    .login-card button[type="submit"] {
+        width: 100%;
+        height: 40px;
+        margin-top: 0.5rem;
+        background: #111111;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        letter-spacing: 0.02em;
+        transition: opacity 0.15s;
+    }
+
+        .login-card button[type="submit"]:hover {
+            opacity: 0.85;
+        }
+
+/* Links row */
+.login-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+    border-top: 1px solid #e5e5e5;
+    padding-top: 1.25rem;
+}
+
+    .login-links a {
+        font-size: 13px;
+        color: #777777;
+        text-decoration: none;
+        transition: color 0.15s;
+    }
+
+        .login-links a:hover {
+            color: #111111;
+        }
