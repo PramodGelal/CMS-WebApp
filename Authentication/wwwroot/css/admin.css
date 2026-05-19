@@ -1,4 +1,46 @@
+body{
+
+    margin:0px;
+}
 h1{
 
     color:red;
+}
+header{
+
+    display:flex;
+    flex-direction:column;
+
+}
+.Banner{
+    display:flex;
+    justify-content:center;
+   padding:10px;
+    background-color:green;
+    color:white;
+    font-size:20px;
+}
+nav{
+    width:100vh;
+
+}
+hr{
+    width:100vh;
+    
+
+}
+a {
+    text-decoration: none;
+}
+nav ul{
+    margin-left:0px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    list-style: none;
+   
+}
+.Auth a{
+    margin-left:10px;
+    text-decoration:none;
 }
