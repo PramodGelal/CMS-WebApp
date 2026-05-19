@@ -1,37 +1,49 @@
 <!DOCTYPE html>
-<html>
-    <head>
-     
-    <link rel="stylesheet" href="~/css/admin.css"/>
-        </head>
- <body>
-     <header> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
 
-     <div class="Banner">
-         Admin DashBaord
-     </div>
-     <nav>
-         <ul>
-             <a href="#"><li>Home</li></a>  
-             <a href=""><li>Studet Detail</li></a>
-             <a href="#"><li>Teacher Detail</li></a>  
-             <a href=""><li>Staff</li></a>
-             <a href="#"><li>Subject</li></a>  
-             <a href=""><li>Course</li></a>
-             <ul>
-            <div class="Auth">
-                <a href="/Account/Login">Login</a>
-               <a href="/Account/Logout">Logout</a>
+    <link rel="stylesheet" href="~/css/admin.css" />
+</head>
 
+<body>
+
+    <header class="header">
+
+        <div class="banner">
+            <h2>Admin Dashboard</h2>
+        </div>
+
+        <nav class="navbar">
+
+            <div class="logo">
+                <h3>College ERP</h3>
             </div>
 
-     </nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Student Detail</a></li>
+                <li><a href="#">Teacher Detail</a></li>
+                <li><a href="#">Staff</a></li>
+                <li><a href="#">Subject</a></li>
+                <li><a href="#">Course</a></li>
+            </ul>
 
-     </header>
-     <hr/>
-     @RenderBody()
-@await RenderSectionAsync("Scripts", required: false)
-     </body>
-                                      
+            <div class="auth">
+                <a href="/Account/Logout" class="logout-btn">Logout</a>
+            </div>
 
-    </html>
+        </nav>
+
+    </header>
+
+    <main class="main-content">
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
