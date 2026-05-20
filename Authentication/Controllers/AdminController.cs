@@ -27,6 +27,8 @@ namespace Authentication.Controllers
         }
 
         [HttpGet]
+
+        //For Students Data
         public IActionResult StudentData()
         {
             return View();
