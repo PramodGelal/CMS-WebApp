@@ -6,10 +6,10 @@ namespace Authentication.Models
     {
         [Key]
         public int Id { get; set; }
-        public required string Name { get; set; }   
-
+        public required string Name { get; set; }
+        [Required]
         public int CourseId { get; set; }
-        public Course Course { get; set; }
+        public Course? Course { get; set; }
 
         public List<Subject> Subjects { get; set; }=new List<Subject>();
     }
