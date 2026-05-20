@@ -1,0 +1,16 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Authentication.Models
+{
+    public class Semester
+    {
+        [Key]
+        public int Id { get; set; }
+        public required string Name { get; set; }   
+
+        public int CourseId { get; set; }
+        public Course Course { get; set; }
+
+        public List<Subject> Subjects { get; set; }=new List<Subject>();
+    }
+}
