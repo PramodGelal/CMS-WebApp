@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using Authentication.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,6 +10,19 @@ namespace Authentication.Controllers
     {
         public IActionResult Index()
         {
+            return View();
+        }
+        [HttpGet]
+        public IActionResult CreateCourse() {  
+            return View(); }
+        [HttpPost]
+        public IActionResult CreateCourse(Course course)
+        {
+
+            if (ModelState.IsValid) {
+                return RedirectToPage("index");
+            
+            }
             return View();
         }
     }

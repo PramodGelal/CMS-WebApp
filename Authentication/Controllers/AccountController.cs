@@ -70,7 +70,6 @@ namespace Authentication.Controllers
         {
             return View();
         }
-
         [HttpPost]
         public async Task<IActionResult> Login(LoginViewModel model)
         {
@@ -83,7 +82,19 @@ namespace Authentication.Controllers
                     false);
 
                 if (result.Succeeded)
-                { 
+                {
+                    var user = await _userManager.FindByEmailAsync(model.Email);
+
+                    if (await _userManager.IsInRoleAsync(user, "Admin"))
+                    {
+                        return RedirectToAction("Index", "Admin");
+                    }
+                    else if (await _userManager.IsInRoleAsync(user, "User"))
+                    {
+                        return RedirectToAction("Index", "Home");
+                    }
+
+                    // Default redirect
                     return RedirectToAction("Index", "Home");
                 }
 
@@ -92,7 +103,6 @@ namespace Authentication.Controllers
 
             return View(model);
         }
-
         // ================= LOGOUT =================
 
         public async Task<IActionResult> Logout()
