@@ -1,0 +1,27 @@
+﻿html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* hides main page scrollbar */
+}
+
+.page-wrapper {
+    height: 100vh;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory; /* enables vertical snap */
+    scroll-behavior: smooth;
+    /* hide scrollbar */
+    scrollbar-width: none; /* Firefox */
+}
+
+    .page-wrapper::-webkit-scrollbar {
+        display: none; /* Chrome, Safari */
+    }
+
+    .page-wrapper section {
+        height: 100vh; /* each section = one full page */
+        scroll-snap-align: start;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
