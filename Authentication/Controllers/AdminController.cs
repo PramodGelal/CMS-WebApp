@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
-    public class Admin : Controller
+    public class AdminController : Controller
     {
         public IActionResult Index()
         {
