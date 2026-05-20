@@ -16,9 +16,9 @@ namespace Authentication.Models
         public int CourseId { get; set; }
         public Course Course { get; set; }
 
-        public List<Enrollment> Enrollments { get; set; }
-        public List<Attendance> Attendances { get; set; }
-        public List<Result> Results { get; set; }
+        public List<Enrollment> Enrollments { get; set; }=new List<Enrollment>();
+        public List<Attendance> Attendances { get; set; }= new List<Attendance>();
+        public List<Result> Results { get; set; } = new List<Result>();
 
     }
 }

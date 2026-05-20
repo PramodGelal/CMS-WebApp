@@ -5,7 +5,7 @@ using System.Diagnostics;
 
 namespace Authentication.Controllers
 {
-    [Authorize(Roles = "User,Admin")]
+    [Authorize(Roles = "User")]
     public class HomeController : Controller
     {
         public IActionResult Index()
