@@ -178,6 +178,10 @@ namespace Authentication.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<int>("GuardianId")
                         .HasColumnType("integer");
 

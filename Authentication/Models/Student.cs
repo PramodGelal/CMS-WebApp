@@ -14,6 +14,9 @@ namespace Authentication.Models
         public int GuardianId { get; set; }
         public Guardian guardian { get; set; }
         public int CourseId { get; set; }
+        [EmailAddress]
+        [Required]
+        public string Email { get; set; }
         public Course Course { get; set; }
 
         public List<Enrollment> Enrollments { get; set; }=new List<Enrollment>();
