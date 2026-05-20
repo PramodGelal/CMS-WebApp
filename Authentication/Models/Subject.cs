@@ -14,6 +14,6 @@ namespace Authentication.Models
         public int TeacherId { get; set; }
         public Teacher Teacher { get; set; }
 
-        public List<Enrollment> Enrollments { get; set; }
+        public List<Enrollment> Enrollments { get; set; }=new List<Enrollment>();
     }
 }
