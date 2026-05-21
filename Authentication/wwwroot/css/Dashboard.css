@@ -37,7 +37,7 @@
 
 
 .table1 {
-    margin-top: -15rem;
+    margin: auto;
     padding: 20px;
 }
 
@@ -91,7 +91,7 @@
 /*For Admission Form*/
 
 .form-container {
-    margin-top: -15rem;
+    margin: auto;
     max-width: 900px;
     padding: 20px;
 }

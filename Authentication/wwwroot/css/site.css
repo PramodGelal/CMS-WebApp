@@ -29,3 +29,101 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/*Added by Bigyan*/
+body {
+}
+
+/* ─── TABLE (was .table1) ─── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: auto;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+thead {
+    background: #1976d2;
+    color: white;
+}
+
+th {
+    padding: 14px;
+    text-align: center;
+    font-weight: 600;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    color: black;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr {
+    transition: all 0.2s ease;
+}
+
+    tbody tr:hover {
+        background: #f1f7ff;
+        transform: scale(1.01);
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+/* ─── FORM (was .form-container + form) ─── */
+form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+    margin: auto;
+    max-width: 900px;
+    padding: 20px;
+}
+
+
+/* ─── INPUTS (unchanged, already element-based) ─── */
+input, select {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+    input:focus, select:focus {
+        border-color: #1976d2;
+        box-shadow: 0 0 5px rgba(25, 118, 210, 0.3);
+    }
+
+
+/* ─── BUTTON (unchanged, already element-based) ─── */
+button {
+    padding: 12px;
+    background: #1976d2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+    button:hover {
+        background: #125aa0;
+        transform: translateY(-2px);
+    }
