@@ -18,6 +18,8 @@ namespace Authentication.Data
         public DbSet<Semester> Semesters { get; set; }
         public DbSet<Subject> Subjects { get; set; }
         public DbSet<Teacher> Teachers { get; set; }
+
+        public DbSet<Staff> Staffs { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Result> Results { get; set; }

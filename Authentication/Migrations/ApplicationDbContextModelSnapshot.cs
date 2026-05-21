@@ -48,7 +48,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Attendances", (string)null);
+                    b.ToTable("Attendances");
                 });
 
             modelBuilder.Entity("Authentication.Models.Course", b =>
@@ -66,7 +66,7 @@ namespace Authentication.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Courses", (string)null);
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("Authentication.Models.Enrollment", b =>
@@ -92,7 +92,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Enrollments", (string)null);
+                    b.ToTable("Enrollments");
                 });
 
             modelBuilder.Entity("Authentication.Models.Guardian", b =>
@@ -111,9 +111,12 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Relation")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
-                    b.ToTable("Guardians", (string)null);
+                    b.ToTable("Guardians");
                 });
 
             modelBuilder.Entity("Authentication.Models.Result", b =>
@@ -142,7 +145,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Results", (string)null);
+                    b.ToTable("Results");
                 });
 
             modelBuilder.Entity("Authentication.Models.Semester", b =>
@@ -164,7 +167,27 @@ namespace Authentication.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("Semesters", (string)null);
+                    b.ToTable("Semesters");
+                });
+
+            modelBuilder.Entity("Authentication.Models.Staff", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>
@@ -200,7 +223,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("GuardianId");
 
-                    b.ToTable("Students", (string)null);
+                    b.ToTable("Students");
                 });
 
             modelBuilder.Entity("Authentication.Models.Subject", b =>
@@ -228,7 +251,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("TeacherId");
 
-                    b.ToTable("Subjects", (string)null);
+                    b.ToTable("Subjects");
                 });
 
             modelBuilder.Entity("Authentication.Models.Teacher", b =>
@@ -250,7 +273,7 @@ namespace Authentication.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teachers", (string)null);
+                    b.ToTable("Teachers");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

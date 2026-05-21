@@ -3,12 +3,15 @@ using Authentication.Models;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
     {
+
+        //Dependency Injection 
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db)
@@ -71,8 +74,14 @@ namespace Authentication.Controllers
 
             model.Courses = _db.Courses.ToList();
             return View(model);
-        }
+         }
 
+        /*--------------------------------------------------------------------------*/
+        public async Task<IActionResult> StaffData()
+        {
+            var staff = await _db.Staffs.ToListAsync();
+            return View(staff);
+        }
 
         /*-----------------------------------------------------------------------*/
         //For Students Data
@@ -83,6 +92,7 @@ namespace Authentication.Controllers
         {
             return View();
         }
+
         [HttpGet]
         public IActionResult AddTeacher()
         {

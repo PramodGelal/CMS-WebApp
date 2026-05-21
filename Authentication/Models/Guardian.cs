@@ -13,5 +13,7 @@ namespace Authentication.Models
         [RegularExpression(@"^(\+977)?[9]\d{9}$",
       ErrorMessage = "Invalid phone number format")]
         public required string Pnone { get; set; }
+
+        public string? Relation { get; set; }
     }
 }
