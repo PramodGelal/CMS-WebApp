@@ -34,6 +34,8 @@ namespace Authentication.Controllers
         {
             if (ModelState.IsValid)
             {
+
+
                 _db.Courses.Add(course);
                 _db.SaveChanges();
 
@@ -54,7 +56,7 @@ namespace Authentication.Controllers
         [HttpPost]
         public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
 
                 var course = new Course
@@ -71,7 +73,11 @@ namespace Authentication.Controllers
                 _db.Courses.Add(course);
                 _db.SaveChanges();
 
-                return RedirectToAction("Index");
+            // check duplicate course
+            if (_db.Courses.Any(c => c.Name == model.CourseName))
+            {
+                ModelState.AddModelError("CourseName", "Course name already exists.");
+                return View(model);
             }
 
             return View(model);
