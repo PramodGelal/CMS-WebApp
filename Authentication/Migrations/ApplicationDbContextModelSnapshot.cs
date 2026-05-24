@@ -48,7 +48,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Attendances");
+                    b.ToTable("Attendances", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Course", b =>
@@ -66,7 +66,7 @@ namespace Authentication.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Courses");
+                    b.ToTable("Courses", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Enrollment", b =>
@@ -92,7 +92,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Enrollments");
+                    b.ToTable("Enrollments", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Guardian", b =>
@@ -116,7 +116,7 @@ namespace Authentication.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Guardians");
+                    b.ToTable("Guardians", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Result", b =>
@@ -145,7 +145,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("SubjectId");
 
-                    b.ToTable("Results");
+                    b.ToTable("Results", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Semester", b =>
@@ -167,7 +167,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("CourseId");
 
-                    b.ToTable("Semesters");
+                    b.ToTable("Semesters", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Staff", b =>
@@ -223,7 +223,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("GuardianId");
 
-                    b.ToTable("Students");
+                    b.ToTable("Students", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Subject", b =>
@@ -251,7 +251,7 @@ namespace Authentication.Migrations
 
                     b.HasIndex("TeacherId");
 
-                    b.ToTable("Subjects");
+                    b.ToTable("Subjects", (string)null);
                 });
 
             modelBuilder.Entity("Authentication.Models.Teacher", b =>
@@ -273,7 +273,7 @@ namespace Authentication.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Teachers");
+                    b.ToTable("Teachers", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

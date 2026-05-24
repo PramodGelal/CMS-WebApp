@@ -11,7 +11,6 @@ namespace Authentication.Controllers
     public class AdminController : Controller
     {
 
-        //Dependency Injection 
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db)
@@ -38,6 +37,7 @@ namespace Authentication.Controllers
             {
                 _db.Courses.Add(course);
                 _db.SaveChanges();
+
 
                 return RedirectToAction("Index");
             }
@@ -104,9 +104,42 @@ namespace Authentication.Controllers
             if (ModelState.IsValid) { 
             
          await   _db.Teachers.AddAsync(teacher);
+
                 return RedirectToAction("Index");
             }
-            return View();
+
+            return View(course);
+        }
+
+        // CREATE SEMESTER
+        [HttpGet]
+        public IActionResult CreateSemester()
+        {
+            var model = new SemesterViewModel
+            {
+                Semester = new Semester
+                {
+                    Name = ""
+                },
+                Courses = _db.Courses.ToList()
+            };
+
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult CreateSemester(SemesterViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Semesters.Add(model.Semester);
+                _db.SaveChanges();
+
+                return RedirectToAction("Index");
+            }
+
+            model.Courses = _db.Courses.ToList();
+            return View(model);
         }
 
         [HttpGet]
@@ -119,6 +152,22 @@ namespace Authentication.Controllers
 
             
 
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult AddTeacher()
+        {
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> AddTeacher(Teacher teacher)
+        {
+            if (ModelState.IsValid) { 
+            
+         await   _db.Teachers.AddAsync(teacher);
+                return RedirectToAction("Index");
+            }
             return View();
         }
 
