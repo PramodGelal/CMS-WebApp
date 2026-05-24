@@ -99,8 +99,6 @@ namespace Authentication.Controllers
 
             ViewBag.Course = course;
 
-            
-
             return View();
         }
 

@@ -31,7 +31,20 @@ body {
 }
 
 /*Added by Bigyan*/
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #f8f9fa;
+}
+
 body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 /* ─── TABLE (was .table1) ─── */
