@@ -47,32 +47,38 @@ namespace Authentication.Controllers
 
         // CREATE SEMESTER
         [HttpGet]
-        public IActionResult CreateSemester()
+        public IActionResult CreateCourseAndSemester()
         {
-            var model = new SemesterViewModel
-            {
-                Semester = new Semester
-                {
-                    Name = ""
-                },
-                Courses = _db.Courses.ToList()
-            };
+         
 
-            return View(model);
+            return View();
         }
 
         [HttpPost]
-        public IActionResult CreateSemester(SemesterViewModel model)
+        public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
             if (ModelState.IsValid)
             {
-                _db.Semesters.Add(model.Semester);
+
+                var course = new Course
+                {
+                    Name = model.CourseName,
+                    Semesters = model.SemesterName.Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => new Semester
+            {
+                Name = x
+            }).ToList()
+
+
+                };
+                _db.Courses.Add(course);
                 _db.SaveChanges();
+
+
 
                 return RedirectToAction("Index");
             }
 
-            model.Courses = _db.Courses.ToList();
             return View(model);
          }
 
