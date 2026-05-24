@@ -1,0 +1,36 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<head>
+
+    <link rel="stylesheet" href="~/css/Sections.css">
+    <link rel="stylesheet" href="~/css/Dashboard.css">
+    <h1> Staff Data</h1>
+</head>
+
+<body>
+    <div class="table1" style="margin:auto">
+    <table border="1" style="width: 100%; border-collapse: collapse; text-align: center;">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var staff in Model)
+            {
+                <tr>
+                    <td>@staff.Id</td>
+                    <td>@staff.Name</td>
+                    <td>@staff.Role</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>
+
+</body>

@@ -111,6 +111,9 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Relation")
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.ToTable("Guardians", (string)null);
@@ -165,6 +168,26 @@ namespace Authentication.Migrations
                     b.HasIndex("CourseId");
 
                     b.ToTable("Semesters", (string)null);
+                });
+
+            modelBuilder.Entity("Authentication.Models.Staff", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Role")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>

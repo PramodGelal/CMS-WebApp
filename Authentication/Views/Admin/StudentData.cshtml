@@ -3,5 +3,127 @@
 *@
 @{
 }
+<head>
+        <link rel="stylesheet" href="~/css/Sections.css">
+        <link rel="stylesheet" href="~/css/Dashboard.css">
+</head>
 
-<h1>Student Data</h1>
+<div class="page-wrapper">
+@*--------------------------------*@
+@*Dashboard*@
+<section>
+    @*Mother Div*@
+<div class="mother-div">
+
+    <div class="card">
+           <h1>Stat Card</h1>
+    </div>
+
+    <div class="card">
+           <h1>Bar Chart</h1>
+    </div>
+
+    <div class="card">
+           <h1>Pie Chart</h1>
+    </div>
+
+    <div class="card">
+            <h1>Line Graph</h1>
+    </div>
+</div>
+
+</section>
+@*-------------------------------------*@
+@*Student Table*@
+    <section>
+    <div class="table1" style="padding: 20px; margin-top:1rem;">
+            <h1>Student Table</h1>
+            <table border="1" style="width: 100%; border-collapse: collapse; text-align: center;">
+            <thead style="background: blue; color: white;">
+                <tr>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Contact</th>
+                    <th>DOB</th>
+                    <th>Course ID</th>
+                    <th>Department</th>
+                    <th>Parents ID</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (int i = 1; i <= 5; i++)
+                {
+                    <tr>
+                        <td>John @i</td>
+                        <td>Kathmandu</td>
+                        <td>980000000@i</td>
+                        <td>2000-01-0@i</td>
+                        <td>CSE-10@i</td>
+                        <td>Computer Science</td>
+                        <td>P-10@i</td>
+                        <td>
+                            <button>Edit</button>
+                            <button>Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@*-------------------------------------*@
+@*Admission Form*@
+<section>
+    <div class="form-container">
+
+        <form>
+
+            <!-- Student Info -->
+            <div class="form-section">
+                   
+                <h2>Student Details</h2>
+
+                <input type="text" placeholder="Name *" required>
+
+                <input type="text" placeholder="Address *" required>
+
+                <input type="tel" placeholder="Contact *" required>
+
+                <label>DOB</label>
+                <input type="date">
+
+                <select required>
+                    <option value="">Select Course *</option>
+                    <option>CSE</option>
+                    <option>IT</option>
+                    <option>ECE</option>
+                    <option>Management</option>
+                </select>
+            </div>
+
+            <!-- Guardian Info -->
+            <div class="form-section">
+                <h2>Guardian Details</h2>
+
+                <input type="text" placeholder="Guardian Name *" required>
+
+                <input type="tel" placeholder="Guardian Contact *" required>
+
+                <input type="text" placeholder="Relation *" required>
+            </div>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+</section>
+@*-----------------------------------
+
+
+--*@
+
+</div>
