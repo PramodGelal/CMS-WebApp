@@ -108,5 +108,22 @@ namespace Authentication.Controllers
             }
             return View();
         }
+
+        [HttpGet]
+        public IActionResult AddSubject()
+        {
+
+            var course = _db.Courses.Include(c=>c.Semesters).ToList();
+
+            ViewBag.Course = course;
+
+            
+
+            return View();
+        }
+
+
+
+
     }
 }
