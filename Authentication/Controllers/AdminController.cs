@@ -9,8 +9,7 @@ namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
-    {
-
+    {   
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db)
@@ -49,8 +48,6 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
         {
-         
-
             return View();
         }
 
@@ -73,8 +70,6 @@ namespace Authentication.Controllers
                 };
                 _db.Courses.Add(course);
                 _db.SaveChanges();
-
-
 
                 return RedirectToAction("Index");
             }

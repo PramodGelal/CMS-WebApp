@@ -17,3 +17,7 @@ window.onload = () => {
     const saved = localStorage.getItem('theme');
     if (saved) document.documentElement.setAttribute('data-theme', saved);
 };
+
+
+// Add a special class to navbar only on admin page
+document.querySelector('.navbar').classList.add('admin-navbar');
