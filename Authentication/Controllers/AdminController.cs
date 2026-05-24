@@ -50,11 +50,10 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
         {
-<<<<<<< HEAD
-=======
+
             ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
 
->>>>>>> pramod
+
             return View();
         }
 
@@ -67,19 +66,6 @@ namespace Authentication.Controllers
 
             }
 
-                var course = new Course
-                {
-                    Name = model.CourseName,
-                    Semesters = model.SemesterName.Where(x => !string.IsNullOrWhiteSpace(x))
-            .Select(x => new Semester
-            {
-                Name = x
-            }).ToList()
-
-
-                };
-                _db.Courses.Add(course);
-                _db.SaveChanges();
 
             // check duplicate course
             if (_db.Courses.Any(c => c.Name == model.CourseName))
@@ -89,10 +75,7 @@ namespace Authentication.Controllers
             }
        
 
-<<<<<<< HEAD
-            return View(model);
-         }
-=======
+       
              var course = new Course
             {
                 Name = model.CourseName,
@@ -111,16 +94,13 @@ namespace Authentication.Controllers
 
             return RedirectToAction("Index");
         }
->>>>>>> pramod
 
-        /*--------------------------------------------------------------------------*/
         public async Task<IActionResult> StaffData()
         {
             var staff = await _db.Staffs.ToListAsync();
             return View(staff);
         }
 
-        /*-----------------------------------------------------------------------*/
         //For Students Data
         [HttpGet]
         public IActionResult StudentData()
@@ -154,6 +134,8 @@ namespace Authentication.Controllers
             }
             return View();
         }
+        
+
 
 
 

@@ -11,9 +11,6 @@ namespace Authentication.Models
         public int SemesterId { get; set; }
         public Semester Semester { get; set; }
 
-        public int TeacherId { get; set; }
-        public Teacher Teacher { get; set; }
-
-        public List<Enrollment> Enrollments { get; set; }=new List<Enrollment>();
+        public List<Teacher> Teachers { get; set; }=new List<Teacher>();
     }
 }
