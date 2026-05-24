@@ -1,0 +1,166 @@
+﻿@model CourseSemesterViewModel
+
+@{
+    ViewData["Title"] = "Create Course & Semesters";
+}
+
+<style>
+    body {
+        background: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .card-box {
+        max-width: 650px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 14px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-align: center;
+        color: #333;
+    }
+
+    label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+        color: #444;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        input:focus {
+            border-color: #4a90e2;
+            box-shadow: 0 0 4px rgba(74,144,226,0.3);
+        }
+
+    hr {
+        margin: 20px 0;
+        border: none;
+        border-top: 1px solid #eee;
+    }
+
+    .section-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #222;
+    }
+
+    .semester-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 10px;
+        align-items: center;
+    }
+
+        .semester-box input {
+            flex: 1;
+        }
+
+    .btn {
+        border: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-add {
+        background: #28a745;
+        color: white;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+        .btn-add:hover {
+            background: #218838;
+        }
+
+    .btn-remove {
+        background: #dc3545;
+        color: white;
+        padding: 8px 12px;
+    }
+
+        .btn-remove:hover {
+            background: #c82333;
+        }
+
+    .btn-save {
+        background: #007bff;
+        color: white;
+        margin-top: 20px;
+        width: 100%;
+    }
+
+        .btn-save:hover {
+            background: #0069d9;
+        }
+</style>
+
+<div class="card-box">
+
+    <div class="title"> Create Course & Semesters</div>
+
+    <form asp-action="CreateCourseAndSemester" method="post">
+
+        <!-- Course Name -->
+        <label>Course Name</label>
+        <input asp-for="CourseName" placeholder="Enter course name" />
+        <div class="section-title">Semesters</div>
+
+        <div id="semesterContainer">
+            <div class="semester-box">
+                <input name="SemesterName" placeholder="Enter semester name" />
+                <button type="button" class="btn btn-remove" onclick="removeSemester(this)">X</button>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-add" onclick="addSemester()">
+            + Add Semester
+        </button>
+
+        <button type="submit" class="btn btn-save">
+            Save Course
+        </button>
+
+    </form>
+</div>
+
+<script>
+    function addSemester() {
+        var container = document.getElementById("semesterContainer");
+
+        var div = document.createElement("div");
+        div.classList.add("semester-box");
+
+        div.innerHTML = `
+            <label>SemesterName </label>
+            <input name="SemesterName" placeholder="Enter semester name" />
+            <button type="button" class="btn btn-remove" onclick="removeSemester(this)">X</button>
+        `;
+
+        container.appendChild(div);
+    }
+
+    function removeSemester(btn) {
+        btn.parentElement.remove();
+    }
+</script>

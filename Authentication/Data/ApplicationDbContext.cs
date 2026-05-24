@@ -113,6 +113,14 @@ namespace Authentication.Data
                 .IsRequired()
                 .HasMaxLength(100);
 
+            modelBuilder.Entity<Course>()
+        .HasIndex(c => c.Name)
+        .IsUnique();
+
+            modelBuilder.Entity<Semester>()
+       .HasIndex(s => new { s.CourseId, s.Name })
+       .IsUnique();
+
             modelBuilder.Entity<Subject>()
                 .Property(s => s.Name)
                 .IsRequired()
