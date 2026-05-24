@@ -5,6 +5,6 @@ namespace Authentication.ViewModels
     public class CourseSemesterViewModel
     {
         public string CourseName { get; set; }
-        public List<string> SemesterName { get; set; }
+        public List<string> SemesterNames { get; set; }
     }
 }

@@ -35,6 +35,8 @@ namespace Authentication.Controllers
         {
             if (ModelState.IsValid)
             {
+
+
                 _db.Courses.Add(course);
                 _db.SaveChanges();
 
@@ -57,30 +59,36 @@ namespace Authentication.Controllers
         [HttpPost]
         public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-
-                var course = new Course
-                {
-                    Name = model.CourseName,
-                    Semesters = model.SemesterName.Where(x => !string.IsNullOrWhiteSpace(x))
-            .Select(x => new Semester
-            {
-                Name = x
-            }).ToList()
-
-
-                };
-                _db.Courses.Add(course);
-                _db.SaveChanges();
-
-
-
-                return RedirectToAction("Index");
+                return View(model);
             }
 
-            return View(model);
-         }
+            // check duplicate course
+            if (_db.Courses.Any(c => c.Name == model.CourseName))
+            {
+                ModelState.AddModelError("CourseName", "Course name already exists.");
+                return View(model);
+            }
+
+            var course = new Course
+            {
+                Name = model.CourseName,
+
+                Semesters = model.SemesterNames?
+                    .Where(x => !string.IsNullOrWhiteSpace(x))
+                    .Select(x => new Semester
+                    {
+                        Name = x
+                    })
+                    .ToList()
+            };
+
+            _db.Courses.Add(course);
+            _db.SaveChanges();
+
+            return RedirectToAction("Index");
+        }
 
         /*--------------------------------------------------------------------------*/
         public async Task<IActionResult> StaffData()

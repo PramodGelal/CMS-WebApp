@@ -4,163 +4,226 @@
     ViewData["Title"] = "Create Course & Semesters";
 }
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
 <style>
-    body {
-        background: #f4f6f9;
-        font-family: Arial, sans-serif;
+    /* ONLY CONTENT STYLING (no html/body override) */
+
+    .page-wrapper {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        align-items: flex-start;
     }
 
-    .card-box {
-        max-width: 650px;
-        margin: 40px auto;
+    /* LEFT FORM */
+    .card {
+        flex: 1;
         background: #fff;
-        padding: 25px;
-        border-radius: 14px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        min-height:75vh;
     }
 
+    /* RIGHT PANEL */
+    .infoCourse {
+        width: 360px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        max-height: 80vh;
+    }
+
+    .coursecontainer {
+        overflow-y: auto;
+        margin-top: 10px;
+    }
+
+    /* TITLE */
     .title {
-        font-size: 22px;
+        font-size: 18px;
         font-weight: 700;
-        margin-bottom: 20px;
+        margin-bottom: 15px;
+        color: #1e2a3e;
         text-align: center;
-        color: #333;
+    }
+
+    /* FORM */
+    .form-group {
+        margin-bottom: 14px;
     }
 
     label {
         font-weight: 600;
-        margin-top: 10px;
+        font-size: 13px;
         display: block;
-        color: #444;
+        margin-bottom: 5px;
     }
 
     input {
         width: 100%;
-        padding: 10px 12px;
-        margin-top: 6px;
+        padding: 10px;
+        border-radius: 10px;
         border: 1px solid #ddd;
-        border-radius: 8px;
         outline: none;
-        transition: 0.2s;
     }
 
         input:focus {
-            border-color: #4a90e2;
-            box-shadow: 0 0 4px rgba(74,144,226,0.3);
+            border-color: #3b82f6;
         }
 
-    hr {
-        margin: 20px 0;
+    /* BUTTON */
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 999px;
         border: none;
-        border-top: 1px solid #eee;
+        background: linear-gradient(135deg,#2563eb,#1e40af);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
     }
 
-    .section-title {
-        font-size: 16px;
+    /* SEMESTERS */
+    #semesterContainer {
+        margin-top: 10px;
+        background: #f8fafc;
+        padding: 10px;
+        border-radius: 12px;
+    }
+
+    /* COURSE DROPDOWN */
+    .course-item {
+        border: 1px solid #eee;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        overflow: hidden;
+    }
+
+    .course-header {
+        padding: 10px;
+        background: #f8fafc;
+        cursor: pointer;
         font-weight: 600;
-        margin-bottom: 10px;
-        color: #222;
-    }
-
-    .semester-box {
         display: flex;
-        gap: 10px;
-        margin-bottom: 10px;
+        justify-content: space-between;
         align-items: center;
     }
 
-        .semester-box input {
-            flex: 1;
-        }
-
-    .btn {
-        border: none;
-        padding: 10px 14px;
-        border-radius: 8px;
-        cursor: pointer;
-        font-weight: 600;
-        transition: 0.2s;
+    .semester-list {
+        display: none;
+        padding: 10px;
     }
 
-    .btn-add {
-        background: #28a745;
-        color: white;
-        margin-top: 10px;
-        width: 100%;
+    .semester {
+        padding: 6px;
+        background: #f1f5f9;
+        margin-bottom: 5px;
+        border-radius: 6px;
+        font-size: 13px;
     }
 
-        .btn-add:hover {
-            background: #218838;
+    /* RESPONSIVE */
+    @@media(max-width: 900px) {
+        .page-wrapper {
+            flex-direction: column;
         }
 
-    .btn-remove {
-        background: #dc3545;
-        color: white;
-        padding: 8px 12px;
+        .infoCourse {
+            width: 100%;
+        }
     }
 
-        .btn-remove:hover {
-            background: #c82333;
-        }
-
-    .btn-save {
-        background: #007bff;
-        color: white;
-        margin-top: 20px;
-        width: 100%;
-    }
-
-        .btn-save:hover {
-            background: #0069d9;
-        }
 </style>
 
-<div class="card-box">
+<div class="page-wrapper">
 
-    <div class="title"> Create Course & Semesters</div>
+    <!-- LEFT -->
+    <div class="card">
 
-    <form asp-action="CreateCourseAndSemester" method="post">
-
-        <!-- Course Name -->
-        <label>Course Name</label>
-        <input asp-for="CourseName" placeholder="Enter course name" />
-        <div class="section-title">Semesters</div>
-
-        <div id="semesterContainer">
-            <div class="semester-box">
-                <input name="SemesterName" placeholder="Enter semester name" />
-                <button type="button" class="btn btn-remove" onclick="removeSemester(this)">X</button>
-            </div>
+        <div class="title">
+            <i class="fa fa-book"></i> Create Course
         </div>
 
-        <button type="button" class="btn btn-add" onclick="addSemester()">
-            + Add Semester
-        </button>
+        <form asp-action="CreateCourseAndSemester" method="post">
 
-        <button type="submit" class="btn btn-save">
-            Save Course
-        </button>
+            <div class="form-group">
+                <label>Course Name</label>
+                <input asp-for="CourseName" placeholder="Enter course name" />
+            </div>
 
-    </form>
+            <div class="form-group">
+                <label>Number of Semesters</label>
+                <input id="semCount" type="number" min="1" />
+            </div>
+
+            <div id="semesterContainer"></div>
+
+            <button type="submit" class="btn">Save Course</button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="infoCourse">
+
+        <div class="title">Existing Courses</div>
+
+        <div class="coursecontainer">
+
+            @foreach (var course in ViewBag.Course)
+            {
+                <div class="course-item">
+
+                    <div class="course-header" onclick="toggle(this)">
+                        <span>@course.Name</span>
+                        <i class="fa fa-chevron-down"></i>
+                    </div>
+
+                    <div class="semester-list">
+                        @foreach (var sem in course.Semesters)
+                        {
+                            <div class="semester">@sem.Name</div>
+                        }
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
 </div>
 
 <script>
-    function addSemester() {
-        var container = document.getElementById("semesterContainer");
+    document.getElementById("semCount").addEventListener("input", function () {
 
-        var div = document.createElement("div");
-        div.classList.add("semester-box");
+        let count = parseInt(this.value);
+        let container = document.getElementById("semesterContainer");
 
-        div.innerHTML = `
-            <label>SemesterName </label>
-            <input name="SemesterName" placeholder="Enter semester name" />
-            <button type="button" class="btn btn-remove" onclick="removeSemester(this)">X</button>
-        `;
+        container.innerHTML = "";
 
-        container.appendChild(div);
+        if (!count || count <= 0) return;
+
+        for (let i = 1; i <= count; i++) {
+            container.innerHTML += `
+                <div class="form-group">
+                    <input name="SemesterNames" value="Semester ${i}" readonly />
+                </div>
+            `;
+        }
+    });
+
+    function toggle(el) {
+        let box = el.nextElementSibling;
+        box.style.display = box.style.display === "block" ? "none" : "block";
     }
 
-    function removeSemester(btn) {
-        btn.parentElement.remove();
-    }
+    document.getElementById("semCount").addEventListener("wheel", e => e.preventDefault());
 </script>
