@@ -91,14 +91,12 @@ namespace Authentication.Controllers
             return RedirectToAction("Index");
         }
 
-        /*--------------------------------------------------------------------------*/
         public async Task<IActionResult> StaffData()
         {
             var staff = await _db.Staffs.ToListAsync();
             return View(staff);
         }
 
-        /*-----------------------------------------------------------------------*/
         //For Students Data
         [HttpGet]
         public IActionResult StudentData()
@@ -134,6 +132,9 @@ namespace Authentication.Controllers
             }
             return View();
         }
+        [HttpGet]
+        
+
 
 
 
