@@ -51,7 +51,7 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
         {
-         
+            ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
 
             return View();
         }
@@ -70,8 +70,9 @@ namespace Authentication.Controllers
                 ModelState.AddModelError("CourseName", "Course name already exists.");
                 return View(model);
             }
+       
 
-            var course = new Course
+             var course = new Course
             {
                 Name = model.CourseName,
 
