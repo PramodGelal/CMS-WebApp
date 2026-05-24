@@ -31,7 +31,21 @@ body {
 }
 
 /*Added by Bigyan*/
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #212529;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #f8f9fa;
+}
+
+
 body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 /* ─── TABLE (was .table1) ─── */
@@ -126,4 +140,31 @@ button {
     button:hover {
         background: #125aa0;
         transform: translateY(-2px);
+    }
+
+
+[data-theme="dark"] .navbar {
+    background-color: black ;
+    border-bottom: 1px solid #444;
+}
+.admin-navbar {
+    background-color: white;
+}
+
+[data-theme="dark"] .admin-navbar {
+    background-color: black !important;
+ 
+}
+.admin-navbar .nav-links a {
+    color: black;
+}
+
+[data-theme="dark"] .admin-navbar .nav-links a {
+    color: white ;
+}
+
+    .admin-navbar .nav-links a:hover {
+        color: #cccccc ;
+        font-size: 1.1rem !important;
+        transition: font-size 0.2s ease;
     }

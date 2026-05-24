@@ -23,20 +23,16 @@
                 <h3>CMS</h3>
             </div>
 
-            <ul class="nav-links">
-                <li><a href="#">Home</a></li>
-                <li><a asp-controller="Admin" asp-action="StudentData"> Student Detail </a></li>
-                <li><a asp-controller="Admin" asp-action="AddTeacher">Add Teacher</a></li>
-
-                <li><a href="#">Staff</a></li>
-
-                <li><a asp-controller="Admin" asp-action="StaffData">Staff</a></li>
-                <li><a asp-controller="Staffs" asp-action="Index">Staff V2 </a></li>
-
-                <li><a href="#">Subject</a></li>
-                <li><a asp-controller="Admin" asp-action="CreateCourseAndSemester">CreateCourseAndSemester</a></li>
-               
-            </ul>
+<ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a asp-controller="Admin" asp-action="StudentData">Student Detail</a></li>
+    <li><a asp-controller="Admin" asp-action="AddTeacher">Add Teacher</a></li>
+ 
+    <li><a asp-controller="Staffs" asp-action="Index">Staff V2</a></li>
+    <li><a href="#">Subject</a></li>
+    <li><a asp-controller="Admin" asp-action="CreateCourseAndSemester">CreateCourseAndSemester</a></li>
+    <li><button onclick="toggleDarkMode()">🌙 Dark Mode</button></li>  <!-- ✅ wrap in li -->
+</ul>
 
             <div class="auth">
                 <a href="/Account/Logout" class="logout-btn">Logout</a>
@@ -51,6 +47,7 @@
     </main>
 
     @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
 
 </body>
 </html>

@@ -9,8 +9,7 @@ namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
-    {
-
+    {   
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db)
@@ -51,8 +50,6 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
         {
-         
-
             return View();
         }
 
@@ -61,8 +58,20 @@ namespace Authentication.Controllers
         {
             if (!ModelState.IsValid)
             {
-                return View(model);
-            }
+
+                var course = new Course
+                {
+                    Name = model.CourseName,
+                    Semesters = model.SemesterName.Where(x => !string.IsNullOrWhiteSpace(x))
+            .Select(x => new Semester
+            {
+                Name = x
+            }).ToList()
+
+
+                };
+                _db.Courses.Add(course);
+                _db.SaveChanges();
 
             // check duplicate course
             if (_db.Courses.Any(c => c.Name == model.CourseName))
@@ -71,24 +80,8 @@ namespace Authentication.Controllers
                 return View(model);
             }
 
-            var course = new Course
-            {
-                Name = model.CourseName,
-
-                Semesters = model.SemesterNames?
-                    .Where(x => !string.IsNullOrWhiteSpace(x))
-                    .Select(x => new Semester
-                    {
-                        Name = x
-                    })
-                    .ToList()
-            };
-
-            _db.Courses.Add(course);
-            _db.SaveChanges();
-
-            return RedirectToAction("Index");
-        }
+            return View(model);
+         }
 
         /*--------------------------------------------------------------------------*/
         public async Task<IActionResult> StaffData()
@@ -112,8 +105,6 @@ namespace Authentication.Controllers
             var course = _db.Courses.Include(c=>c.Semesters).ToList();
 
             ViewBag.Course = course;
-
-            
 
             return View();
         }
