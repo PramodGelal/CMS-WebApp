@@ -91,7 +91,6 @@ namespace Authentication.Controllers
             return View();
         }
 
-       
         [HttpGet]
         public IActionResult AddSubject()
         {
