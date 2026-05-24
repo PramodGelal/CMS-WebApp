@@ -48,7 +48,7 @@ body {
     color: var(--text-color);
 }
 
-/* ─── TABLE (was .table1) ─── */
+/* ─── TABLE  ─── */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -67,6 +67,7 @@ thead {
     background: #1976d2;
     color: white;
 }
+
 
 th {
     padding: 14px;
@@ -168,3 +169,45 @@ button {
         font-size: 1.1rem !important;
         transition: font-size 0.2s ease;
     }
+
+
+[data-theme="dark"] tbody tr {
+    background-color: #121212;
+}
+
+[data-theme="dark"] td {
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: #1e1e1e;
+}
+
+//FOr link
+
+a {
+    color: #1976d2; 
+}
+
+[data-theme="dark"] a {
+    color: yellow; 
+}
+
+
+/*Table row*/
+[data-theme="dark"] tbody tr {
+    background-color: black;
+  
+}
+
+/*Font inside table row*/
+[data-theme="dark"] tbody td {
+    color: white;
+}
+
+
+[data-theme="dark"] td {
+    color: #ffffff ;
+    border-bottom: 1px solid #333;
+}

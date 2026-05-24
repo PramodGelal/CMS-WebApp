@@ -57,7 +57,10 @@ namespace Authentication.Controllers
         public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
             if (!ModelState.IsValid)
-            {
+            { 
+            return View(model);
+
+            }
 
                 var course = new Course
                 {
