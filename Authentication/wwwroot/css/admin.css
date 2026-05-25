@@ -78,6 +78,13 @@ body {
         font-size: 14px;
         transition: 0.3s;
     }
+    .auth button {
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
 
 
     .login-btn:hover {

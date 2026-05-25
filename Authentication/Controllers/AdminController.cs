@@ -61,8 +61,9 @@ namespace Authentication.Controllers
         public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
             if (!ModelState.IsValid)
-            { 
-            return View(model);
+            {
+                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+                return View(model);
 
             }
 
@@ -71,7 +72,10 @@ namespace Authentication.Controllers
             if (_db.Courses.Any(c => c.Name == model.CourseName))
             {
                 ModelState.AddModelError("CourseName", "Course name already exists.");
-                return View(model);
+
+                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+                TempData["Failed"] = "Course is already created";
+                return View();
             }
        
 
@@ -91,8 +95,9 @@ namespace Authentication.Controllers
 
             _db.Courses.Add(course);
             _db.SaveChanges();
-
-            return RedirectToAction("Index");
+            ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+            TempData["Success"] = "Course created successfully";
+            return RedirectToAction("CreateCourseAndSemester");
         }
 
         public async Task<IActionResult> StaffData()
