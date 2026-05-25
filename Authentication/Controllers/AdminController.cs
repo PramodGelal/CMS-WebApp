@@ -65,7 +65,7 @@ namespace Authentication.Controllers
                 var course = new Course
                 {
                     Name = model.CourseName,
-                    Semesters = model.SemesterName.Where(x => !string.IsNullOrWhiteSpace(x))
+                    Semesters = model.SemesterNames.Where(x => !string.IsNullOrWhiteSpace(x))
             .Select(x => new Semester
             {
                 Name = x
