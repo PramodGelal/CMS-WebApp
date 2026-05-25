@@ -78,8 +78,6 @@ namespace Authentication.Controllers
                 return View();
             }
        
-
-       
              var course = new Course
             {
                 Name = model.CourseName,
