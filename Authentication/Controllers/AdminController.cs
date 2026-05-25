@@ -82,6 +82,8 @@ namespace Authentication.Controllers
                 ViewBag.Course = _db.Courses
                     .Include(c => c.Semesters)
                     .ThenInclude(s => s.Subjects)
+
+
                     .ToList();
 
                 ViewBag.Subject = _db.Subjects.ToList();
