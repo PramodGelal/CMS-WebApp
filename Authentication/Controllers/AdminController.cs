@@ -66,19 +66,6 @@ namespace Authentication.Controllers
 
             }
 
-                var course = new Course
-                {
-                    Name = model.CourseName,
-                    Semesters = model.SemesterNames.Where(x => !string.IsNullOrWhiteSpace(x))
-            .Select(x => new Semester
-            {
-                Name = x
-            }).ToList()
-
-
-                };
-                _db.Courses.Add(course);
-                _db.SaveChanges();
 
             // check duplicate course
             if (_db.Courses.Any(c => c.Name == model.CourseName))
@@ -86,8 +73,6 @@ namespace Authentication.Controllers
                 ModelState.AddModelError("CourseName", "Course name already exists.");
                 return View(model);
             }
-       
-
        
              var course = new Course
             {
