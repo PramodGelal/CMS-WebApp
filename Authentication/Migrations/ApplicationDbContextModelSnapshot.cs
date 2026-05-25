@@ -238,17 +238,27 @@ namespace Authentication.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("Credit")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<int>("SemesterId")
+                    b.Property<int?>("SemesterId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("SubjectCode")
+                        .IsRequired()
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SemesterId");
+
+                    b.HasIndex("SubjectCode")
+                        .IsUnique();
 
                     b.ToTable("Subjects");
                 });
@@ -471,6 +481,21 @@ namespace Authentication.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("StudentSubject", b =>
+                {
+                    b.Property<int>("StudentsId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SubjectsId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("StudentsId", "SubjectsId");
+
+                    b.HasIndex("SubjectsId");
+
+                    b.ToTable("StudentSubject");
+                });
+
             modelBuilder.Entity("SubjectTeacher", b =>
                 {
                     b.Property<int>("SubjectsId")
@@ -508,7 +533,7 @@ namespace Authentication.Migrations
             modelBuilder.Entity("Authentication.Models.Enrollment", b =>
                 {
                     b.HasOne("Authentication.Models.Student", "Student")
-                        .WithMany("Enrollments")
+                        .WithMany()
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -578,8 +603,7 @@ namespace Authentication.Migrations
                     b.HasOne("Authentication.Models.Semester", "Semester")
                         .WithMany("Subjects")
                         .HasForeignKey("SemesterId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Semester");
                 });
@@ -635,6 +659,21 @@ namespace Authentication.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("StudentSubject", b =>
+                {
+                    b.HasOne("Authentication.Models.Student", null)
+                        .WithMany()
+                        .HasForeignKey("StudentsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Authentication.Models.Subject", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("SubjectTeacher", b =>
                 {
                     b.HasOne("Authentication.Models.Subject", null)
@@ -665,8 +704,6 @@ namespace Authentication.Migrations
             modelBuilder.Entity("Authentication.Models.Student", b =>
                 {
                     b.Navigation("Attendances");
-
-                    b.Navigation("Enrollments");
 
                     b.Navigation("Results");
                 });

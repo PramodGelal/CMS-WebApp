@@ -7,10 +7,13 @@ namespace Authentication.Models
         [Key]
         public int Id { get; set; }
         public string Name { get; set; }
-
-        public int SemesterId { get; set; }
-        public Semester Semester { get; set; }
-
-        public List<Teacher> Teachers { get; set; }=new List<Teacher>();
+        [Required]
+        public string SubjectCode { get; set; }
+        [Required]
+        public int Credit { get; set; }
+        public int? SemesterId { get; set; }
+        public Semester? Semester { get; set; }
+        public List<Student>? Students { get; set; }
+        public List<Teacher>? Teachers { get; set; }=new List<Teacher>();
     }
 }

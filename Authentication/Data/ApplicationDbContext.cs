@@ -55,6 +55,14 @@ namespace Authentication.Data
                 .HasForeignKey(s => s.SemesterId)
                 .OnDelete(DeleteBehavior.Cascade);
 
+            modelBuilder.Entity<Subject>()
+    .HasMany(s => s.Students)
+    .WithMany(s => s.Subjects);
+
+
+            modelBuilder.Entity<Subject>()
+                .HasIndex(s=>s.SubjectCode)
+                .IsUnique();
 
             // ---------------- ATTENDANCE ----------------
             modelBuilder.Entity<Attendance>()
