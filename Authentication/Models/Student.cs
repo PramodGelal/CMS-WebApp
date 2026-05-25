@@ -11,17 +11,18 @@ namespace Authentication.Models
         [RegularExpression(@"^(\+977)?[9]\d{9}$",
          ErrorMessage = "Invalid phone number format")]
         public string Phone { get; set; }
+        public string  Address { get; set; }
+        public DateOnly Dob{ get; set; }
         public int GuardianId { get; set; }
         public Guardian guardian { get; set; }
         public int CourseId { get; set; }
+        public Course? Course { get; set; }
         [EmailAddress]
         [Required]
         public string Email { get; set; }
-        public Course Course { get; set; }
-
-        public List<Subject> Subjects { get; set; }=new List<Subject>();
-        public List<Attendance> Attendances { get; set; }= new List<Attendance>();
-        public List<Result> Results { get; set; } = new List<Result>();
+        public List<Subject>? Subjects { get; set; }=new List<Subject>();
+        public List<Attendance>? Attendances { get; set; }= new List<Attendance>();
+        public List<Result>? Results { get; set; } = new List<Result>();
 
     }
 }

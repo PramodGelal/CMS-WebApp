@@ -1,8 +1,4 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@model Student
 <head>
         <link rel="stylesheet" href="~/css/Sections.css">
         <link rel="stylesheet" href="~/css/Dashboard.css">
@@ -53,16 +49,16 @@
             </thead>
 
             <tbody>
-                @for (int i = 1; i <= 5; i++)
+                    @foreach (var student in ViewBag.Student)
                 {
                     <tr>
-                        <td>John @i</td>
-                        <td>Kathmandu</td>
-                        <td>980000000@i</td>
-                        <td>2000-01-0@i</td>
+                        <td>@student.Name</td>
+                        <td>@student.Address</td>
+                        <td>@student.Phone</td>
+                        <td>@student.Dob</td>
                         <td>CSE-10@i</td>
                         <td>Computer Science</td>
-                        <td>P-10@i</td>
+                        <td></td>
                         <td>
                             <button>Edit</button>
                             <button>Delete</button>
@@ -79,40 +75,42 @@
 <section>
     <div class="form-container">
 
-        <form>
+        <form asp-controller="Admin" asp-action="StudentData" method="post">
 
             <!-- Student Info -->
             <div class="form-section">
                    
                 <h2>Student Details</h2>
 
-                <input type="text" placeholder="Name *" required>
+                <input type="text" asp-for="Name" placeholder="Name *" required>
 
-                <input type="text" placeholder="Address *" required>
+                <input type="text" asp-for="Address" placeholder="Address *" required>
 
-                <input type="tel" placeholder="Contact *" required>
+                <input type="tel" asp-for="Phone" placeholder="Contact *" required>
+
+                    <input type="email" asp-for="Email" placeholder="Email *" required>
 
                 <label>DOB</label>
-                <input type="date">
+                <input asp-for="Dob" type="date">
 
-                <select required>
-                    <option value="">Select Course *</option>
-                    <option>CSE</option>
-                    <option>IT</option>
-                    <option>ECE</option>
-                    <option>Management</option>
-                </select>
+                <select asp-for="CourseId" required>
+                        @foreach (var course in ViewBag.Course)
+                            {
+                               <option value="@course.Id">@course.Name</option> 
+
+                            }
+                        </select>
             </div>
 
             <!-- Guardian Info -->
             <div class="form-section">
                 <h2>Guardian Details</h2>
 
-                <input type="text" placeholder="Guardian Name *" required>
+                <input type="text" asp-for="guardian.Name" placeholder="Guardian Name *" required>
 
-                <input type="tel" placeholder="Guardian Contact *" required>
+                <input type="tel" asp-for="guardian.Pnone" placeholder="Guardian Contact *" required>
 
-                <input type="text" placeholder="Relation *" required>
+                <input type="text" asp-for="guardian.Relation" placeholder="Relation *" required>
             </div>
 
             <button type="submit">Submit</button>
