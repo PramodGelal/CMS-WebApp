@@ -9,8 +9,7 @@ namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
-    {
-
+    {   
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db)
@@ -51,7 +50,9 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
         {
+
             ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+
 
             return View();
         }
@@ -61,17 +62,22 @@ namespace Authentication.Controllers
         {
             if (!ModelState.IsValid)
             {
+                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
                 return View(model);
+
             }
+
 
             // check duplicate course
             if (_db.Courses.Any(c => c.Name == model.CourseName))
             {
                 ModelState.AddModelError("CourseName", "Course name already exists.");
-                return View(model);
+
+                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+                TempData["Failed"] = "Course is already created";
+                return View();
             }
        
-
              var course = new Course
             {
                 Name = model.CourseName,
@@ -87,8 +93,9 @@ namespace Authentication.Controllers
 
             _db.Courses.Add(course);
             _db.SaveChanges();
-
-            return RedirectToAction("Index");
+            ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+            TempData["Success"] = "Course created successfully";
+            return RedirectToAction("CreateCourseAndSemester");
         }
 
         public async Task<IActionResult> StaffData()
@@ -112,8 +119,6 @@ namespace Authentication.Controllers
 
             ViewBag.Course = course;
 
-            
-
             return View();
         }
 
@@ -132,7 +137,6 @@ namespace Authentication.Controllers
             }
             return View();
         }
-        [HttpGet]
         
 
 

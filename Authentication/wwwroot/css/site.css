@@ -31,10 +31,24 @@ body {
 }
 
 /*Added by Bigyan*/
-body {
+
+:root {
+    --bg-color: #ffffff;
+    --text-color: #212529;
 }
 
-/* ─── TABLE (was .table1) ─── */
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #f8f9fa;
+}
+
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* ─── TABLE  ─── */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -53,6 +67,7 @@ thead {
     background: #1976d2;
     color: white;
 }
+
 
 th {
     padding: 14px;
@@ -127,3 +142,72 @@ button {
         background: #125aa0;
         transform: translateY(-2px);
     }
+
+
+[data-theme="dark"] .navbar {
+    background-color: black ;
+    border-bottom: 1px solid #444;
+}
+.admin-navbar {
+    background-color: white;
+}
+
+[data-theme="dark"] .admin-navbar {
+    background-color: black !important;
+ 
+}
+.admin-navbar .nav-links a {
+    color: black;
+}
+
+[data-theme="dark"] .admin-navbar .nav-links a {
+    color: white ;
+}
+
+    .admin-navbar .nav-links a:hover {
+        color: #cccccc ;
+        font-size: 1.1rem !important;
+        transition: font-size 0.2s ease;
+    }
+
+
+[data-theme="dark"] tbody tr {
+    background-color: #121212;
+}
+
+[data-theme="dark"] td {
+    color: #ffffff;
+    border-bottom: 1px solid #333;
+}
+
+[data-theme="dark"] tbody tr:hover {
+    background: #1e1e1e;
+}
+
+//FOr link
+
+a {
+    color: #1976d2; 
+}
+
+[data-theme="dark"] a {
+    color: yellow; 
+}
+
+
+/*Table row*/
+[data-theme="dark"] tbody tr {
+    background-color: black;
+  
+}
+
+/*Font inside table row*/
+[data-theme="dark"] tbody td {
+    color: white;
+}
+
+
+[data-theme="dark"] td {
+    color: #ffffff ;
+    border-bottom: 1px solid #333;
+}

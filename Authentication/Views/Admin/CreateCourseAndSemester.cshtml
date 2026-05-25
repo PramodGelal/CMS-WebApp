@@ -1,4 +1,4 @@
-﻿@model CourseSemesterViewModel
+@model CourseSemesterViewModel
 
 @{
     ViewData["Title"] = "Create Course & Semesters";
@@ -139,10 +139,34 @@
     }
 
 </style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+@if (TempData["Success"] != null)
+{
+    <script>
+        Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: '@TempData["Success"]',
+        timer: 2000,
+        showConfirmButton: false
+        });
+    </script>
+}
+@if (TempData["Failed"] != null)
+{
+    <script>
+        Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: '@TempData["Failed"]'
+        });
+    </script>
+}
 <div class="page-wrapper">
 
     <!-- LEFT -->
+    
     <div class="card">
 
         <div class="title">
@@ -154,16 +178,18 @@
             <div class="form-group">
                 <label>Course Name</label>
                 <input asp-for="CourseName" placeholder="Enter course name" />
+                <span asp-validation-for="CourseName"></span>
             </div>
 
             <div class="form-group">
                 <label>Number of Semesters</label>
                 <input id="semCount" type="number" min="1" />
+                <span asp-validation-for="SemesterNames"></span>
             </div>
 
             <div id="semesterContainer"></div>
 
-            <button type="submit" class="btn">Save Course</button>
+            <button type="submit" class="btn" >Save Course</button>
 
         </form>
 
