@@ -55,22 +55,6 @@ namespace Authentication.Data
                 .HasForeignKey(s => s.SemesterId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-<<<<<<< HEAD
-          
-=======
->>>>>>> 3cb7c6ae1eba92b4e66ff43d9ded950bf3c7a33c
-
-            // ---------------- ENROLLMENT (STUDENT - SUBJECT) ----------------
-            modelBuilder.Entity<Enrollment>()
-                .HasOne(e => e.Student)
-                .WithMany(s => s.Enrollments)
-                .HasForeignKey(e => e.StudentId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-<<<<<<< HEAD
-           
-=======
->>>>>>> 3cb7c6ae1eba92b4e66ff43d9ded950bf3c7a33c
 
             // ---------------- ATTENDANCE ----------------
             modelBuilder.Entity<Attendance>()
