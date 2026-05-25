@@ -1,0 +1,233 @@
+﻿@model Subject
+
+@{
+    ViewData["Title"] = "Create Subject";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    /* PAGE LAYOUT */
+    .page-wrapper {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        align-items: flex-start;
+    }
+
+    /* LEFT CARD */
+    .card {
+        flex: 1;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        min-height: 75vh;
+    }
+
+    /* RIGHT CARD */
+    .infoSubject {
+        width: 360px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        display: flex;
+        flex-direction: column;
+        max-height: 80vh;
+    }
+
+    .subjectContainer {
+        overflow-y: auto;
+        margin-top: 10px;
+    }
+
+    /* TITLE */
+    .title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #1e2a3e;
+        text-align: center;
+    }
+
+    /* FORM */
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 13px;
+        display: block;
+        margin-bottom: 6px;
+        color: #334155;
+    }
+
+    input {
+        width: 100%;
+        padding: 11px;
+        border-radius: 10px;
+        border: 1px solid #dbe2ea;
+        outline: none;
+        transition: 0.2s;
+    }
+
+        input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+    span {
+        color: red;
+        font-size: 13px;
+    }
+
+    /* BUTTON */
+    .btn {
+        width: 100%;
+        padding: 12px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg,#2563eb,#1e40af);
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+
+    /* SUBJECT LIST */
+    .subject-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+    }
+
+    .subject-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 6px;
+    }
+
+    .subject-detail {
+        font-size: 13px;
+        color: #475569;
+        margin-bottom: 4px;
+    }
+
+    /* RESPONSIVE */
+    @@media(max-width: 900px) {
+        .page-wrapper {
+            flex-direction: column;
+        }
+
+        .infoSubject {
+            width: 100%;
+        }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        Swal.fire({
+        icon: 'success',
+        title: 'Success',
+        text: '@TempData["Success"]',
+        timer: 2000,
+        showConfirmButton: false
+        });
+    </script>
+}
+
+@if (TempData["Failed"] != null)
+{
+    <script>
+        Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: '@TempData["Failed"]'
+        });
+    </script>
+}
+
+<div class="page-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="card">
+
+        <div class="title">
+            <i class="fa fa-book-open"></i> Create Subject
+        </div>
+
+        <form asp-controller="Admin" asp-action="CreateSubject" method="post">
+
+            <div class="form-group">
+                <label asp-for="Name"></label>
+                <input asp-for="Name" placeholder="Enter subject name" />
+                <span asp-validation-for="Name"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Credit"></label>
+                <input asp-for="Credit" placeholder="Enter credit" />
+                <span asp-validation-for="Credit"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SubjectCode"></label>
+                <input asp-for="SubjectCode" placeholder="Enter subject code" />
+                <span asp-validation-for="SubjectCode"></span>
+            </div>
+
+            <button type="submit" class="btn">
+                Save Subject
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="infoSubject">
+
+        <div class="title">
+            Existing Subjects
+        </div>
+
+        <div class="subjectContainer">
+
+            @foreach (var subject in ViewBag.Subjectbag)
+            {
+                <div class="subject-item">
+
+                    <div class="subject-name">
+                        @subject.Name
+                    </div>
+
+                    <div class="subject-detail">
+                        <strong>Code:</strong> @subject.SubjectCode
+                    </div>
+
+                    <div class="subject-detail">
+                        <strong>Credit:</strong> @subject.Credit
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

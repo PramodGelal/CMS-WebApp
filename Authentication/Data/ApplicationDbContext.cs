@@ -23,7 +23,6 @@ namespace Authentication.Data
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Result> Results { get; set; }
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -49,19 +48,27 @@ namespace Authentication.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
             // ---------------- SEMESTER - SUBJECT ----------------
+            // Subject will NOT be deleted when Semester is deleted
+            // SemesterId becomes NULL
             modelBuilder.Entity<Subject>()
                 .HasOne(s => s.Semester)
                 .WithMany(s => s.Subjects)
                 .HasForeignKey(s => s.SemesterId)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.SetNull);
 
+            // ---------------- SUBJECT - STUDENT (Many-to-Many) ----------------
             modelBuilder.Entity<Subject>()
-    .HasMany(s => s.Students)
-    .WithMany(s => s.Subjects);
+                .HasMany(s => s.Students)
+                .WithMany(s => s.Subjects);
 
-
+            // ---------------- SUBJECT - TEACHER (Many-to-Many) ----------------
             modelBuilder.Entity<Subject>()
-                .HasIndex(s=>s.SubjectCode)
+                .HasMany(s => s.Teachers)
+                .WithMany(t => t.Subjects);
+
+            // ---------------- SUBJECT UNIQUE CODE ----------------
+            modelBuilder.Entity<Subject>()
+                .HasIndex(s => s.SubjectCode)
                 .IsUnique();
 
             // ---------------- ATTENDANCE ----------------
@@ -90,31 +97,34 @@ namespace Authentication.Data
                 .HasForeignKey(r => r.SubjectId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // ---------------- OPTIONAL CONFIGS ----------------
-
+            // ---------------- STUDENT CONFIG ----------------
             modelBuilder.Entity<Student>()
                 .Property(s => s.Name)
                 .IsRequired()
                 .HasMaxLength(100);
 
+            // ---------------- COURSE CONFIG ----------------
             modelBuilder.Entity<Course>()
                 .Property(c => c.Name)
                 .IsRequired()
                 .HasMaxLength(100);
 
             modelBuilder.Entity<Course>()
-        .HasIndex(c => c.Name)
-        .IsUnique();
+                .HasIndex(c => c.Name)
+                .IsUnique();
 
+            // ---------------- SEMESTER CONFIG ----------------
             modelBuilder.Entity<Semester>()
-       .HasIndex(s => new { s.CourseId, s.Name })
-       .IsUnique();
+                .HasIndex(s => new { s.CourseId, s.Name })
+                .IsUnique();
 
+            // ---------------- SUBJECT CONFIG ----------------
             modelBuilder.Entity<Subject>()
                 .Property(s => s.Name)
                 .IsRequired()
                 .HasMaxLength(100);
 
+            // ---------------- TEACHER CONFIG ----------------
             modelBuilder.Entity<Teacher>()
                 .Property(t => t.Name)
                 .IsRequired()

@@ -603,7 +603,7 @@ namespace Authentication.Migrations
                     b.HasOne("Authentication.Models.Semester", "Semester")
                         .WithMany("Subjects")
                         .HasForeignKey("SemesterId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Semester");
                 });

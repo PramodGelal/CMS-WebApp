@@ -52,6 +52,7 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
+            ViewBag.Subject=_db.Subjects.ToList();
 
 
             return View();
@@ -60,44 +61,86 @@ namespace Authentication.Controllers
         [HttpPost]
         public IActionResult CreateCourseAndSemester(CourseSemesterViewModel model)
         {
+            // VALIDATION
             if (!ModelState.IsValid)
             {
-                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
-                return View(model);
+                ViewBag.Course = _db.Courses
+                    .Include(c => c.Semesters)
+                    .ThenInclude(s => s.Subjects)
+                    .ToList();
 
+                ViewBag.Subject = _db.Subjects.ToList();
+
+                return View(model);
             }
 
-
-            // check duplicate course
+            // DUPLICATE COURSE CHECK
             if (_db.Courses.Any(c => c.Name == model.CourseName))
             {
-                ModelState.AddModelError("CourseName", "Course name already exists.");
+                TempData["Failed"] = "Course already exists";
 
-                ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
-                TempData["Failed"] = "Course is already created";
-                return View();
+                ViewBag.Course = _db.Courses
+                    .Include(c => c.Semesters)
+                    .ThenInclude(s => s.Subjects)
+                    .ToList();
+
+                ViewBag.Subject = _db.Subjects.ToList();
+
+                return View(model);
             }
-       
-             var course = new Course
+
+            // CREATE COURSE
+            var course = new Course
             {
                 Name = model.CourseName,
-
-                Semesters = model.SemesterNames?
-                    .Where(x => !string.IsNullOrWhiteSpace(x))
-                    .Select(x => new Semester
-                    {
-                        Name = x
-                    })
-                    .ToList()
+                Semesters = new List<Semester>()
             };
 
-            _db.Courses.Add(course);
-            _db.SaveChanges();
-            ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
-            TempData["Success"] = "Course created successfully";
-            return RedirectToAction("CreateCourseAndSemester");
-        }
+            // LOOP THROUGH SEMESTERS
+            for (int i = 0; i < model.SemesterNames.Count; i++)
+            {
 
+                string subjectKey = $"SelectedSubjects_{i + 1}";
+
+                List<Subject> selectedSubjects =
+                    new List<Subject>();
+
+                // CHECK IF FORM CONTAINS SUBJECTS
+                if (Request.Form.ContainsKey(subjectKey))
+                {
+                    // GET IDS
+                    var ids = Request.Form[subjectKey]
+                        .Select(int.Parse)
+                        .ToList();
+
+                    // FETCH SUBJECTS FROM DATABASE
+                    selectedSubjects = _db.Subjects
+                        .Where(s => ids.Contains(s.Id))
+                        .ToList();
+                }
+
+                // CREATE SEMESTER
+                var semester = new Semester
+                {
+                    Name = model.SemesterNames[i],
+
+                    Subjects = selectedSubjects
+                };
+
+                course.Semesters.Add(semester);
+            }
+
+            // SAVE
+            _db.Courses.Add(course);
+
+            _db.SaveChanges();
+
+            TempData["Success"] =
+                "Course and semesters created successfully";
+
+            return RedirectToAction(
+                "CreateCourseAndSemester");
+        }
         public async Task<IActionResult> StaffData()
         {
             var staff = await _db.Staffs.ToListAsync();
@@ -112,14 +155,45 @@ namespace Authentication.Controllers
         }
 
         [HttpGet]
-        public IActionResult AddSubject()
+        public IActionResult CreateSubject()
         {
 
-            var course = _db.Courses.Include(c=>c.Semesters).ToList();
 
-            ViewBag.Course = course;
+            ViewBag.Subjectbag = _db.Subjects.ToList();
 
             return View();
+        }
+        [HttpPost]
+        public IActionResult CreateSubject(Subject subject)
+        {
+
+            ViewBag.Subjectbag = _db.Subjects.ToList();
+
+            if (!ModelState.IsValid)
+            {
+
+                return View(subject);
+
+            }
+
+            if (_db.Subjects.Any(s=>s.SubjectCode==subject.SubjectCode))
+            {
+
+                ModelState.AddModelError("SubjectCode", "Subject code already exists.");
+                TempData["Failed"] = "SubjectCode is already created";
+                return View(subject);
+
+            }
+            _db.Subjects.Add(subject);
+          var result=  _db.SaveChanges();
+            if (result > 0)
+            {
+                TempData["Success"] = "Subject created successfully";
+            }
+
+
+
+            return RedirectToAction("CreateSubject");
         }
 
         [HttpGet]

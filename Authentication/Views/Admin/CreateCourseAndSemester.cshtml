@@ -4,11 +4,20 @@
     ViewData["Title"] = "Create Course & Semesters";
 }
 
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-    /* ONLY CONTENT STYLING (no html/body override) */
 
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        background: #f1f5f9;
+    }
+
+    /* PAGE */
     .page-wrapper {
         display: flex;
         gap: 20px;
@@ -16,17 +25,17 @@
         align-items: flex-start;
     }
 
-    /* LEFT FORM */
+    /* LEFT CARD */
     .card {
         flex: 1;
         background: #fff;
         border-radius: 16px;
         padding: 20px;
         box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-        min-height:75vh;
+        min-height: 75vh;
     }
 
-    /* RIGHT PANEL */
+    /* RIGHT CARD */
     .infoCourse {
         width: 360px;
         background: #fff;
@@ -45,10 +54,10 @@
 
     /* TITLE */
     .title {
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 700;
-        margin-bottom: 15px;
-        color: #1e2a3e;
+        margin-bottom: 20px;
+        color: #1e293b;
         text-align: center;
     }
 
@@ -61,51 +70,126 @@
         font-weight: 600;
         font-size: 13px;
         display: block;
-        margin-bottom: 5px;
+        margin-bottom: 6px;
+        color: #334155;
     }
 
     input {
         width: 100%;
-        padding: 10px;
+        padding: 12px;
         border-radius: 10px;
-        border: 1px solid #ddd;
+        border: 1px solid #dbe2ea;
         outline: none;
+        transition: 0.2s;
     }
 
         input:focus {
-            border-color: #3b82f6;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
         }
+
+    span {
+        color: red;
+        font-size: 13px;
+    }
 
     /* BUTTON */
     .btn {
         width: 100%;
-        padding: 12px;
+        padding: 13px;
         border-radius: 999px;
         border: none;
-        background: linear-gradient(135deg,#2563eb,#1e40af);
+        background: linear-gradient(135deg,#2563eb,#1d4ed8);
         color: white;
         font-weight: bold;
         cursor: pointer;
+        margin-top: 10px;
+        transition: 0.2s;
     }
 
-    /* SEMESTERS */
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+    /* SEMESTER CONTAINER */
     #semesterContainer {
         margin-top: 10px;
-        background: #f8fafc;
-        padding: 10px;
-        border-radius: 12px;
     }
+
+    .semester-box {
+        background: #f8fafc;
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .semester-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #1e293b;
+    }
+
+    /* SUBJECT AREA */
+    .subject-wrapper {
+        margin-top: 10px;
+        padding: 12px;
+        background: white;
+        border-radius: 10px;
+        border: 1px solid #e2e8f0;
+    }
+
+        .subject-wrapper h4 {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #1e293b;
+        }
+
+    .subject-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+        gap: 10px;
+    }
+
+    .subject-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        transition: 0.2s;
+    }
+
+        .subject-check:hover {
+            background: #eff6ff;
+        }
+
+        .subject-check input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.1);
+        }
+
+        .subject-check label {
+            margin: 0;
+            cursor: pointer;
+            width: 100%;
+        }
 
     /* COURSE DROPDOWN */
     .course-item {
-        border: 1px solid #eee;
+        border: 1px solid #e2e8f0;
         border-radius: 12px;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         overflow: hidden;
     }
 
     .course-header {
-        padding: 10px;
+        padding: 12px;
         background: #f8fafc;
         cursor: pointer;
         font-weight: 600;
@@ -114,21 +198,39 @@
         align-items: center;
     }
 
+        .course-header:hover {
+            background: #eef2ff;
+        }
+
     .semester-list {
         display: none;
-        padding: 10px;
+        padding: 12px;
+        background: white;
     }
 
     .semester {
-        padding: 6px;
-        background: #f1f5f9;
-        margin-bottom: 5px;
-        border-radius: 6px;
+        padding: 10px;
+        background: #f8fafc;
+        margin-bottom: 8px;
+        border-radius: 8px;
         font-size: 13px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .subject-badge {
+        display: inline-block;
+        background: #2563eb;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-top: 6px;
+        margin-right: 6px;
+        font-size: 12px;
     }
 
     /* RESPONSIVE */
     @@media(max-width: 900px) {
+
         .page-wrapper {
             flex-direction: column;
         }
@@ -139,6 +241,7 @@
     }
 
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 @if (TempData["Success"] != null)
@@ -153,6 +256,7 @@
         });
     </script>
 }
+
 @if (TempData["Failed"] != null)
 {
     <script>
@@ -163,10 +267,10 @@
         });
     </script>
 }
+
 <div class="page-wrapper">
 
     <!-- LEFT -->
-    
     <div class="card">
 
         <div class="title">
@@ -175,21 +279,39 @@
 
         <form asp-action="CreateCourseAndSemester" method="post">
 
+            <!-- Course Name -->
             <div class="form-group">
+
                 <label>Course Name</label>
-                <input asp-for="CourseName" placeholder="Enter course name" />
+
+                <input asp-for="CourseName"
+                       placeholder="Enter course name" />
+
                 <span asp-validation-for="CourseName"></span>
+
             </div>
 
+            <!-- Semester Count -->
             <div class="form-group">
+
                 <label>Number of Semesters</label>
-                <input id="semCount" type="number" min="1" />
+
+                <input id="semCount"
+                       type="number"
+                       min="1"
+                       placeholder="Enter semester count" />
+
                 <span asp-validation-for="SemesterNames"></span>
+
             </div>
 
+            <!-- Dynamic Semester -->
             <div id="semesterContainer"></div>
 
-            <button type="submit" class="btn" >Save Course</button>
+            <button type="submit" class="btn">
+                <i class="fa fa-save"></i>
+                Save Course
+            </button>
 
         </form>
 
@@ -198,7 +320,9 @@
     <!-- RIGHT -->
     <div class="infoCourse">
 
-        <div class="title">Existing Courses</div>
+        <div class="title">
+            Existing Courses
+        </div>
 
         <div class="coursecontainer">
 
@@ -206,16 +330,40 @@
             {
                 <div class="course-item">
 
-                    <div class="course-header" onclick="toggle(this)">
+                    <div class="course-header"
+                         onclick="toggle(this)">
+
                         <span>@course.Name</span>
+
                         <i class="fa fa-chevron-down"></i>
+
                     </div>
 
                     <div class="semester-list">
+
                         @foreach (var sem in course.Semesters)
                         {
-                            <div class="semester">@sem.Name</div>
+                            <div class="semester">
+
+                                <strong>@sem.Name</strong>
+
+                                <div style="margin-top:8px;">
+
+                                    @if (sem.Subjects != null)
+                                    {
+                                        @foreach (var sub in sem.Subjects)
+                                        {
+                                            <span class="subject-badge">
+                                                @sub.Name
+                                            </span>
+                                        }
+                                    }
+
+                                </div>
+
+                            </div>
                         }
+
                     </div>
 
                 </div>
@@ -228,28 +376,156 @@
 </div>
 
 <script>
-    document.getElementById("semCount").addEventListener("input", function () {
 
-        let count = parseInt(this.value);
-        let container = document.getElementById("semesterContainer");
+    // SUBJECT HTML
+    let subjectsHtml = `
+    @foreach (var subject in ViewBag.Subject)
+    {
+        <text>
 
-        container.innerHTML = "";
+            <div class="subject-check">
 
-        if (!count || count <= 0) return;
+                <input type="checkbox"
+                       class="subject-checkbox"
+                       data-subject="@subject.Id"
+                       name="SelectedSubjects"
+                       value="@subject.Id" />
 
-        for (let i = 1; i <= count; i++) {
-            container.innerHTML += `
-                <div class="form-group">
-                    <input name="SemesterNames" value="Semester ${i}" readonly />
-                </div>
-            `;
-        }
-    });
+                <label>@subject.Name</label>
 
-    function toggle(el) {
-        let box = el.nextElementSibling;
-        box.style.display = box.style.display === "block" ? "none" : "block";
+            </div>
+
+        </text>
+    }
+    `;
+
+    // GENERATE SEMESTERS
+    document.getElementById("semCount")
+    .addEventListener("input", function () {
+
+    let count = parseInt(this.value);
+
+    let container =
+    document.getElementById("semesterContainer");
+
+    container.innerHTML = "";
+
+    if (!count || count <= 0)
+    return;
+
+    for (let i = 1; i <= count; i++) {
+
+    container.innerHTML += `
+
+    <div class="semester-box">
+
+    <div class="semester-title">
+    <i class="fa fa-layer-group"></i>
+    Semester ${i}
+    </div>
+
+    <div class="form-group">
+
+    <label>Semester Name</label>
+
+    <input name="SemesterNames"
+    value="Semester ${i}"
+    readonly />
+
+    </div>
+
+    <div class="subject-wrapper">
+
+    <h4>Select Subjects</h4>
+
+    <div class="subject-grid">
+
+    ${subjectsHtml.replaceAll(
+    'SelectedSubjects',
+    'SelectedSubjects_' + i
+    )}
+
+    </div>
+
+    </div>
+
+    </div>
+
+    `;
     }
 
-    document.getElementById("semCount").addEventListener("wheel", e => e.preventDefault());
+    attachCheckboxEvents();
+    });
+
+    // ATTACH EVENTS
+    function attachCheckboxEvents() {
+
+    let checkboxes =
+    document.querySelectorAll(".subject-checkbox");
+
+    checkboxes.forEach(cb => {
+
+    cb.addEventListener("change", function () {
+
+    let subjectId =
+    this.dataset.subject;
+
+    let isChecked =
+    this.checked;
+
+    // ALL SAME SUBJECT CHECKBOXES
+    let sameSubjects =
+    document.querySelectorAll(
+    `.subject-checkbox[data-subject="${subjectId}"]`
+    );
+
+    sameSubjects.forEach(box => {
+
+    // SKIP CURRENT
+    if (box === this)
+    return;
+
+    if (isChecked) {
+
+    box.disabled = true;
+    box.parentElement.style.opacity = "0.5";
+
+    }
+    else {
+
+    box.disabled = false;
+    box.parentElement.style.opacity = "1";
+    }
+    });
+    });
+    });
+    }
+
+    // TOGGLE COURSE LIST
+    function toggle(el) {
+
+    let box = el.nextElementSibling;
+
+    let icon = el.querySelector("i");
+
+    if (box.style.display === "block") {
+
+    box.style.display = "none";
+
+    icon.classList.remove("fa-chevron-up");
+    icon.classList.add("fa-chevron-down");
+    }
+    else {
+
+    box.style.display = "block";
+
+    icon.classList.remove("fa-chevron-down");
+    icon.classList.add("fa-chevron-up");
+    }
+    }
+
+    // PREVENT WHEEL CHANGE
+    document.getElementById("semCount")
+    .addEventListener("wheel", e => e.preventDefault());
+
 </script>
