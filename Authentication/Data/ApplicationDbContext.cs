@@ -56,14 +56,6 @@ namespace Authentication.Data
                 .OnDelete(DeleteBehavior.Cascade);
 
 
-            // ---------------- ENROLLMENT (STUDENT - SUBJECT) ----------------
-            modelBuilder.Entity<Enrollment>()
-                .HasOne(e => e.Student)
-                .WithMany(s => s.Enrollments)
-                .HasForeignKey(e => e.StudentId)
-                .OnDelete(DeleteBehavior.Cascade);
-
-
             // ---------------- ATTENDANCE ----------------
             modelBuilder.Entity<Attendance>()
                 .HasOne(a => a.Student)
