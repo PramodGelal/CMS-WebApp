@@ -153,8 +153,27 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult StudentData()
         {
+            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewBag.Course = _db.Courses.ToList();
             return View();
         }
+        [HttpPost]
+        public IActionResult StudentData(Student student)
+        {
+
+            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewBag.Course = _db.Courses.ToList();
+            if (ModelState.IsValid)
+            {
+
+                _db.Students.Add(student);
+                _db.SaveChanges();
+                return View(student);
+            }
+
+            return View();
+        }
+
 
         [HttpGet]
         public IActionResult CreateSubject()
