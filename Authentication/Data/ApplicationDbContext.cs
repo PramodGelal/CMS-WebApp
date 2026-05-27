@@ -59,7 +59,7 @@ namespace Authentication.Data
             // ---------------- ENROLLMENT (STUDENT - SUBJECT) ----------------
             modelBuilder.Entity<Enrollment>()
                 .HasOne(e => e.Student)
-                .WithMany(s => s.Enrollment)
+                .WithMany(s => s.Enrollments)
                 .HasForeignKey(e => e.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);
 
