@@ -82,6 +82,8 @@ namespace Authentication.Controllers
                 ViewBag.Course = _db.Courses
                     .Include(c => c.Semesters)
                     .ThenInclude(s => s.Subjects)
+
+
                     .ToList();
 
                 ViewBag.Subject = _db.Subjects.ToList();
@@ -159,17 +161,17 @@ namespace Authentication.Controllers
         public IActionResult StudentData(Student student)
         {
 
-            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s=>s.Course).ToList();
             ViewBag.Course = _db.Courses.ToList();
             if (ModelState.IsValid)
             {
 
                 _db.Students.Add(student);
                 _db.SaveChanges();
-                return View(student);
+                return RedirectToAction("StudentData");
             }
 
-            return View();
+            return View(student);
         }
 
 
@@ -230,7 +232,34 @@ namespace Authentication.Controllers
             }
             return View();
         }
+
+        [HttpPost]
+        public IActionResult DeleteStudentData(int id) { 
         
+
+            var data=_db.Students.Find(id);
+            if (data != null) {
+
+                _db.Students.Remove(data);
+                _db.SaveChanges();
+                TempData["Success"] = "Successfully Deteled id " + data.Name;
+            }
+            else
+            {
+                TempData["Failed"] = "Id Not Found ";
+
+            }
+
+            
+
+            ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
+            ViewBag.Course = _db.Courses.ToList();
+
+            return RedirectToAction("StudentData");
+           
+        
+        
+        }
 
 
 

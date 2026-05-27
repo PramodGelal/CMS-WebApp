@@ -41,7 +41,7 @@ app.MapControllerRoute(
 using (var scope = app.Services.CreateScope())
 {
     var service = scope.ServiceProvider;
-    await SeedData.Initalize(service);
+    await SeedData.Initialize(service);
 }
 
 app.Run();
