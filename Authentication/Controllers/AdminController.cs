@@ -181,10 +181,12 @@ namespace Authentication.Controllers
                 var userexist= await _userManager.FindByEmailAsync(student.Email);
                 if(userexist!=null)
                 {
+                    ModelState.AddModelError("Email", "Email already exists.");
                     return View(student);
                 }
                 var user =new IdentityUser {UserName=student.Email, Email = student.Email  };
-                var password = "Student@"+student.Id;
+                Random random= new Random();
+                var password = "Student@"+random.Next(100,1000);
                 var result=await _userManager.CreateAsync(user,password);
                 if (result.Succeeded)
                 {
@@ -192,10 +194,10 @@ namespace Authentication.Controllers
                     await _userManager.AddToRoleAsync(user,"User");
                     await _emailSender.SendEmailAsync(
                user.Email,"App login Detail" ,"Hello " + student.Name + " your app login detail is " +" username : "+student.Email +" Password: "+password);
-
+                    _db.Students.Add(student);
+                    _db.SaveChanges();
                 }
-                _db.Students.Add(student);
-                _db.SaveChanges();
+                
                 return RedirectToAction("StudentData");
             }
 
@@ -288,8 +290,96 @@ namespace Authentication.Controllers
         
         
         }
+        [HttpGet]
+        public IActionResult EditStudentData(int  Id)
+        {
+            ViewBag.Course = _db.Courses.ToList(); var data = _db.Students
+              .Include(s => s.guardian)
+              .FirstOrDefault(s => s.Id == Id);
+            return View(data);
+        }
+        [HttpPost]
+        public async Task<IActionResult> EditStudentData(Student student)
+        {
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Student = _db.Students
+                    .Include(s => s.guardian)
+                    .Include(s => s.Course)
+                    .ToList();
 
+                ViewBag.Course = _db.Courses.ToList();
 
+                return View(student);
+            }
+
+            var data = _db.Students.Find(student.Id);
+
+            if (data == null)
+            {
+                return NotFound();
+            }
+
+    
+            var user = await _userManager.FindByEmailAsync(data.Email);
+
+            if (user == null)
+            {
+                ModelState.AddModelError("", "User account not found.");
+
+                ViewBag.Student = _db.Students
+                    .Include(s => s.guardian)
+                    .Include(s => s.Course)
+                    .ToList();
+
+                ViewBag.Course = _db.Courses.ToList();
+
+                return View(student);
+            }
+
+           
+            data.Name = student.Name;
+            data.Address = student.Address;
+            data.CourseId = student.CourseId;
+            data.Phone = student.Phone;
+            data.Dob = student.Dob;
+            data.Email = student.Email;
+            data.guardian = student.guardian;
+
+            user.Email = student.Email;
+            user.UserName = student.Email;
+
+            var result = await _userManager.UpdateAsync(user);
+
+            if (result.Succeeded)
+            {
+                await _emailSender.SendEmailAsync(
+                    student.Email,
+                    "Email Changed",
+                    "Now your email for our school app is " + student.Email
+                );
+
+                _db.SaveChanges();
+
+                TempData["Success"] = "Student updated successfully.";
+
+                return RedirectToAction("StudentData");
+            }
+
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError("", error.Description);
+            }
+
+            ViewBag.Student = _db.Students
+                .Include(s => s.guardian)
+                .Include(s => s.Course)
+                .ToList();
+
+            ViewBag.Course = _db.Courses.ToList();
+
+            return View(student);
+        }
 
 
 

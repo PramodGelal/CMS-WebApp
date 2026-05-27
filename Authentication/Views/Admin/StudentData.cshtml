@@ -75,6 +75,7 @@
                     <tr>
                         <th>Name</th>
                         <th>Address</th>
+                        <th>Email</th>
                         <th>Contact</th>
                         <th>DOB</th>
                         <th>Course</th>
@@ -110,6 +111,7 @@
                                 <td>@student.Name</td>
 
                                 <td>@student.Address</td>
+                                <td>@student.Email</td>
 
                                 <td>@student.Phone</td>
 
@@ -207,7 +209,7 @@
                            asp-for="Email"
                            placeholder="Email"
                            required>
-
+                           <span asp-validation-for="Email" style="color:red"></span>
                     <label>Date of Birth</label>
 
                     <input asp-for="Dob"
