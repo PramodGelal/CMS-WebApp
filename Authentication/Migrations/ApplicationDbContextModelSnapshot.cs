@@ -182,16 +182,71 @@ namespace Authentication.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Address")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("DateOfJoining")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("boolean");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("Role")
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Salary")
+                        .HasColumnType("numeric");
+
+                    b.Property<int>("StaffRoleId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StaffRoleId");
+
+                    b.ToTable("Staffs");
+                });
+
+            modelBuilder.Entity("Authentication.Models.StaffRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Staffs");
+                    b.ToTable("StaffRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Cleaner"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Helper"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Security Guard"
+                        });
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>
@@ -263,9 +318,6 @@ namespace Authentication.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("SemesterId");
-
-                    b.HasIndex("SubjectCode")
-                        .IsUnique();
 
                     b.ToTable("Subjects");
                 });
@@ -586,6 +638,17 @@ namespace Authentication.Migrations
                     b.Navigation("Course");
                 });
 
+            modelBuilder.Entity("Authentication.Models.Staff", b =>
+                {
+                    b.HasOne("Authentication.Models.StaffRole", "StaffRole")
+                        .WithMany("Staffs")
+                        .HasForeignKey("StaffRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StaffRole");
+                });
+
             modelBuilder.Entity("Authentication.Models.Student", b =>
                 {
                     b.HasOne("Authentication.Models.Course", "Course")
@@ -610,7 +673,7 @@ namespace Authentication.Migrations
                     b.HasOne("Authentication.Models.Semester", "Semester")
                         .WithMany("Subjects")
                         .HasForeignKey("SemesterId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Semester");
                 });
@@ -706,6 +769,11 @@ namespace Authentication.Migrations
             modelBuilder.Entity("Authentication.Models.Semester", b =>
                 {
                     b.Navigation("Subjects");
+                });
+
+            modelBuilder.Entity("Authentication.Models.StaffRole", b =>
+                {
+                    b.Navigation("Staffs");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>

@@ -2,8 +2,6 @@
 
 namespace Authentication.Data
 {
-
-    //For user role control 
     // Seeds default roles into the database on app startup
     public static class SeedData
     {

@@ -5,9 +5,8 @@
 }
 
 <head>
-
     <link rel="stylesheet" href="~/css/Sections.css">
-
+    <link rel="stylesheet" href="~/css/Form.css">         @*For form pop out*@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
@@ -16,7 +15,6 @@
 <div class="page-wrapper">
 
     <!-- DASHBOARD -->
-
     <section>
 
         <div class="mother-div">
@@ -46,32 +44,138 @@
     </section>
 
     <!-- STUDENT TABLE -->
-
     <section>
 
         <div class="table1">
+            <div class="table_elements">
+                <h1>Top @ViewData["Count"] Students</h1>
 
-            <div style="display:flex;
-                justify-content:space-between;
-                align-items:center;
-                margin-bottom:20px;
-                flex-wrap:wrap;
-                gap:10px;">
+                <form asp-controller="Admin" asp-action="StudentData" method="get">
+                    <input type="number" name="count" value="@ViewData["Count"]" min="1" placeholder="Enter number" />
+                </form>
+
+                <!-- ADD BUTTON -->
+                <button onclick="document.getElementById('overlayForm').style.display='flex'">
+                    + Add Student
+                </button>
 
                 <h1>Top 5 Students</h1>
 
-                <!-- SEARCH -->
+                    <!-- FORM CONTAINER -->
+                    <div class="form_container">
 
+                        <!-- CLOSE BUTTON TOP LEFT -->
+                        <button onclick="document.getElementById('overlayForm').style.display='none'"
+                                style="position:absolute; top:10px; left:15px; font-size:20px; background:none; border:none; cursor:pointer; color:black;">
+                            &times;
+                        </button>
+
+
+                        @*Form *@
+                        <div class="form-container">
+
+                            <form asp-controller="Admin"
+                                  asp-action="StudentData"
+                                  method="post">
+
+                                <!-- STUDENT DETAILS -->
+
+                                <div class="form-section">
+
+                                    <h2>Student Details</h2>
+
+                                    <input type="text"
+                                           asp-for="Name"
+                                           placeholder="Student Name"
+                                           required>
+
+                                    <input type="text"
+                                           asp-for="Address"
+                                           placeholder="Address"
+                                           required>
+
+                                    <input type="tel"
+                                           asp-for="Phone"
+                                           placeholder="Phone Number"
+                                           required>
+
+                                    <input type="email"
+                                           asp-for="Email"
+                                           placeholder="Email"
+                                           required>
+
+                                    <label>Date of Birth</label>
+
+                                    <input asp-for="Dob"
+                                           type="date">
+
+                                    <select asp-for="CourseId" required>
+
+                                        <option disabled selected>
+                                            Select Course
+                                        </option>
+
+                                        @foreach (var course in ViewBag.Course)
+                                        {
+                                            <option value="@course.Id">
+                                                @course.Name
+                                            </option>
+                                        }
+
+                                    </select>
+
+                                </div>
+
+                                <!-- GUARDIAN DETAILS -->
+
+                                <div class="form-section">
+
+                                    <h2>Guardian Details</h2>
+
+                                    <input type="text"
+                                           asp-for="guardian.Name"
+                                           placeholder="Guardian Name"
+                                           required>
+
+                                    <input type="tel"
+                                           asp-for="guardian.Pnone"
+                                           placeholder="Guardian Phone"
+                                           required>
+
+                                    <input type="text"
+                                           asp-for="guardian.Relation"
+                                           placeholder="Relation"
+                                           required>
+
+                                </div>
+
+                                <!-- SUBMIT -->
+
+                                <button type="submit"
+                                        class="submit-btn">
+
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    Submit Student
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- SEARCH -->
                 <input type="text"
                        id="searchInput"
                        placeholder="Search student...">
 
             </div>
 
+            @* Table with EDIT and DELETE*@
             <table id="studentTable">
-
                 <thead>
-
                     <tr>
                         <th>Name</th>
                         <th>Address</th>
@@ -82,9 +186,7 @@
                         <th>Guardian</th>
                         <th>Action</th>
                     </tr>
-
                 </thead>
-
                 <tbody>
 
                     @if (ViewBag.Student == null || ViewBag.Student.Count == 0)
@@ -165,11 +267,8 @@
                             count++;
                         }
                     }
-
                 </tbody>
-
             </table>
-
         </div>
 
     </section>
@@ -254,24 +353,33 @@
                            required>
 
                 </div>
-
-                <!-- SUBMIT -->
-
-                <button type="submit"
-                        class="submit-btn">
-
-                    <i class="fa-solid fa-paper-plane"></i>
-                    Submit Student
-
-                </button>
-
-            </form>
-
         </div>
-
     </section>
 
 </div>
+
+
+@*script for edit*@
+<script>
+    function openEditPopup(id) {
+        fetch(`/Admin/EditStudentData?id=${id}`)
+            .then(res => res.json())
+            .then(student => {
+                document.getElementById('editId').value = student.id;
+                document.getElementById('editName').value = student.name;
+                document.getElementById('editAddress').value = student.address;
+                document.getElementById('editPhone').value = student.phone;
+                document.getElementById('editEmail').value = student.email;
+                document.getElementById('editDob').value = student.dob?.split('T')[0];
+                document.getElementById('editCourseId').value = student.courseId;
+                document.getElementById('editGuardianName').value = student.guardian?.name;
+                document.getElementById('editGuardianPhone').value = student.guardian?.pnone;
+                document.getElementById('editGuardianRelation').value = student.guardian?.relation;
+
+                document.getElementById('editOverlay').style.display = 'flex';
+            });
+    }
+</script>
 
 <script>
 

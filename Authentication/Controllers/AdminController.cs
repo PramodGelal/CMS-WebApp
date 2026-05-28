@@ -29,10 +29,12 @@ namespace Authentication.Controllers
             _db = db;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index() 
         {
             return View();
         }
+
+     
 
         // CREATE COURSE
         [HttpGet]
@@ -89,7 +91,7 @@ namespace Authentication.Controllers
             // DUPLICATE COURSE CHECK
             if (_db.Courses.Any(c => c.Name == model.CourseName))
             {
-                TempData["Failed"] = "Course already exists";
+                TempData["Failstudent"] = "Course already exists";
 
                 ViewBag.Course = _db.Courses
                     .Include(c => c.Semesters)
@@ -163,10 +165,11 @@ namespace Authentication.Controllers
 
         //For Students Data
         [HttpGet]
-        public IActionResult StudentData()
+        public IActionResult StudentData(int count = 10)
         {
-            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewBag.Student = _db.Students.Include(s => s.guardian).Take(count).ToList();
             ViewBag.Course = _db.Courses.ToList();
+            ViewData["Count"] = count;
             return View();
         }
         [HttpPost]
@@ -204,11 +207,31 @@ namespace Authentication.Controllers
             return View(student);
         }
 
+        [HttpGet]
+        public IActionResult EditStudentData(int id)
+        {
+            var student = _db.Students.Include(s => s.guardian).FirstOrDefault(s => s.Id == id);
+            if (student == null) return NotFound();
+
+            return Json(student);
+        }
+
+        [HttpPost]
+        public IActionResult EditStudentData(Student student)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Students.Update(student);
+                _db.SaveChanges();
+                TempData["Success"] = "Student updated successfully";
+                return RedirectToAction("StudentData");
+            }
+            return RedirectToAction("StudentData");
+        }
 
         [HttpGet]
         public IActionResult CreateSubject()
         {
-
 
             ViewBag.Subjectbag = _db.Subjects.ToList();
 
@@ -241,7 +264,6 @@ namespace Authentication.Controllers
             {
                 TempData["Success"] = "Subject created successfully";
             }
-
 
 
             return RedirectToAction("CreateSubject");
@@ -280,7 +302,6 @@ namespace Authentication.Controllers
 
             }
 
-            
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
             ViewBag.Course = _db.Courses.ToList();
