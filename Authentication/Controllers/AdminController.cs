@@ -79,7 +79,7 @@ namespace Authentication.Controllers
             // DUPLICATE COURSE CHECK
             if (_db.Courses.Any(c => c.Name == model.CourseName))
             {
-                TempData["Failed"] = "Course already exists";
+                TempData["Failstudent"] = "Course already exists";
 
                 ViewBag.Course = _db.Courses
                     .Include(c => c.Semesters)
@@ -177,11 +177,31 @@ namespace Authentication.Controllers
             return View(student);
         }
 
+        [HttpGet]
+        public IActionResult EditStudentData(int id)
+        {
+            var student = _db.Students.Include(s => s.guardian).FirstOrDefault(s => s.Id == id);
+            if (student == null) return NotFound();
+
+            return Json(student);
+        }
+
+        [HttpPost]
+        public IActionResult EditStudentData(Student student)
+        {
+            if (ModelState.IsValid)
+            {
+                _db.Students.Update(student);
+                _db.SaveChanges();
+                TempData["Success"] = "Student updated successfully";
+                return RedirectToAction("StudentData");
+            }
+            return RedirectToAction("StudentData");
+        }
 
         [HttpGet]
         public IActionResult CreateSubject()
         {
-
 
             ViewBag.Subjectbag = _db.Subjects.ToList();
 
@@ -214,7 +234,6 @@ namespace Authentication.Controllers
             {
                 TempData["Success"] = "Subject created successfully";
             }
-
 
 
             return RedirectToAction("CreateSubject");
@@ -253,7 +272,6 @@ namespace Authentication.Controllers
 
             }
 
-            
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
             ViewBag.Course = _db.Courses.ToList();
