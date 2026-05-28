@@ -1,5 +1,4 @@
-﻿
-using Authentication.Models;
+﻿using Authentication.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,6 +19,7 @@ namespace Authentication.Data
         public DbSet<Teacher> Teachers { get; set; }
 
         public DbSet<Staff> Staffs { get; set; }
+        public DbSet<StaffRole> StaffRoles { get; set; }
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Result> Results { get; set; }
@@ -27,6 +27,14 @@ namespace Authentication.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+
+            modelBuilder.Entity<StaffRole>().HasData(
+                new StaffRole { Id = 1, Name = "Cleaner" },
+                new StaffRole { Id = 2, Name = "Helper" },
+                new StaffRole { Id = 3, Name = "Security Guard" }
+            );
+
 
             // ---------------- STUDENT ----------------
             modelBuilder.Entity<Student>()
@@ -81,6 +89,9 @@ namespace Authentication.Data
                 .WithMany()
                 .HasForeignKey(r => r.SubjectId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            //----------------- Staff - Role ----------------
+         
 
             // ---------------- OPTIONAL CONFIGS ----------------
 

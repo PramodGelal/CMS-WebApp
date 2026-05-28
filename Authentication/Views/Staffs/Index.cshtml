@@ -8,43 +8,89 @@
 <h1>Index</h1>
 
 <head>
-  
+  <link rel="stylesheet" href="~/css/Dashboard.css" />
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/Sections.css" />
 </head>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<div class="page-wrapper">
 
-<div class="table">
-<table border="1" style="width: 100%; border-collapse: collapse; text-align: center;">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Role)
-            </th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Name)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Role)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
-            </td>
-        </tr>
-}
-    </tbody>
-</table>
+@*Dashboard *@
+<section>
+        <div class="mother-div">
 
+            <div class="card">
+                <h1><i class="fa-solid fa-users"></i> Staffs</h1>
+                <p>Total registered staff members</p>
+            </div>
+
+            <div class="card">
+                <h1><i class="fa-solid fa-trophy"></i> Top Staff</h1>
+                <p>Best performing staff overview</p>
+            </div>
+
+            <div class="card">
+                <h1><i class="fa-solid fa-layer-group"></i> Staff Types</h1>
+                <p>Staff category distribution</p>
+            </div>
+
+            <div class="card">
+                <h1><i class="fa-solid fa-money-bill-wave"></i> Total Staff Expense</h1>
+                <p>Monthly staff salary expenses</p>
+            </div>
+
+        </div>
+
+
+        <div class="container1">
+            <div class="card">Card 1</div>
+            <div class="card">Card 2</div>
+        </div>
+</section>
+
+@*Table Section*@
+
+    <p>
+        <a asp-action="Create">Create New</a>
+    </p>
+<section>
+        <div class="table">
+            <table border="1" style="width: 100%; border-collapse: collapse; text-align: center;">
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Name)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.StaffRole)
+                        </th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Name)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.StaffRole)
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+</section>
+
+@*-----page wrapper end ----*@
 </div>
+
+
