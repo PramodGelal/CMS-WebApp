@@ -91,7 +91,13 @@ namespace Authentication.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             //----------------- Staff - Role ----------------
-         
+
+            modelBuilder.Entity<Staff>()
+                .HasOne(s => s.StaffRole)
+                .WithMany(r => r.Staffs)
+                .HasForeignKey(s => s.StaffRoleId);
+
+
 
             // ---------------- OPTIONAL CONFIGS ----------------
 

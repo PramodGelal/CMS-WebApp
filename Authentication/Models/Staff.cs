@@ -26,7 +26,12 @@ namespace Authentication.Models
 
         public bool IsActive { get; set; } = true;
 
-        public string? StaffRole { get; set; }
+     
+        // FK → StaffRole
+        public int StaffRoleId { get; set; }
+
+        [ForeignKey("StaffRoleId")]
+        public StaffRole? StaffRole { get; set; }
 
     }
 }

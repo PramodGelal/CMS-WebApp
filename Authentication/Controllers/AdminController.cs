@@ -17,10 +17,12 @@ namespace Authentication.Controllers
             _db = db;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index() 
         {
             return View();
         }
+
+     
 
         // CREATE COURSE
         [HttpGet]
@@ -151,10 +153,11 @@ namespace Authentication.Controllers
 
         //For Students Data
         [HttpGet]
-        public IActionResult StudentData()
+        public IActionResult StudentData(int count = 10)
         {
-            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewBag.Student = _db.Students.Include(s => s.guardian).Take(count).ToList();
             ViewBag.Course = _db.Courses.ToList();
+            ViewData["Count"] = count;
             return View();
         }
         [HttpPost]

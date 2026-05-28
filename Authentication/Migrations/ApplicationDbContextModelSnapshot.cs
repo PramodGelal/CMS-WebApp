@@ -205,10 +205,7 @@ namespace Authentication.Migrations
                     b.Property<decimal>("Salary")
                         .HasColumnType("numeric");
 
-                    b.Property<string>("StaffRole")
-                        .HasColumnType("text");
-
-                    b.Property<int?>("StaffRoleId")
+                    b.Property<int>("StaffRoleId")
                         .HasColumnType("integer");
 
                     b.HasKey("Id");
@@ -643,9 +640,13 @@ namespace Authentication.Migrations
 
             modelBuilder.Entity("Authentication.Models.Staff", b =>
                 {
-                    b.HasOne("Authentication.Models.StaffRole", null)
+                    b.HasOne("Authentication.Models.StaffRole", "StaffRole")
                         .WithMany("Staffs")
-                        .HasForeignKey("StaffRoleId");
+                        .HasForeignKey("StaffRoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("StaffRole");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>

@@ -22,7 +22,8 @@ namespace Authentication.Controllers
         // GET: Staffs
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Staffs.ToListAsync());
+            var applicationDbContext = _context.Staffs.Include(s => s.StaffRole);
+            return View(await applicationDbContext.ToListAsync());
         }
 
         // GET: Staffs/Details/5
@@ -34,6 +35,7 @@ namespace Authentication.Controllers
             }
 
             var staff = await _context.Staffs
+                .Include(s => s.StaffRole)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (staff == null)
             {
@@ -46,6 +48,7 @@ namespace Authentication.Controllers
         // GET: Staffs/Create
         public IActionResult Create()
         {
+            ViewData["StaffRoleId"] = new SelectList(_context.StaffRoles, "Id", "Name");
             return View();
         }
 
@@ -54,7 +57,7 @@ namespace Authentication.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("Id,Name,Role")] Staff staff)
+        public async Task<IActionResult> Create([Bind("Id,Name,Email,PhoneNumber,Address,DateOfJoining,Salary,IsActive,StaffRoleId")] Staff staff)
         {
             if (ModelState.IsValid)
             {
@@ -62,6 +65,13 @@ namespace Authentication.Controllers
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Index));
             }
+
+            foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+            {
+                Console.WriteLine(error.ErrorMessage);
+            }
+
+            ViewData["StaffRoleId"] = new SelectList(_context.StaffRoles, "Id", "Name", staff.StaffRoleId);
             return View(staff);
         }
 
@@ -78,6 +88,7 @@ namespace Authentication.Controllers
             {
                 return NotFound();
             }
+            ViewData["StaffRoleId"] = new SelectList(_context.StaffRoles, "Id", "Name", staff.StaffRoleId);
             return View(staff);
         }
 
@@ -86,7 +97,7 @@ namespace Authentication.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Role")] Staff staff)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Email,PhoneNumber,Address,DateOfJoining,Salary,IsActive,StaffRoleId")] Staff staff)
         {
             if (id != staff.Id)
             {
@@ -113,6 +124,7 @@ namespace Authentication.Controllers
                 }
                 return RedirectToAction(nameof(Index));
             }
+            ViewData["StaffRoleId"] = new SelectList(_context.StaffRoles, "Id", "Name", staff.StaffRoleId);
             return View(staff);
         }
 
@@ -125,6 +137,7 @@ namespace Authentication.Controllers
             }
 
             var staff = await _context.Staffs
+                .Include(s => s.StaffRole)
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (staff == null)
             {
