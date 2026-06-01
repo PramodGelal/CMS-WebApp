@@ -23,7 +23,7 @@
     
 }
 
-.table_elements {
+.table_top_elements {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -31,3 +31,17 @@
     flex-wrap: wrap;
     gap: 10px;
 }
+
+
+.form_actions {
+    display: flex;
+
+    margin-left: 5vw;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+    .form_actions form {
+        margin: 0; /* removes default form margin that pushes delete button out of alignment */
+    }

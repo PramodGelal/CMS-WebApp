@@ -157,6 +157,7 @@ namespace Authentication.Controllers
         {
             ViewBag.Student = _db.Students.Include(s => s.guardian).Take(count).ToList();
             ViewBag.Course = _db.Courses.ToList();
+            ViewBag.TotalStudents = _db.Students.Count(); //counts all rows in students
             ViewData["Count"] = count;
             return View();
         }
