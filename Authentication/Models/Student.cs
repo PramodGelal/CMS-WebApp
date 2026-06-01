@@ -17,6 +17,8 @@ namespace Authentication.Models
         public Guardian guardian { get; set; }
         public int CourseId { get; set; }
         public Course? Course { get; set; }
+        public int SemesterId { get; set; }
+        public Semester? Semester { get; set; }
         [EmailAddress]
         [Required]
         public string Email { get; set; }
