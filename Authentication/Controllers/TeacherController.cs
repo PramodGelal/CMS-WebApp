@@ -27,5 +27,11 @@ namespace Authentication.Controllers
             var semesters = _db.Semesters.Where(s => s.CourseId == courseId).ToList();
             return Json(semesters);
         }
+        [HttpPost]
+        public IActionResult GetStudentsByCourse(int CourseId)
+        {
+            var students = _db.Students.Where(s => s.CourseId == CourseId).ToList();
+            return Json(students);
+        }
     }
 }

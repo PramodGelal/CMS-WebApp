@@ -206,6 +206,7 @@ namespace Authentication.Controllers
                             .SelectMany(s => s.Subjects)
                             .ToList();
                     }
+                    student.SemesterId=course.Semesters.First().Id;
 
                     _db.Students.Add(student);
                     _db.SaveChanges();

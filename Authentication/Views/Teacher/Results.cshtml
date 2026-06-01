@@ -9,6 +9,9 @@
 <select id="semesterSelect">
     <option selected disabled>--Select a Semester--</option>
 </select>
+<select id="studentSelect">
+    <option selected disabled>--Select a Student--</option>
+    </select>
 
 
 
@@ -37,7 +40,7 @@
                    
                     option.textContent = semester.name;
                     semesterSelect.appendChild(option);
-                    option.style.color="Black";
+                  
                 });
             }
 
@@ -46,7 +49,30 @@
             semesterSelect.innerHTML = '<option selected disabled>--Error loading semesters--</option>';
             return;
         }
+        const studentSelect = document.getElementById('studentSelect');
+        studentSelect.innerHTML = '<option selected disabled>--Loading Students--</option>';
+        try{
+            const response = await fetch(`/Teacher/GetStudentsByCourse?CourseId=${courseId}`,{
+                method:"Post"
+            });
+            const students = await response.json();
+            if(students.length === 0){
+                studentSelect.innerHTML = '<option selected disabled>--No students available--</option>';
+                return;
+            }
+            else{
+                studentSelect.innerHTML = '<option selected disabled>--Select a Student--</option>';
+                students.forEach(student => {
+                    const option = document.createElement('option');
+                    option.value = student.id;
+                    option.textContent = student.name;
+                    studentSelect.appendChild(option);
+                });
+            }
+        }catch(error){
+            console.error('Error fetching students:',error);
+            studentSelect.innerHTML = '<option selected disabled>--Error loading students--</option>';
+            return;
+        }
     });
-
-
-</script>
+   </script>

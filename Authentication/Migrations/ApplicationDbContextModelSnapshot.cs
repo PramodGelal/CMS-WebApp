@@ -280,11 +280,16 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("SemesterId")
+                        .HasColumnType("integer");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CourseId");
 
                     b.HasIndex("GuardianId");
+
+                    b.HasIndex("SemesterId");
 
                     b.ToTable("Students");
                 });
@@ -669,7 +674,15 @@ namespace Authentication.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Authentication.Models.Semester", "Semester")
+                        .WithMany("Students")
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Course");
+
+                    b.Navigation("Semester");
 
                     b.Navigation("guardian");
                 });
@@ -775,6 +788,8 @@ namespace Authentication.Migrations
             modelBuilder.Entity("Authentication.Models.Semester", b =>
                 {
                     b.Navigation("Results");
+
+                    b.Navigation("Students");
 
                     b.Navigation("Subjects");
                 });
