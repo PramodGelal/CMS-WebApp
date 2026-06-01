@@ -1,7 +1,9 @@
 ﻿using Authentication.Data;
 using Authentication.Models;
+using Authentication.Services;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,14 +11,23 @@ namespace Authentication.Controllers
 {
     [Authorize(Roles = "Admin")]
     public class AdminController : Controller
-    {   
+    {
+        private readonly IEmailSender _emailSender;
+        private readonly UserManager<IdentityUser> _userManager;
         private readonly ApplicationDbContext _db;
 
-        public AdminController(ApplicationDbContext db)
+        public AdminController(ApplicationDbContext db,
+             IEmailSender emailSender,
+             UserManager<IdentityUser> userManager
+
+
+            )
         {
+
+            _emailSender = emailSender;
+            _userManager = userManager;
             _db = db;
         }
-
         public async Task<IActionResult> Index() 
         {
             return View();
@@ -151,27 +162,43 @@ namespace Authentication.Controllers
             return View(staff);
         }
 
-        //For Students Data
         [HttpGet]
-        public IActionResult StudentData(int count = 10)
+        public IActionResult StudentData()
         {
-            ViewBag.Student = _db.Students.Include(s => s.guardian).Take(count).ToList();
+            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
             ViewBag.Course = _db.Courses.ToList();
-            ViewBag.TotalStudents = _db.Students.Count(); //counts all rows in students
-            ViewData["Count"] = count;
             return View();
         }
         [HttpPost]
-        public IActionResult StudentData(Student student)
+        public async Task<IActionResult> StudentData(Student student)
         {
 
-            ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s=>s.Course).ToList();
+            ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
             ViewBag.Course = _db.Courses.ToList();
+
             if (ModelState.IsValid)
             {
+                var userexist = await _userManager.FindByEmailAsync(student.Email);
+                if (userexist != null)
+                {
+                    ViewData["FormFailed"] = "Email already exists";
+                    ModelState.AddModelError("Email", "Email already exists.");
+                    return View(student);
+                }
+                var user = new IdentityUser { UserName = student.Email, Email = student.Email };
+                Random random = new Random();
+                var password = "Student@" + random.Next(100, 1000);
+                var result = await _userManager.CreateAsync(user, password);
+                if (result.Succeeded)
+                {
 
-                _db.Students.Add(student);
-                _db.SaveChanges();
+                    await _userManager.AddToRoleAsync(user, "User");
+                    await _emailSender.SendEmailAsync(
+               user.Email, "App login Detail", "Hello " + student.Name + " your app login detail is " + " username : " + student.Email + " Password: " + password);
+                    _db.Students.Add(student);
+                    _db.SaveChanges();
+                }
+
                 return RedirectToAction("StudentData");
             }
 

@@ -2,6 +2,8 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
+
+//Staff
 namespace Authentication.Models
 {
     public class Staff
@@ -20,13 +22,16 @@ namespace Authentication.Models
 
         public string? Address { get; set; }
 
+
+        [Required]
         public DateTime DateOfJoining { get; set; }
 
+        [Range(0, double.MaxValue)]   //prevents -ve salaries
         public decimal Salary { get; set; }
 
         public bool IsActive { get; set; } = true;
 
-     
+
         // FK → StaffRole
         public int StaffRoleId { get; set; }
 

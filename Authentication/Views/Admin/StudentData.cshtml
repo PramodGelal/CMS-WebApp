@@ -66,8 +66,14 @@
                            placeholder="Search student..."
                            style="margin-left: -100px; margin-top: 5px;">
                </div>
-
-                <!-- ADD BUTTON -->
+               @if (ViewData["FormFailed"] != null)
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.getElementById('overlayForm').style.display = 'flex';
+        });
+    </script>
+}
                 <button onclick="document.getElementById('overlayForm').style.display='flex'">
                     + Add Student
                 </button>
@@ -116,7 +122,7 @@
                                            asp-for="Email"
                                            placeholder="Email"
                                            required>
-
+                                           <span asp-validation-for="Email" class="text-danger"></span>
                                     <label>Date of Birth</label>
 
                                     <input asp-for="Dob"
@@ -149,6 +155,7 @@
                                            asp-for="guardian.Name"
                                            placeholder="Guardian Name"
                                            required>
+                                           <span asp-validation-for="guardian.Name" class="text-danger"></span>
 
                                     <input type="tel"
                                            asp-for="guardian.Pnone"
