@@ -1,0 +1,106 @@
+﻿@*Staff Data File*@
+
+@model Staff
+
+@{
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/Sections.css">
+    <link rel="stylesheet" href="~/css/Form.css">         @*For form pop out*@
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+
+<div class="page-wrapper">
+    <h1> STAFF DATA HERE</h1>
+
+    <!-- STAFF TABLE-->
+    <section>
+
+        <div class="table1">
+
+            <!--Just for elements above the table-->
+            <div class="table_top_elements">
+                <div style="display:flex">
+                    <h1>Total Staff: @ViewBag.TotalStaff</h1>
+                </div>
+
+                
+                <!-- ADD BUTTON -->
+                <button onclick="document.getElementById('overlayForm').style.display='flex'">
+                    + Add Staff
+                </button>
+
+                <!--Overlay for Staff Adder-->
+                <div id="overlayForm" class="popup">
+                    <div class="form-container">
+
+                        <!--Close button-->
+                        <button onclick="document.getElementById('overlayForm').style.display='none'"
+                                style="position:absolute; top:10px; left:15px; font-size:20px; background:none; border:none; cursor:pointer; color:black;">
+                            &times;
+                        </button>
+
+                        <!--Staff ADD Form-->
+                        <form asp-controller="Admin"
+                              asp-action="StaffData"
+                              method="post">
+
+                            <div class="form-section">
+                                <h2>Staff Details</h2>
+
+                                <div class="form-grid" style="
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 15px;
+                                    ">
+
+                                    <input type="text" asp-for="Name" placeholder="Staff Name" required />
+
+                                    <input type="email" asp-for="Email" placeholder="Staff Email" required />
+
+                                    <input type="tel" asp-for="PhoneNumber" placeholder="Phone Number" required />
+
+                                    <input type="text" asp-for="Address" placeholder="Address" required />
+
+                                    <div>
+                                        <label>Date of Joining</label>
+                                        <input type="date" asp-for="DateOfJoining" required />
+                                    </div>
+
+                                    <select asp-for="StaffRoleId" asp-items="ViewBag.StaffRoles" required>
+                                        <option value="">Select Role</option>
+                                    </select>
+
+                                    <input type="number" asp-for="Salary" placeholder="Salary" required />
+
+                                    <label class="checkbox">
+                                        Is Active
+                                        <input type="checkbox" asp-for="IsActive" />
+                                    </label>
+
+                                </div>
+                            </div>
+
+                            <!-- SUBMIT -->
+
+                            <button type="submit"
+                                    class="submit-btn">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+                                Add Staff
+
+                            </button>
+
+                        </form>
+                    
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </div>
