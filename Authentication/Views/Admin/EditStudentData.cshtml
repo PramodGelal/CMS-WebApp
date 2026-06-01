@@ -1,0 +1,93 @@
+﻿@model Student
+
+<link rel="stylesheet" href="~/css/Sections.css">
+<div class="form-container">
+
+    <form asp-controller="Admin"
+          asp-action="EditStudentData"
+          method="post">
+
+        <!-- STUDENT DETAILS -->
+
+        <div class="form-section">
+
+            <h2>Student Details</h2>
+
+            <input type="text"
+                   asp-for="Name"
+                   placeholder="Student Name"
+                   required>
+
+            <input type="text"
+                   asp-for="Address"
+                   placeholder="Address"
+                   required>
+
+            <input type="tel"
+                   asp-for="Phone"
+                   placeholder="Phone Number"
+                   required>
+
+            <input type="email"
+                   asp-for="Email"
+                   placeholder="Email"
+                   required>
+            <span asp-validation-for="Email" style="color:red"></span>
+            <label>Date of Birth</label>
+
+            <input asp-for="Dob"
+                   type="date">
+
+            <select asp-for="CourseId" required>
+
+                <option disabled selected>
+                    Select Course
+                </option>
+
+                @foreach (var course in ViewBag.Course)
+                {
+                    <option value="@course.Id">
+                        @course.Name
+                    </option>
+                }
+
+            </select>
+
+        </div>
+
+        <!-- GUARDIAN DETAILS -->
+
+        <div class="form-section">
+
+            <h2>Guardian Details</h2>
+
+            <input type="text"
+                   asp-for="guardian.Name"
+                   placeholder="Guardian Name"
+                   required>
+
+            <input type="tel"
+                   asp-for="guardian.Pnone"
+                   placeholder="Guardian Phone"
+                   required>
+
+            <input type="text"
+                   asp-for="guardian.Relation"
+                   placeholder="Relation"
+                   required>
+
+        </div>
+
+        <!-- SUBMIT -->
+
+        <button type="submit"
+                class="submit-btn">
+
+            <i class="fa-solid fa-paper-plane"></i>
+            Submit Student
+
+        </button>
+
+    </form>
+
+</div>
