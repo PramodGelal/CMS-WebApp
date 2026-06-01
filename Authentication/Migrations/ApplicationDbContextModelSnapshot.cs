@@ -133,20 +133,17 @@ namespace Authentication.Migrations
                     b.Property<string>("Grade")
                         .HasColumnType("text");
 
-                    b.Property<double>("Marks")
-                        .HasColumnType("double precision");
+                    b.Property<int>("SemesterId")
+                        .HasColumnType("integer");
 
                     b.Property<int>("StudentId")
                         .HasColumnType("integer");
 
-                    b.Property<int>("SubjectId")
-                        .HasColumnType("integer");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("SemesterId");
 
-                    b.HasIndex("SubjectId");
+                    b.HasIndex("StudentId");
 
                     b.ToTable("Results");
                 });
@@ -303,10 +300,19 @@ namespace Authentication.Migrations
                     b.Property<int>("Credit")
                         .HasColumnType("integer");
 
+                    b.Property<int>("FullMark")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
+
+                    b.Property<int>("ObtainMark")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("PassMark")
+                        .HasColumnType("integer");
 
                     b.Property<int?>("SemesterId")
                         .HasColumnType("integer");
@@ -610,21 +616,21 @@ namespace Authentication.Migrations
 
             modelBuilder.Entity("Authentication.Models.Result", b =>
                 {
+                    b.HasOne("Authentication.Models.Semester", "Semester")
+                        .WithMany("Results")
+                        .HasForeignKey("SemesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Authentication.Models.Student", "Student")
                         .WithMany("Results")
                         .HasForeignKey("StudentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Authentication.Models.Subject", "Subject")
-                        .WithMany()
-                        .HasForeignKey("SubjectId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("Semester");
 
                     b.Navigation("Student");
-
-                    b.Navigation("Subject");
                 });
 
             modelBuilder.Entity("Authentication.Models.Semester", b =>
@@ -768,6 +774,8 @@ namespace Authentication.Migrations
 
             modelBuilder.Entity("Authentication.Models.Semester", b =>
                 {
+                    b.Navigation("Results");
+
                     b.Navigation("Subjects");
                 });
 

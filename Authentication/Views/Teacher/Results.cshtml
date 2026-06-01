@@ -1,0 +1,52 @@
+﻿
+<select id="courseSelect">
+    <option selected disabled>--Select a course--</option>
+    @foreach (var course in ViewBag.courses)
+    {
+        <option value="@course.Id">@course.Name</option>
+    }
+</select>
+<select id="semesterSelect">
+    <option selected disabled>--Select a Semester--</option>
+</select>
+
+
+
+
+<script>
+    document.getElementById('courseSelect').addEventListener('change',async function(){
+        const courseId = this.value;
+
+        const semesterSelect = document.getElementById('semesterSelect');
+        semesterSelect.innerHTML = '<option selected disabled>--Looading Semester--</option>';
+        try{
+        const response = await fetch(`/Teacher/GetSemesterByCourse?courseId=${courseId}`,{
+
+            method:"Post"
+        });
+        const semesters = await response.json();
+
+        if(semesters.length === 0){
+            semesterSelect.innerHTML = '<option selected disabled>--No semesters available--</option>';
+            return;}
+            else{
+                semesterSelect.innerHTML = '<option selected disabled>--Select a Semester--</option>';
+                semesters.forEach(semester => {
+                    const option = document.createElement('option');
+                    option.value = semester.id;
+                   
+                    option.textContent = semester.name;
+                    semesterSelect.appendChild(option);
+                    option.style.color="Black";
+                });
+            }
+
+        }catch(error){
+            console.error('Error fetching semesters:',error);
+            semesterSelect.innerHTML = '<option selected disabled>--Error loading semesters--</option>';
+            return;
+        }
+    });
+
+
+</script>

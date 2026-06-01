@@ -195,6 +195,18 @@ namespace Authentication.Controllers
                     await _userManager.AddToRoleAsync(user, "User");
                     await _emailSender.SendEmailAsync(
                user.Email, "App login Detail", "Hello " + student.Name + " your app login detail is " + " username : " + student.Email + " Password: " + password);
+                    var course = _db.Courses
+    .Include(c => c.Semesters)
+        .ThenInclude(s => s.Subjects)
+    .FirstOrDefault(c => c.Id == student.CourseId);
+
+                    if (course != null)
+                    {
+                        student.Subjects = course.Semesters
+                            .SelectMany(s => s.Subjects)
+                            .ToList();
+                    }
+
                     _db.Students.Add(student);
                     _db.SaveChanges();
                 }

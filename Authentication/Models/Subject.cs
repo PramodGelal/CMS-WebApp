@@ -11,6 +11,9 @@ namespace Authentication.Models
         public string SubjectCode { get; set; }
         [Required]
         public int Credit { get; set; }
+        public int FullMark { get; set; }
+        public int PassMark { get; set; }
+        public int ObtainMark { get; set; }
         public int? SemesterId { get; set; }// different course ko sem ko name same vaya pani id diff xa 
         public Semester? Semester { get; set; }
         public List<Student>? Students { get; set; }

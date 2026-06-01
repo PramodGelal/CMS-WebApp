@@ -1,0 +1,9 @@
+﻿@foreach (var student in ViewBag.student)
+{
+    <p>@student.Name</p>
+    <p>@student.Id</p>
+    @foreach (var subject in student.Subjects)
+    {
+        <p>@subject.Name</p>
+    }
+}

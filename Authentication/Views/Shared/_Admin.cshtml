@@ -7,6 +7,25 @@
 
     <link rel="stylesheet" href="~/css/admin.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        .menucreatepr {
+            position: relative;
+            cursor: pointer;
+            
+        }
+        .submenupr {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            padding: 10px;
+            gap: 10px;
+            background-color: white;
+            display: none;
+            border: 1px solid #ccc;
+            flex-direction: column;
+        }
+
+    </style>
 </head>
 
 <body>
@@ -26,13 +45,17 @@
 <ul class="nav-links">
     <li><a href="#">Home</a></li>
     <li><a asp-controller="Admin" asp-action="StudentData">Student Detail</a></li>
-    <li><a asp-controller="Admin" asp-action="AddTeacher">Add Teacher</a></li>
  
     <li><a asp-controller="Staffs" asp-action="Index">Staff</a></li>
 
     <li></>
-                <li><a asp-controller="Admin" asp-action="CreateSubject">Subject</a></li>
-    <li><a asp-controller="Admin" asp-action="CreateCourseAndSemester">CreateCourseAndSemester</a></li>
+        <li class="menucreatepr">
+            Create New
+            <ul class="submenupr" style="display: none;">
+                <li><a asp-controller="Admin" asp-action="CreateSubject">Student</a></li>
+                <li><a asp-controller="Admin" asp-action="CreateCourseAndSemester">CreateCourseAndSemester</a></li>
+                </ul>
+        </li>
     
 
 </ul>
@@ -54,4 +77,17 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
 </body>
+<script>
+    let menucreate = document.querySelector('.menucreatepr');
+    let submenu = document.querySelector('.submenupr');
+    menucreate.addEventListener('click', () => {
+        submenu.style.display = submenu.style.display === 'flex' ? 'none' : 'flex';
+     document.addEventListener('click', (event) => {
+            if (!menucreate.contains(event.target) && !submenu.contains(event.target)) {
+                submenu.style.display = 'none';
+            }
+        });
+
+    });
+</script>
 </html>

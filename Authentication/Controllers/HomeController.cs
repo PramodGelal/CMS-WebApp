@@ -2,6 +2,7 @@ using Authentication.Data;
 using Authentication.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace Authentication.Controllers
@@ -24,6 +25,14 @@ namespace Authentication.Controllers
 
         public IActionResult Subject()
         {
+            if (User.Identity.IsAuthenticated)
+            {
+                ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Subjects).ToList();
+                ViewBag.userName=User.Identity.Name;
+                ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Subjects).ToList();
+
+                return View();
+            }
 
 
             return View();

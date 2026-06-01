@@ -83,12 +83,12 @@ namespace Authentication.Data
                 .WithMany(s => s.Results)
                 .HasForeignKey(r => r.StudentId)
                 .OnDelete(DeleteBehavior.Cascade);
-
+           
             modelBuilder.Entity<Result>()
-                .HasOne(r => r.Subject)
-                .WithMany()
-                .HasForeignKey(r => r.SubjectId)
-                .OnDelete(DeleteBehavior.Restrict);
+        .HasOne(r => r.Semester)
+        .WithMany(s => s.Results)
+        .HasForeignKey(r => r.SemesterId)
+        .OnDelete(DeleteBehavior.Restrict); 
 
             //----------------- Staff - Role ----------------
 
