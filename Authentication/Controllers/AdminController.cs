@@ -5,6 +5,7 @@ using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Authentication.Controllers
@@ -165,20 +166,20 @@ namespace Authentication.Controllers
         }
 
         //CREATE STAFF
+        // CREATE STAFF
         [HttpPost]
-        public IActionResult StaffData(Staff staff)    //asp-action: StaffData in view is calling this method and passing the staff object to it
+        public IActionResult StaffData(Staff staff)
         {
-
             ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
-            ViewBag.StaffRoles = _db.StaffRoles.ToList();
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ keep only this
+                                                                                        // DELETE the duplicate line below it
+
             if (ModelState.IsValid)
             {
-
                 _db.Staffs.Add(staff);
                 _db.SaveChanges();
                 return RedirectToAction("StaffData");
             }
-
             return View(staff);
         }
 
@@ -186,10 +187,10 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult StaffData(int count = 10)
         {
-            ViewBag.StaffRoles = _db.StaffRoles.ToList();
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ fix this too
             ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
             ViewBag.Course = _db.Courses.ToList();
-            ViewBag.TotalStaff = _db.Staffs.Count(); //counts all rows in staff
+            ViewBag.TotalStaff = _db.Staffs.Count();
             ViewData["Count"] = count;
             return View();
         }
@@ -208,7 +209,7 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
-            ViewBag.Course = _db.Courses.ToList();
+          
 
             if (ModelState.IsValid)
             {
