@@ -197,9 +197,17 @@ namespace Authentication.Controllers
         //------------------------------------------------------------------------
 
         [HttpGet]
-        public IActionResult StudentData()
+        public IActionResult StudentData(int count = 10)
         {
-            ViewBag.Student = _db.Students.Include(s => s.guardian).ToList();
+            ViewData["Count"] = count;
+
+            ViewBag.Student = _db.Students
+                .Include(s => s.Course)
+                .Include(s => s.guardian)
+                .Take(count)
+                .ToList();
+
+            ViewBag.TotalStudents = _db.Students.Count();
             ViewBag.Course = _db.Courses.ToList();
             return View();
         }

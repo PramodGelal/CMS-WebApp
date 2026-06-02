@@ -47,7 +47,7 @@
 
         <div class="table1">
             <div class="table_top_elements">
-               <div style="display:flex;">
+               <div style="display:flex; gap:100px;">
                     <h1>Top @ViewData["Count"] Students</h1>
 
                     @*Input field to take number of students to display*@
@@ -57,7 +57,9 @@
                             value="@ViewData["Count"]" min="1" placeholder="Enter number" 
                             style=
                             "font-size:1rem; width:5vw; margin-bottom:-20px; margin-top:-20px; text-align:center;"
+                             onchange="this.form.submit()"
                             />
+                            
                     </form>
 
                     @*Search Field*@
@@ -88,7 +90,7 @@
 
                         <!-- CLOSE BUTTON TOP LEFT -->
                         <button onclick="document.getElementById('overlayForm').style.display='none'"
-                                style="position:absolute; top:10px; right:15px; font-size:40px; background:none; border:none; cursor:pointer; color:black;">
+                                style="position:absolute; top:30px; right:15px; font-size:40px; background:none; border:none; cursor:pointer; color:black;">
                             &times;
                         </button>
 
@@ -212,6 +214,7 @@
                     @*Loop for displaying stored objects *@
                     @foreach (var student in ViewBag.Student)
                     {
+                       
                      <tr data-id="@student.Id"
                             data-name="@student.Name"
                             data-address="@student.Address"
@@ -479,6 +482,7 @@
               document.getElementById("searchInput");
 
           searchInput.addEventListener("keyup", function () {
+         
 
               const filter =
                   searchInput.value.toLowerCase();
@@ -498,8 +502,6 @@
       });
 
 </script>
-<<<<<<< HEAD
-=======
 
 
 <!--SCript for details-->
@@ -525,7 +527,6 @@
 </script>
 
 <!--Script for search-->
->>>>>>> d9cfcde0e8b2360ebf5409d0aac18c8970916c51
 <script>
   
     document.getElementById("courseselect").addEventListener("change", async function () {
