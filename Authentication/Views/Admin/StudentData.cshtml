@@ -1,5 +1,8 @@
 ﻿@model Student
 
+<!--model Authentication.ViewModels.StudentDataViewModel -->
+
+
 @{
     ViewData["Title"] = "Student Dashboard";
 }
@@ -10,6 +13,8 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
+
+
 
 <div class="page-wrapper">
 
@@ -218,7 +223,7 @@
                      <tr data-id="@student.Id"
                             data-name="@student.Name"
                             data-address="@student.Address"
-                            data-phone="@student.Phone"
+                            data-phone="@student.Phone"cls
                             data-email="@student.Email"
                             data-dob="@student.Dob.ToString("yyyy-MM-dd")"
                             data-course="@student.Course.Name"
@@ -238,11 +243,12 @@
 
                             <td>@student.guardian.Name</td>
 
+                            <!---------------------------------------------------------->
+                            <!--ACTIONS-->
                             <td style="display:flex;
                                 gap:10px;
                                 justify-content:center;">
 
-                            @*Form Actions*@
                             <div class="form_actions">
                                     <!-- EDIT BUTTON -->
                                     <button class="btn-edit" onclick="openEditPopup(@student.Id)">
@@ -269,9 +275,8 @@
                                         </button>
                                     </form>
                             </div>
-
-
                             </td>
+                             <!---------------------------------------------------------->
 
                         </tr>
                     }
@@ -592,3 +597,4 @@
     });
 
 </script>
+
