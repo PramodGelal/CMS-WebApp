@@ -24,6 +24,10 @@
             border: 1px solid #ccc;
             flex-direction: column;
         }
+        a{
+                text-decoration: none;
+                
+        }
 
     </style>
 </head>
@@ -39,12 +43,15 @@
         <nav class="navbar">
 
             <div class="logo">
-                <h3>CMS</h3>
+              <a href="/Admin/Index"><h3>CMS</h3></a>
             </div>
 
 <ul class="nav-links">
-     <li><a asp-controller="Admin" asp-action="Index">Home</a></li>
+
+                <li><a href="/Admin/Index">Home</a></li>
+     
     <li><a asp-controller="Admin" asp-action="StudentData">Students</a></li>
+
  
     <li><a asp-controller="Admin" asp-action="StaffData">Staffs</a></li>
 
@@ -52,7 +59,7 @@
         <li class="menucreatepr">
             Create New
             <ul class="submenupr" style="display: none;">
-                <li><a asp-controller="Admin" asp-action="CreateSubject">Student</a></li>
+                <li><a asp-controller="Admin" asp-action="CreateSubject">Subject</a></li>
                 <li><a asp-controller="Admin" asp-action="CreateCourseAndSemester">CreateCourseAndSemester</a></li>
                 </ul>
         </li>
@@ -76,8 +83,7 @@
     @await RenderSectionAsync("Scripts", required: false)
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-</body>
-<script>
+    <script>
     let menucreate = document.querySelector('.menucreatepr');
     let submenu = document.querySelector('.submenupr');
     menucreate.addEventListener('click', () => {
@@ -90,4 +96,7 @@
 
     });
 </script>
+
+</body>
+
 </html>
