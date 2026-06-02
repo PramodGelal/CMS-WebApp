@@ -171,8 +171,7 @@ namespace Authentication.Controllers
         public IActionResult StaffData(Staff staff)
         {
             ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
-            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ keep only this
-                                                                                        // DELETE the duplicate line below it
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
 
             if (ModelState.IsValid)
             {
@@ -185,10 +184,10 @@ namespace Authentication.Controllers
 
         // READ
         [HttpGet]
-        public IActionResult StaffData(int count = 10)
+        public async Task<IActionResult> StaffData(int count = 10)
         {
-            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ fix this too
-            ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
+            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
             ViewBag.Course = _db.Courses.ToList();
             ViewBag.TotalStaff = _db.Staffs.Count();
             ViewData["Count"] = count;
