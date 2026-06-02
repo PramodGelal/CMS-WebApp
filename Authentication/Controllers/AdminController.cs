@@ -168,16 +168,35 @@ namespace Authentication.Controllers
         //CREATE STAFF
         // CREATE STAFF
         [HttpPost]
-        public IActionResult StaffData(Staff staff)
+        public async Task<IActionResult> StaffData(Staff staff)
         {
-            ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
+            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
             ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
 
             if (ModelState.IsValid)
             {
-                _db.Staffs.Add(staff);
-                _db.SaveChanges();
-                return RedirectToAction("StaffData");
+                var userexist = await _userManager.FindByEmailAsync(staff.Email);
+                if (userexist != null)
+                {
+                    ViewData["FormFailed"] = "Email already exists";
+                    ModelState.AddModelError("Email", "Email already exists.");
+                    return View(staff);
+                }
+                var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
+                Random random = new Random();
+                var password = "Staff@" + random.Next(100, 1000);
+                var result = await _userManager.CreateAsync(user, password);
+                if (result.Succeeded)
+                {
+
+                    await _userManager.AddToRoleAsync(user, "Staff");
+                    await _emailSender.SendEmailAsync(
+               user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
+
+                    _db.Staffs.Add(staff);
+                    _db.SaveChanges();
+                    return View(staff);
+                }
             }
             return View(staff);
         }

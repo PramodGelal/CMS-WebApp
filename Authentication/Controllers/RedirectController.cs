@@ -13,6 +13,9 @@ namespace Authentication.Controllers
 
                 if (User.IsInRole("User"))
                     return RedirectToAction("Index", "Home");
+
+                if (User.IsInRole("Staff"))
+                    return RedirectToAction("Index", "Teacher");
             }
 
             return RedirectToAction("Login", "Account");
