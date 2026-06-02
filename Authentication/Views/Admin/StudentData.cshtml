@@ -128,7 +128,7 @@
                                     <input asp-for="Dob"
                                            type="date">
 
-                                    <select asp-for="CourseId" required>
+                                    <select asp-for="CourseId" id="courseselect" required>
 
                                         <option disabled selected>
                                             Select Course
@@ -142,6 +142,11 @@
                                         }
 
                                     </select>
+                                    <select asp-for="SemesterId" id="semesterselect" required>
+                                        <option disabled selected>
+                                            Select Semester
+                                        </option>
+                                    </select>           
 
                                 </div>
 
@@ -278,13 +283,19 @@
                                 <input type="email" id="editEmail" name="Email" placeholder="Email" required />
                                 <label>Date of Birth</label>
                                 <input type="date" id="editDob" name="Dob" />
-                                <select id="editCourseId" name="CourseId" required>
-                                    <option disabled selected>Select Course</option>
-                                    @foreach (var course in ViewBag.Course)
-                                    {
-                                        <option value="@course.Id">@course.Name</option>
-                                    }
+                            <select id="editCourseId" name="CourseId" required>
+                                <option disabled selected>Select Course</option>
+                                @foreach (var course in ViewBag.Course)
+                                {
+                                    <option value="@course.Id">@course.Name</option>
+                                }
+                            </select>
+                                
+                                <select id="editSemesterId" name="SemesterId" required>
+                                    <option disabled selected>Select Semester</option>
+                                
                                 </select>
+                                 
                             </div>
 
                             <div class="form-section">
@@ -310,27 +321,169 @@
 
 @*script for edit*@
 <script>
-    function openEditPopup(id) {
-        fetch(`/Admin/EditStudentData?id=${id}`)
-            .then(res => res.json())
-            .then(student => {
-                document.getElementById('editId').value = student.id;
-                document.getElementById('editName').value = student.name;
-                document.getElementById('editAddress').value = student.address;
-                document.getElementById('editPhone').value = student.phone;
-                document.getElementById('editEmail').value = student.email;
-                document.getElementById('editDob').value = student.dob?.split('T')[0];
-                document.getElementById('editCourseId').value = student.courseId;
-                document.getElementById('editGuardianName').value = student.guardian?.name;
-                document.getElementById('editGuardianPhone').value = student.guardian?.pnone;
-                document.getElementById('editGuardianRelation').value = student.guardian?.relation;
 
-                document.getElementById('editOverlay').style.display = 'flex';
-            });
-    }
+
+      async function loadSemesters(courseId, selectedSemesterId = null) {
+
+
+          const semesterSelect = document.getElementById('editSemesterId');
+
+          semesterSelect.innerHTML =
+              '<option selected disabled>--Loading Semester--</option>';
+
+          try {
+            const response = await fetch(`/Teacher/GetSemesterByCourse?courseId=${courseId}`,{
+
+          method:"Post"
+      });
+
+              const semesters = await response.json();
+              alert("hello");
+
+              if (!semesters || semesters.length === 0) {
+
+                  semesterSelect.innerHTML =
+                      '<option selected disabled>--No semesters available--</option>';
+
+                  return;
+              }
+
+              semesterSelect.innerHTML =
+                  '<option disabled>--Select Semester--</option>';
+
+              semesters.forEach(semester => {
+
+                  const option = document.createElement('option');
+
+                  option.value = semester.id;
+                  option.textContent = semester.name;
+
+                  if (selectedSemesterId &&
+                      semester.id == selectedSemesterId) {
+
+                      option.selected = true;
+                  }
+
+                  semesterSelect.appendChild(option);
+              });
+
+          }
+          catch (error) {
+
+           alert( error);
+
+              semesterSelect.innerHTML =
+                  '<option selected disabled>--Error loading semesters--</option>';
+          }
+      }
+
+      async function openEditPopup(id) {
+
+          try {
+
+              const res =
+                  await fetch(`/Admin/EditStudentData?id=${id}`,);
+
+              const student = await res.json();
+
+              document.getElementById('editId').value = student.id;
+              document.getElementById('editName').value = student.name;
+              document.getElementById('editAddress').value = student.address;
+              document.getElementById('editPhone').value = student.phone;
+              document.getElementById('editEmail').value = student.email;
+              document.getElementById('editDob').value =
+                  student.dob?.split('T')[0];
+
+              document.getElementById('editCourseId').value =
+                  student.courseId;
+
+              document.getElementById('editGuardianName').value =
+                  student.guardian?.name ?? '';
+
+              document.getElementById('editGuardianPhone').value =
+                  student.guardian?.pnone ?? '';
+
+              document.getElementById('editGuardianRelation').value =
+                  student.guardian?.relation ?? '';
+
+              // Load semesters automatically
+              await loadSemesters(
+                  student.courseId,
+                  student.semesterId
+              );
+
+              document.getElementById('editOverlay').style.display = 'flex';
+          }
+          catch (error) {
+              console.error(error);
+          }
+      }
+
+      document.getElementById('editCourseId')
+          .addEventListener('change', function () {
+
+              loadSemesters(this.value);
+          });
+
+      document.addEventListener("DOMContentLoaded", function () {
+
+          const searchInput =
+              document.getElementById("searchInput");
+
+          searchInput.addEventListener("keyup", function () {
+
+              const filter =
+                  searchInput.value.toLowerCase();
+
+              const rows =
+                  document.querySelectorAll("#studentTable tbody tr");
+
+              rows.forEach(function (row) {
+
+                  const text =
+                      row.innerText.toLowerCase();
+
+                  row.style.display =
+                      text.includes(filter) ? "" : "none";
+              });
+          });
+      });
+
 </script>
-
 <script>
+  
+    document.getElementById("courseselect").addEventListener("change", async function () {
+        alert("Course changed");
+        const courseId = this.value;
+        const semesterSelect =
+            document.getElementById("semesterselect");
+        semesterSelect.innerHTML =
+            '<option selected disabled>--Loading Semester--</option>';
+        try {
+            const response = await fetch(`/Teacher/GetSemesterByCourse?courseId=${courseId}`,{
+          method:"Post"
+      });
+            const semesters = await response.json();
+            if (!semesters || semesters.length === 0) {
+                semesterSelect.innerHTML =
+                    '<option selected disabled>--No semesters available--</option>';
+                return;
+            }
+            semesterSelect.innerHTML =
+                '<option disabled>--Select Semester--</option>';
+            semesters.forEach(semester => {
+                const option = document.createElement('option');
+                option.value = semester.id;
+                option.textContent = semester.name;
+                semesterSelect.appendChild(option);
+            });
+        }
+        catch (error) {
+            console.error('Error fetching semesters:', error);
+            semesterSelect.innerHTML =
+                '<option selected disabled>--Error loading semesters--</option>';
+        }
+    });
 
     document.addEventListener("DOMContentLoaded", function () {
 

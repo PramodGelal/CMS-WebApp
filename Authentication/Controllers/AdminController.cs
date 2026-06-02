@@ -174,7 +174,7 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
-            ViewBag.Course = _db.Courses.ToList();
+            ViewBag.Course = _db.Courses.Include(c=>c.Semesters).ToList();
 
             if (ModelState.IsValid)
             {
@@ -221,7 +221,7 @@ namespace Authentication.Controllers
         [HttpGet]
         public IActionResult EditStudentData(int id)
         {
-            var student = _db.Students.Include(s => s.guardian).FirstOrDefault(s => s.Id == id);
+            var student = _db.Students.Include(s => s.guardian).Include(s => s.Semester).FirstOrDefault(s => s.Id == id);
             if (student == null) return NotFound();
 
             return Json(student);
