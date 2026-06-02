@@ -24,7 +24,7 @@ namespace Authentication.Models
 
 
         [Required]
-        public DateTime DateOfJoining { get; set; }
+        public DateOnly DateOfJoining { get; set; }
 
         [Range(0, double.MaxValue)]   //prevents -ve salaries
         public decimal Salary { get; set; }

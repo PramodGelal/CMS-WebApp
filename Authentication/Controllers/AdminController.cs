@@ -5,6 +5,7 @@ using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Authentication.Controllers
@@ -156,11 +157,45 @@ namespace Authentication.Controllers
             return RedirectToAction(
                 "CreateCourseAndSemester");
         }
+
+        //------------------------------------------------------------------------
         public async Task<IActionResult> StaffData()
         {
-            var staff = await _db.Staffs.ToListAsync();
+            var staff = await _db.Staffs.FirstOrDefaultAsync();   // to fetch staff records one by one
             return View(staff);
         }
+
+        //CREATE STAFF
+        // CREATE STAFF
+        [HttpPost]
+        public IActionResult StaffData(Staff staff)
+        {
+            ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ keep only this
+                                                                                        // DELETE the duplicate line below it
+
+            if (ModelState.IsValid)
+            {
+                _db.Staffs.Add(staff);
+                _db.SaveChanges();
+                return RedirectToAction("StaffData");
+            }
+            return View(staff);
+        }
+
+        // READ
+        [HttpGet]
+        public IActionResult StaffData(int count = 10)
+        {
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name"); // ✅ fix this too
+            ViewBag.Staff = _db.Staffs.Include(s => s.StaffRole).ToList();
+            ViewBag.Course = _db.Courses.ToList();
+            ViewBag.TotalStaff = _db.Staffs.Count();
+            ViewData["Count"] = count;
+            return View();
+        }
+
+        //------------------------------------------------------------------------
 
         [HttpGet]
         public IActionResult StudentData()
@@ -174,7 +209,11 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
+<<<<<<< HEAD
             ViewBag.Course = _db.Courses.Include(c=>c.Semesters).ToList();
+=======
+          
+>>>>>>> d9cfcde0e8b2360ebf5409d0aac18c8970916c51
 
             if (ModelState.IsValid)
             {
@@ -239,6 +278,9 @@ namespace Authentication.Controllers
             }
             return RedirectToAction("StudentData");
         }
+
+
+
 
         [HttpGet]
         public IActionResult CreateSubject()
@@ -318,14 +360,8 @@ namespace Authentication.Controllers
             ViewBag.Course = _db.Courses.ToList();
 
             return RedirectToAction("StudentData");
-           
-        
-        
+
         }
-
-
-
-
 
     }
 }

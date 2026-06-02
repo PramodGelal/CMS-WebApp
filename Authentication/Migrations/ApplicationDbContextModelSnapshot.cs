@@ -182,8 +182,8 @@ namespace Authentication.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("text");
 
-                    b.Property<DateTime>("DateOfJoining")
-                        .HasColumnType("timestamp with time zone");
+                    b.Property<DateOnly>("DateOfJoining")
+                        .HasColumnType("date");
 
                     b.Property<string>("Email")
                         .IsRequired()

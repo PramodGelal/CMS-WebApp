@@ -210,7 +210,16 @@
                     @*Loop for displaying stored objects *@
                     @foreach (var student in ViewBag.Student)
                     {
-                        <tr>
+                     <tr data-id="@student.Id"
+                            data-name="@student.Name"
+                            data-address="@student.Address"
+                            data-phone="@student.Phone"
+                            data-email="@student.Email"
+                            data-dob="@student.Dob.ToString("yyyy-MM-dd")"
+                            data-course="@student.Course.Name"
+                            data-guardian-name="@student.guardian.Name"
+                            data-guardian-phone="@student.guardian.Pnone"
+                            data-guardian-relation="@student.guardian.Relation">
 
                             <td>@student.Name</td>
 
@@ -233,6 +242,11 @@
                                     <!-- EDIT BUTTON -->
                                     <button class="btn-edit" onclick="openEditPopup(@student.Id)">
                                         <i class="fa-solid fa-pen"></i> Edit
+                                    </button>
+
+                                    <!--DETAILS BUTTON-->
+                                    <button class="btn-edit" onclick="openDetailsPopup(@student.Id)">
+                                        <i class="fa-solid fa-info"></i> Details
                                     </button>
 
                                     <!-- DELETE  BUTTON-->
@@ -313,6 +327,38 @@
                     </div>
 
                 </div>
+        </div>
+
+        <!-- DETAILS OVERLAY -->
+        <div id="detailsOverlay" class="popup" style="display:none;">
+            <div class="form_container">
+
+                <!-- CLOSE BUTTON -->
+                <button onclick="document.getElementById('detailsOverlay').style.display='none'"
+                        style="position:absolute; top:10px; left:15px; font-size:20px; background:none; border:none; cursor:pointer; color:black;">
+                    &times;
+                </button>
+
+                <div class="form-container">
+                    <div class="form-section">
+                        <h2>Student Details</h2>
+                        <p><strong>Name:</strong> <span id="detailName"></span></p>
+                        <p><strong>Address:</strong> <span id="detailAddress"></span></p>
+                        <p><strong>Phone:</strong> <span id="detailPhone"></span></p>
+                        <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+                        <p><strong>Date of Birth:</strong> <span id="detailDob"></span></p>
+                        <p><strong>Course:</strong> <span id="detailCourse"></span></p>
+                    </div>
+
+                    <div class="form-section">
+                        <h2>Guardian Details</h2>
+                        <p><strong>Name:</strong> <span id="detailGuardianName"></span></p>
+                        <p><strong>Phone:</strong> <span id="detailGuardianPhone"></span></p>
+                        <p><strong>Relation:</strong> <span id="detailGuardianRelation"></span></p>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </section>
 
@@ -450,6 +496,34 @@
       });
 
 </script>
+<<<<<<< HEAD
+=======
+
+
+<!--SCript for details-->
+<script>
+
+        // DETAILS
+    function openDetailsPopup(id) {
+        const row = document.querySelector(`tr[data-id="${id}"]`);
+
+        document.getElementById('detailName').textContent             = row.dataset.name;
+        document.getElementById('detailAddress').textContent          = row.dataset.address;
+        document.getElementById('detailPhone').textContent            = row.dataset.phone;
+        document.getElementById('detailEmail').textContent            = row.dataset.email;
+        document.getElementById('detailDob').textContent              = row.dataset.dob;
+        document.getElementById('detailCourse').textContent           = row.dataset.course;
+        document.getElementById('detailGuardianName').textContent     = row.dataset.guardianName;
+        document.getElementById('detailGuardianPhone').textContent    = row.dataset.guardianPhone;
+        document.getElementById('detailGuardianRelation').textContent = row.dataset.guardianRelation;
+
+        document.getElementById('detailsOverlay').style.display = 'flex';
+    }
+
+</script>
+
+<!--Script for search-->
+>>>>>>> d9cfcde0e8b2360ebf5409d0aac18c8970916c51
 <script>
   
     document.getElementById("courseselect").addEventListener("change", async function () {
