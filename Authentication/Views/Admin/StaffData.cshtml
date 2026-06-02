@@ -33,17 +33,17 @@
                     + Add Staff
                 </button>
 
-                <!--Overlay for Staff Adder-->
-                <div id="overlayForm" class="popup">
-                    <div class="form-container">
+                <!--ADD  OVERLAY-->
+                <div id="overlayForm" class="popup">    
+                    <div class="form-container" style="position: relative;">
 
-                        <!--Close button-->
+                        <!--ADD OVERLAY  - Close Button-->
                         <button onclick="document.getElementById('overlayForm').style.display='none'"
-                                style="position:absolute; top:10px; left:15px; font-size:20px; background:none; border:none; cursor:pointer; color:black;">
+                                style="position:absolute; top:10px; right:15px; font-size:40px; background: none ;border:none; cursor:pointer; color:black;">
                             &times;
                         </button>
 
-                        <!--Staff ADD Form-->
+                        <!--ADD STAFF FORM-->
                         <form asp-controller="Admin"
                               asp-action="StaffData"
                               method="post">
@@ -99,7 +99,43 @@
                     </div>
 
                 </div>
+
+                <!------------------------------------------------------------------------------------------->
+                <!-- STAFF TABLE -->
+                <table id="staffTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone Number</th>
+                            <th>Address</th>
+                            <th>Date of Joining</th>
+                            <th>Role</th>
+                            <th>Salary</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var staff in (IEnumerable<Authentication.Models.Staff>)ViewBag.Staff)
+                        {
+                            <tr>
+                                    
+                                <td>@staff.Name</td>
+                                <td>@staff.Email</td>
+                                <td>@staff.PhoneNumber</td>
+                                <td>@staff.Address</td>
+                                <td>@staff.DateOfJoining.ToShortDateString()</td>
+                                <td>@staff.StaffRole.Name</td>
+                                <td>@staff.Salary.ToString("C")</td>
+                                <td>@(staff.IsActive ? "Active" : "Inactive")</td>
+                            </tr>
+                        }
+                    </tbody>
+                
+                </table>
             </div>
+
+        </div>
 
         </section>
 
