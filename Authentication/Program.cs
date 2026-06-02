@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 // Add services to the container.
 
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 //Preventing Circular Reference Issues - added by Biggy
 builder.Services.AddControllersWithViews()
