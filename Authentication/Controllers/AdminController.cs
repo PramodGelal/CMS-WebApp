@@ -209,11 +209,8 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
-<<<<<<< HEAD
             ViewBag.Course = _db.Courses.Include(c=>c.Semesters).ToList();
-=======
-          
->>>>>>> d9cfcde0e8b2360ebf5409d0aac18c8970916c51
+
 
             if (ModelState.IsValid)
             {
