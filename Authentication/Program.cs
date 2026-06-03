@@ -1,13 +1,15 @@
 using Authentication.Data;
 using Authentication.Services;
+using Authentication.Services.StudentServices;
+using Authentication.Services.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 // Add services to the container.
+builder.Services.AddScoped<IAddStudentService, AddStudentService>();
 
-builder.Services.AddScoped<IStudentService, StudentService>();
 
 //Preventing Circular Reference Issues - added by Biggy
 builder.Services.AddControllersWithViews()
@@ -20,7 +22,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
-
+builder.Services.AddScoped<IUserService, UserService>();
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
