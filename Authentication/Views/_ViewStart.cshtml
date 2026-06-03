@@ -9,6 +9,10 @@
 
             Layout = "_Layout";
         }
+          else if (User.IsInRole("Teacher"))
+        {
+            Layout = "_Teacher"; 
+        }
         else if (User.IsInRole("Admin"))
         {
             Layout = "_Admin"; 

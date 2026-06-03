@@ -93,6 +93,10 @@ namespace Authentication.Controllers
                     {
                         return RedirectToAction("Index", "Home");
                     }
+                    else if (await _userManager.IsInRoleAsync(user, "Teacher"))
+                    {
+                        return RedirectToAction("Results", "Teacher");
+                    }
 
                     // Default redirect
                     return RedirectToAction("Index", "Home");

@@ -27,7 +27,6 @@ namespace Authentication.Controllers
         {
             if (User.Identity.IsAuthenticated)
             {
-                ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Subjects).ToList();
                 ViewBag.userName=User.Identity.Name;
                 ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Subjects).ToList();
 
@@ -35,6 +34,18 @@ namespace Authentication.Controllers
             }
 
 
+            return View();
+        }
+        [HttpGet]
+        public IActionResult DisplayResult()
+        {
+            if (User.Identity.IsAuthenticated)
+            {
+                ViewBag.userName = User.Identity.Name;
+                ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Results).ThenInclude(r => r.Subject).FirstOrDefault();
+
+              
+            }
             return View();
         }
 

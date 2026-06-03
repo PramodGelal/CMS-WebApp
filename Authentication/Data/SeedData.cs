@@ -11,7 +11,7 @@ namespace Authentication.Data
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
             // Define roles to create
-            string[] roles = { "Admin", "User", "Staff" };
+            string[] roles = { "Admin", "User", "Teacher" };
 
             foreach (var role in roles)
             {
