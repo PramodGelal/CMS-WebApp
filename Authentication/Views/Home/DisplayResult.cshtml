@@ -1,0 +1,37 @@
+﻿
+
+<style>
+tr{
+        border: 1px solid black;
+}
+
+    th {
+        border: 1px solid black;
+    }
+
+    td {
+        border: 1px solid black;
+    }
+
+  
+</style>
+    <table>
+    <thead>
+        @ViewBag.student.Name</thead>
+    
+<tr>
+<th>Subject</th>
+<th>Obtain Mark</th>     
+</tr>
+
+
+    @foreach (var results in ViewBag.student.Results)
+    {
+        <tr>
+        <td>@results.Subject.Name</td>
+        <td>@results.ObtainMark</td>
+         </tr>
+    }
+   
+</table>
+

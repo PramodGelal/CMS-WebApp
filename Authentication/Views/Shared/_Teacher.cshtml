@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Teacher Panel</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div class="bg-dark text-white p-3 vh-100" style="width:250px;">
+            <h4>Teacher Panel</h4>
+            <hr />
+
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a asp-controller="Teacher"
+                       asp-action="Dashboard"
+                       class="nav-link text-white">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Teacher"
+                       asp-action="Results"
+                       class="nav-link text-white">
+                        Results
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Teacher"
+                       asp-action="Students"
+                       class="nav-link text-white">
+                        Students
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a asp-controller="Account"
+                       asp-action="Logout"
+                       class="nav-link text-danger">
+                        Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-grow-1">
+            <nav class="navbar navbar-light bg-light shadow-sm px-3">
+                <span class="navbar-brand mb-0 h1">
+                    @ViewData["Title"]
+                </span>
+            </nav>
+
+            <div class="container-fluid p-4">
+                @RenderBody()
+            </div>
+        </div>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

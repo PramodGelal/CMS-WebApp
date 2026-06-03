@@ -182,21 +182,30 @@ namespace Authentication.Controllers
                     ModelState.AddModelError("Email", "Email already exists.");
                     return View(staff);
                 }
-                var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
-                Random random = new Random();
-                var password = "Staff@" + random.Next(100, 1000);
-                var result = await _userManager.CreateAsync(user, password);
-                if (result.Succeeded)
+                if (staff.StaffRoleId == 4)
                 {
+                    
+                    var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
+                    Random random = new Random();
+                    var password = "Staff@" + random.Next(100, 1000);
+                    var result = await _userManager.CreateAsync(user, password);
+                    if (result.Succeeded)
+                    {
 
-                    await _userManager.AddToRoleAsync(user, "Staff");
-                    await _emailSender.SendEmailAsync(
-               user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
+                        await _userManager.AddToRoleAsync(user, "Teacher");
+                        await _emailSender.SendEmailAsync(
+                   user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
 
-                    _db.Staffs.Add(staff);
-                    _db.SaveChanges();
-                    return View(staff);
+                        _db.Staffs.Add(staff);
+                        _db.SaveChanges();
+                        return View(staff);
+                    }
                 }
+                _db.Staffs.Add(staff);
+                _db.SaveChanges();
+                return View(staff);
+
+
             }
             return View(staff);
         }

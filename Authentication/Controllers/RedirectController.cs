@@ -10,12 +10,13 @@ namespace Authentication.Controllers
             {
                 if (User.IsInRole("Admin"))
                     return RedirectToAction("Index", "Admin");
+                if (User.IsInRole("Teacher"))
+                    return RedirectToAction("Results", "Teacher");
 
                 if (User.IsInRole("User"))
                     return RedirectToAction("Index", "Home");
 
-                if (User.IsInRole("Staff"))
-                    return RedirectToAction("Index", "Teacher");
+               
             }
 
             return RedirectToAction("Login", "Account");
