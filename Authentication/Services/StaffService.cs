@@ -28,5 +28,13 @@ namespace Authentication.Services
                 .AsNoTracking() // Improves performance for read-only queries
                 .ToListAsync();
         }
+
+        public async  Task<Staff?> GetByIdAsync(int id)
+        {
+             return await _context.Staffs
+                .Include(s => s.StaffRole) // Eager load the related Role data
+            .AsNoTracking() // Improves performance for read-only queries
+                .FirstOrDefaultAsync(s => s.Id == id);
+        }
     }
 }

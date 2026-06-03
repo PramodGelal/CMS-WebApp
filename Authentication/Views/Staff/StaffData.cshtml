@@ -93,6 +93,7 @@
 
 </div>
  <!------------------------------------------------------------------------------------------------->
+ <!-- TABLE -->
         <table>
             <thead>
                 <tr>
@@ -110,7 +111,7 @@
 
             @foreach (var staff in Model.StaffList)
             {
-                <tr>
+                 <tr>
                     <td>@staff.Name</td>
                     <td>@staff.Email</td>
                     <td>@staff.PhoneNumber</td>
@@ -133,10 +134,11 @@
                                 <i class="fa-solid fa-pen"></i> Edit
                             </button>
 
-                            <!--DETAILS BUTTON-->
-                            <button class="btn-edit" onclick="openDetailsPopup(@staff.Id)">
-                                <i class="fa-solid fa-info"></i> Details
-                            </button>
+                           <!--DETAILS BUTTON-->
+                                    <button class="btn-edit" onclick="openDetailsPopup(@staff.Id)">
+                                        <i class="fa-solid fa-info"></i> Details
+                                    </button>
+
 
                             <!-- DELETE  BUTTON-->
                             <form asp-controller="Admin"
@@ -161,8 +163,49 @@
         </table>
     </div>
 
-    </div>
+  </div>
  <!------------------------------------------------------------------------------------------------->
+        <!-- DETAILS OVERLAY -->
+        <div id="detailsOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+            <div style="background:white; width:400px; margin:100px auto; padding:30px; border-radius:8px; position:relative;">
+        
+                <!-- Close Button -->
+                <button onclick="closeDetailsPopup()" style="position:absolute; top:10px; right:15px; font-size:20px; background:none; border:none; cursor:pointer;">
+                    &times;
+                </button>
 
+                <h2>Staff Details</h2>
+                <p><strong>Name:</strong> <span id="detail-name"></span></p>
+                <p><strong>Role:</strong> <span id="detail-role"></span></p>
+                <p><strong>Address:</strong> <span id="detail-address"></span></p>
+                <p><strong>Phone:</strong> <span id="detail-phone"></span></p>
+                <p><strong>Email:</strong> <span id="detail-email"></span></p>
+
+            </div>
+        </div>
+        <!-------------------------------------------------------------------------------------->
 </div>
+
+
+
+<!--Script for Details-->
+    <script>
+            function openDetailsPopup(id) {
+                fetch('/Staff/GetStaffDetails?id=' + id)
+                    .then(response => response.json())
+                    .then(data => {
+                        document.getElementById('detail-name').innerText    = data.name    ?? 'N/A';
+                        document.getElementById('detail-role').innerText    = data.staffRole.name    ?? 'N/A';
+                        document.getElementById('detail-address').innerText = data.address ?? 'N/A';
+                        document.getElementById('detail-phone').innerText   = data.phoneNumber   ?? 'N/A';
+                        document.getElementById('detail-email').innerText   = data.email   ?? 'N/A';
+
+                        document.getElementById('detailsOverlay').style.display = 'block';
+                    });
+            }
+
+            function closeDetailsPopup() {
+                document.getElementById('detailsOverlay').style.display = 'none';
+            }
+    </script>
 </body>

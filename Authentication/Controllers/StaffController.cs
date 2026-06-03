@@ -29,6 +29,12 @@ namespace Authentication.Controllers
             return View(vm);
         }
 
+        public async Task<IActionResult> GetStaffDetails(int id)
+        {
+            var staff = await _staffService.GetByIdAsync(id);
+            return Json(staff);
+        }
+
         public IActionResult Index()
         {
             return View();

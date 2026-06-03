@@ -8,5 +8,7 @@ namespace Authentication.Services
         Task<int> GetStaffCountAsync();
 
         Task<List<Staff>> GetAllStaffAsync();
+
+        Task<Staff> GetByIdAsync(int id);
     }
 }
