@@ -24,6 +24,7 @@ namespace Authentication.Services
         public async Task<List<Staff>> GetAllStaffAsync()
         {
             return await _context.Staffs
+                .Include(s => s.StaffRole) // Eager load the related Role data
                 .AsNoTracking() // Improves performance for read-only queries
                 .ToListAsync();
         }
