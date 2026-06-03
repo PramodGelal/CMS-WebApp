@@ -1,0 +1,34 @@
+﻿<!-- STAFF DATA -->
+@model Authentication.ViewModels.StaffViewModel;
+
+@{
+}
+
+<head>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <h1> STAFF DATA HERE</h1>
+
+        <h1>Total Staff: @Model.StaffCount </h1>
+
+
+
+        <table>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+            </tr>
+
+            @foreach (var staff in Model.StaffList)
+            {
+                <tr>
+                    <td>@staff.Id</td>
+                    <td>@staff.Name</td>
+                </tr>
+            }
+        </table>
+
+    </div>
+</body>

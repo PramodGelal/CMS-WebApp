@@ -1,6 +1,6 @@
 ﻿@*Staff Data File*@
 
-@model Staff
+@model Staff   //approach used in the past   
 
 @{
 }
@@ -126,7 +126,7 @@
                                 <td>@staff.PhoneNumber</td>
                                 <td>@staff.Address</td>
                                 <td>@staff.DateOfJoining.ToShortDateString()</td>
-                                <td>@staff.StaffRole.Name</td>
+                               
                                 <td>@staff.Salary.ToString("C")</td>
                                 <td>@(staff.IsActive ? "Active" : "Inactive")</td>
 
