@@ -1,21 +1,17 @@
 using Authentication.Data;
 using Authentication.Services;
-using Authentication.Services.StudentServices;
 using Authentication.Services.Account;
+using Authentication.Services.StudentServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Rotativa.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddScoped<IEmailSender, EmailSender>();
 // Add services to the container.
 builder.Services.AddScoped<IAddStudentService, AddStudentService>();
 
-<<<<<<< HEAD
-// Registerign Services with DI container
-builder.Services.AddScoped<IStudentService, StudentService>();
 builder.Services.AddScoped<IStaffService, StaffService>();
-=======
->>>>>>> pramod
 
 //Preventing Circular Reference Issues - added by Biggy
 builder.Services.AddControllersWithViews()
@@ -34,8 +30,10 @@ builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 var app = builder.Build();
-
-
+RotativaConfiguration.Setup(
+    app.Environment.ContentRootPath,
+    "wwwroot/Rotativa"
+);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

@@ -1,0 +1,27 @@
+﻿@model Student
+@{
+    Layout = null;
+}
+
+<div class="form-container">
+
+    <div class="form-section">
+        <h2>Student Details</h2>
+
+        <p><strong>Name:</strong> @Model.Name</p>
+        <p><strong>Address:</strong> @Model.Address</p>
+        <p><strong>Phone:</strong> @Model.Phone</p>
+        <p><strong>Email:</strong> @Model.Email</p>
+        <p><strong>Date of Birth:</strong> @Model.Dob</p>
+        <p><strong>Course:</strong> @Model.Course</p>
+    </div>
+
+    <div class="form-section">
+        <h2>Guardian Details</h2>
+
+        <p><strong>Name:</strong> @(Model.guardian?.Name ?? "N/A")</p>
+        <p><strong>Phone:</strong> @(Model.guardian?.Pnone ?? "N/A")</p>
+        <p><strong>Relation:</strong> @(Model.guardian?.Relation ?? "N/A")</p>
+    </div>
+
+</div>

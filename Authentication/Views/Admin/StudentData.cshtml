@@ -366,7 +366,14 @@
                         <p><strong>Phone:</strong> <span id="detailGuardianPhone"></span></p>
                         <p><strong>Relation:</strong> <span id="detailGuardianRelation"></span></p>
                     </div>
+              <div style="text-align:right; margin-top:20px;">
+                        <a id="downloadPdfBtn" href="#" class="submit-btn">
+                            <i class="fa-solid fa-download"></i> Download PDF
+                        </a>
+                        </div>
                 </div>
+                     
+      
 
             </div>
         </div>
@@ -526,7 +533,9 @@
         document.getElementById('detailGuardianName').textContent     = row.dataset.guardianName;
         document.getElementById('detailGuardianPhone').textContent    = row.dataset.guardianPhone;
         document.getElementById('detailGuardianRelation').textContent = row.dataset.guardianRelation;
-
+         document.getElementById('downloadPdfBtn').href =
+        `/Teacher/DownloadPdf?id=${id}`;
+    
         document.getElementById('detailsOverlay').style.display = 'flex';
     }
 
