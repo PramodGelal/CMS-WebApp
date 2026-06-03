@@ -1,4 +1,5 @@
 ﻿using Authentication.Services;
+using Authentication.Services.Account;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,12 +12,14 @@ namespace Authentication.Controllers
         private readonly IEmailSender _emailSender;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly SignInManager<IdentityUser> _signInManager;
-
+        private readonly IUserService _userService;
         public AccountController(
+            IUserService userService,
             IEmailSender emailSender,
             UserManager<IdentityUser> userManager,
             SignInManager<IdentityUser> signInManager)
         {
+            _userService = userService;
             _emailSender = emailSender;
             _userManager = userManager;
             _signInManager = signInManager;
@@ -35,29 +38,16 @@ namespace Authentication.Controllers
         {
             if (ModelState.IsValid)
             {
-                var user = new IdentityUser
+            var result = await _userService.CreateUserAsync(model.Email, model.Password, "User");
+                if(!result.Success)
                 {
-                    UserName = model.Email,
-                    Email = model.Email
-                };
-
-                var result = await _userManager.CreateAsync(user, model.Password);
-
-                if (result.Succeeded)
-                {
-                    // ROLE ASSIGNMENT
-                    await _userManager.AddToRoleAsync(user, "User");
-
-                    // AUTO LOGIN
-                    await _signInManager.SignInAsync(user, false);
-
-                    return RedirectToAction("Index", "Home");
+                        ModelState.AddModelError("", result.Message);
+                    
+                    return View(model);
                 }
 
-                foreach (var error in result.Errors)
-                {
-                    ModelState.AddModelError("", error.Description);
-                }
+                return RedirectToAction("Index", "Home");
+               
             }
 
             return View(model);
