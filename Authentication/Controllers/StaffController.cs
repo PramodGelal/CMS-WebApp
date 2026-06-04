@@ -21,11 +21,20 @@ namespace Authentication.Controllers
         // and stores it in StaffViewModel 
         public async Task<IActionResult> StaffData()
         {
+
+            var staffList = await _staffService.GetAllStaffAsync();
             var vm = new StaffViewModel
             {
                 StaffList = await _staffService.GetAllStaffAsync(),
                 StaffCount = await _staffService.GetStaffCountAsync(),
-                StaffRoles = await _staffService.GetStaffRolesAsync() 
+                StaffRoles = await _staffService.GetStaffRolesAsync(),
+
+                StaffRoleCounts = staffList
+                    .Where(s => s.StaffRole != null)
+                    .GroupBy(s => s.StaffRole!.Name)
+                    .ToDictionary(g => g.Key, g => g.Count())
+
+
             };//create the method to add the staff to the database and return the view with the data
             return View(vm);
         }

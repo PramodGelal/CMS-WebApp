@@ -12,8 +12,23 @@
 </head>
 
 <body>
+
+
 <div class="page-wrapper">
+
         <h1> STAFF DATA HERE</h1>
+
+
+        <!--VISUALS - Cards-->
+        <div class="mother-div">
+            <div class="card" style="height: 300px; width:300px;">
+                <canvas id="staffRoleChart" ></canvas>
+            </div>
+
+            <div class="card">
+                <h1> Temp 2</h1>
+            </div>
+        </div>
 
         <div class="table1">
             <!--Just for elements above the table-->
@@ -200,7 +215,8 @@
                             </button>
 
                            <!--DETAILS BUTTON-->
-                                    <button class="btn-edit" onclick="openDetailsPopup(@staff.Id)">
+                                    <button class="btn-edit" 
+                                    onclick="openDetailsPopup(@staff.Id)">
                                         <i class="fa-solid fa-info"></i> Details
                                     </button>
 
@@ -235,7 +251,7 @@
             <div style="background:white; width:400px; margin:100px auto; padding:30px; border-radius:8px; position:relative;">
         
                 <!-- Close Button -->
-                <button onclick="closeDetailsPopup()" style="position:absolute; top:10px; right:15px; font-size:20px; background:none; border:none; cursor:pointer;">
+                <button onclick="closeDetailsPopup()" style="position:absolute; top:10px; right:15px; font-size:40px; background: none; border:none; cursor:pointer; color:black;">
                     &times;
                 </button>
 
@@ -294,5 +310,37 @@
         });
 }
 </script>
+
+<!--For charts-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!--For pie chart-->
+    <script> const roleData = @Html.Raw(Json.Serialize(Model.StaffRoleCounts));</script>
+
+    <script>
+        const labels = Object.keys(roleData);
+        const values = Object.values(roleData);
+
+        new Chart(document.getElementById('staffRoleChart'), {
+        type: 'pie',
+        data: {
+        labels: labels,
+        datasets: [{
+        data: values,
+        backgroundColor: [
+        '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'
+        ]
+        }]
+        },
+        options: {
+        responsive: true,
+        plugins: {
+        legend: { position: 'bottom' }
+        }
+        }
+        });
+    </script>
+
+
 
 </body>

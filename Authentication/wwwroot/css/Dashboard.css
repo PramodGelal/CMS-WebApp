@@ -26,3 +26,9 @@
     .card p {
         color: gray;
     }
+
+
+#staffRoleChart {
+    margin: auto;
+    display: block;
+}
