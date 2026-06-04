@@ -3,6 +3,7 @@ using Authentication.Models;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Rotativa.AspNetCore;
 
 namespace Authentication.Controllers
 {
@@ -12,6 +13,17 @@ namespace Authentication.Controllers
         public TeacherController(ApplicationDbContext db)
         {
             _db = db;
+        }
+        [HttpGet]
+        public IActionResult DownloadPdf(int id)
+        {
+            var student=_db.Students.Include(s=>s.guardian).Where(s => s.Id == id).FirstOrDefault();
+            return new ViewAsPdf("TestPdf", student)
+            {
+                FileName = $"Student_{student.Name}.pdf",
+                PageSize = Rotativa.AspNetCore.Options.Size.A4
+            };
+
         }
         public IActionResult Index()
         {

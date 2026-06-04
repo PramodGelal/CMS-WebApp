@@ -1,6 +1,8 @@
 ﻿using Authentication.Data;
 using Authentication.Models;
 using Authentication.Services;
+using Authentication.Services.Account;
+using Authentication.Services.StudentServices;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -14,20 +16,25 @@ namespace Authentication.Controllers
     public class AdminController : Controller
     {
         private readonly IEmailSender _emailSender;
+        private readonly IAddStudentService _studentService;
+        private readonly IUserService _userService;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ApplicationDbContext _db;
 
         public AdminController(ApplicationDbContext db,
              IEmailSender emailSender,
+             IAddStudentService studentService,
+             IUserService userService,
              UserManager<IdentityUser> userManager
 
 
             )
         {
-
+            _userService = userService;
             _emailSender = emailSender;
             _userManager = userManager;
             _db = db;
+            _studentService = studentService;
         }
         public async Task<IActionResult> Index() 
         {
@@ -36,29 +43,9 @@ namespace Authentication.Controllers
 
      
 
-        // CREATE COURSE
-        [HttpGet]
-        public IActionResult CreateCourse()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult CreateCourse(Course course)
-        {
-            if (ModelState.IsValid)
-            {
+      
 
 
-                _db.Courses.Add(course);
-                _db.SaveChanges();
-
-
-                return RedirectToAction("Index");
-            }
-
-            return View(course);
-        }
 
         // CREATE SEMESTER
         [HttpGet]
@@ -105,14 +92,14 @@ namespace Authentication.Controllers
                 return View(model);
             }
 
-            // CREATE COURSE
+          
             var course = new Course
             {
                 Name = model.CourseName,
                 Semesters = new List<Semester>()
             };
 
-            // LOOP THROUGH SEMESTERS
+   
             for (int i = 0; i < model.SemesterNames.Count; i++)
             {
 
@@ -121,21 +108,19 @@ namespace Authentication.Controllers
                 List<Subject> selectedSubjects =
                     new List<Subject>();
 
-                // CHECK IF FORM CONTAINS SUBJECTS
                 if (Request.Form.ContainsKey(subjectKey))
                 {
-                    // GET IDS
+                
                     var ids = Request.Form[subjectKey]
                         .Select(int.Parse)
                         .ToList();
 
-                    // FETCH SUBJECTS FROM DATABASE
                     selectedSubjects = _db.Subjects
                         .Where(s => ids.Contains(s.Id))
                         .ToList();
                 }
 
-                // CREATE SEMESTER
+        
                 var semester = new Semester
                 {
                     Name = model.SemesterNames[i],
@@ -146,7 +131,7 @@ namespace Authentication.Controllers
                 course.Semesters.Add(semester);
             }
 
-            // SAVE
+       
             _db.Courses.Add(course);
 
             _db.SaveChanges();
@@ -158,15 +143,13 @@ namespace Authentication.Controllers
                 "CreateCourseAndSemester");
         }
 
-        //------------------------------------------------------------------------
         public async Task<IActionResult> StaffData()
         {
             var staff = await _db.Staffs.FirstOrDefaultAsync();   // to fetch staff records one by one
             return View(staff);
         }
 
-        //CREATE STAFF
-        // CREATE STAFF
+        
         [HttpPost]
         public async Task<IActionResult> StaffData(Staff staff)
         {
@@ -210,7 +193,7 @@ namespace Authentication.Controllers
             return View(staff);
         }
 
-        // READ
+       
         [HttpGet]
         public async Task<IActionResult> StaffData(int count = 10)
         {
@@ -222,7 +205,7 @@ namespace Authentication.Controllers
             return View();
         }
 
-        //------------------------------------------------------------------------
+   
 
         [HttpGet]
         public IActionResult StudentData(int count = 10)
@@ -249,38 +232,11 @@ namespace Authentication.Controllers
 
             if (ModelState.IsValid)
             {
-                var userexist = await _userManager.FindByEmailAsync(student.Email);
-                if (userexist != null)
+               var result = await _studentService.AddStudent(student);
+                if(!result.Success)
                 {
-                    ViewData["FormFailed"] = "Email already exists";
-                    ModelState.AddModelError("Email", "Email already exists.");
+                    ModelState.AddModelError("Email", result.Message);
                     return View(student);
-                }
-                var user = new IdentityUser { UserName = student.Email, Email = student.Email };
-                Random random = new Random();
-                var password = "Student@" + random.Next(100, 1000);
-                var result = await _userManager.CreateAsync(user, password);
-                if (result.Succeeded)
-                {
-
-                    await _userManager.AddToRoleAsync(user, "User");
-                    await _emailSender.SendEmailAsync(
-               user.Email, "App login Detail", "Hello " + student.Name + " your app login detail is " + " username : " + student.Email + " Password: " + password);
-                    var course = _db.Courses
-    .Include(c => c.Semesters)
-        .ThenInclude(s => s.Subjects) 
-    .FirstOrDefault(c => c.Id == student.CourseId);
-
-                    if (course != null)
-                    {
-                        student.Subjects = course.Semesters
-                            .SelectMany(s => s.Subjects)
-                            .ToList();
-                    }
-                    student.SemesterId=course.Semesters.First().Id;
-
-                    _db.Students.Add(student);
-                    _db.SaveChanges();
                 }
 
                 return RedirectToAction("StudentData");

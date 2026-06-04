@@ -43,10 +43,12 @@ namespace Authentication.Controllers
             {
                 ViewBag.userName = User.Identity.Name;
                 ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Results).ThenInclude(r => r.Subject).FirstOrDefault();
-
-              
+                if (ViewBag.student != null)
+                {
+                    return View();
+                }
             }
-            return View();
+           return RedirectToAction("Index");
         }
 
     }
