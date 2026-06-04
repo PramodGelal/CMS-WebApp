@@ -21,8 +21,10 @@ namespace Authentication.ViewModels
         // Convenience count used in the view
         public int StaffCount { get; set; }
 
-        // Fix for CS1061: provide items for the select (asp-items="Model.StaffRoles")
-        // Use SelectList or IEnumerable<SelectListItem>. Controller should populate this.
+        
         public IEnumerable<SelectListItem> StaffRoles { get; set; } = Enumerable.Empty<SelectListItem>();
+
+        //For Pie chart
+        public Dictionary<string, int> StaffRoleCounts { get; set; } = new();
     }
 }
