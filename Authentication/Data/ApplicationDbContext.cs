@@ -62,6 +62,8 @@ namespace Authentication.Data
                 .WithMany(s => s.Subjects)
                 .HasForeignKey(s => s.SemesterId)
                 .OnDelete(DeleteBehavior.Cascade);
+           
+
 
 
             // ---------------- ATTENDANCE ----------------
