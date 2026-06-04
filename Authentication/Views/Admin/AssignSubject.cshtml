@@ -1,0 +1,69 @@
+﻿
+
+<div>
+    <h2>Assign Subject</h2>
+</div>
+
+<select id="selectTeacher">
+    <option value="">Select a Teacher</option>
+    @foreach (var teacher in ViewBag.Teachers)
+    {
+        <option value="@teacher.Id">@teacher.Name</option>
+    }
+</select>
+
+<select id="selectSubject">
+    <option value="">Select a Subject</option>
+    @foreach (var subject in ViewBag.Subjects)
+    {
+        <option value="@subject.Id">@subject.Name</option>
+    }
+</select>
+
+<form id="assignForm" method="post" asp-controller="Admin" asp-action="AssignSubject" style="display:none; margin-top:20px;">
+
+    <input type="hidden" id="teacherId" name="TeacherId" />
+    <input type="hidden" id="subjectId" name="SubjectId" />
+
+    <div>
+        <label>Teacher Name</label>
+        <input type="text" id="teacherName" readonly />
+    </div>
+
+    <div>
+        <label>Subject Name</label>
+        <input type="text" id="subjectName" readonly />
+    </div>
+
+    <button type="submit">Assign Subject</button>
+</form>
+
+<script>
+    const teacherSelect = document.getElementById('selectTeacher');
+    const subjectSelect = document.getElementById('selectSubject');
+    const form = document.getElementById('assignForm');
+
+    function checkSelections() {
+        if (teacherSelect.value && subjectSelect.value) {
+            form.style.display = 'block';
+        }
+    }
+
+    teacherSelect.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        document.getElementById('teacherName').value = selectedOption.text;
+        document.getElementById('teacherId').value = selectedOption.value;
+
+        checkSelections();
+    });
+
+    subjectSelect.addEventListener('change', function () {
+        const selectedOption = this.options[this.selectedIndex];
+
+        document.getElementById('subjectName').value = selectedOption.text;
+        document.getElementById('subjectId').value = selectedOption.value;
+
+        checkSelections();
+    });
+</script>
