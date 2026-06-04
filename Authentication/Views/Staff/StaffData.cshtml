@@ -29,7 +29,7 @@
 
 
 <!------------------------------------------------------------------------------------------->
-        <!--ADD  OVERLAY-->
+ <!--ADD  OVERLAY-->
         <div id="overlayForm" class="popup">
             <div class="form-container" style="position: relative;">
 
@@ -38,9 +38,11 @@
                         style="position:absolute; top:10px; right:15px; font-size:40px; background: none ;border:none; cursor:pointer; color:black;">
                     &times;
                 </button>
+
+
             <!--ADD STAFF FORM-->
         <form asp-controller="Staff"
-              asp-action="StaffData"
+              asp-action="CreateStaff"
               method="post">
 
             <div class="form-section">
@@ -64,7 +66,7 @@
                         <input type="date" asp-for="Staff.DateOfJoining" required />
                     </div>
 
-                    <select asp-for="Staff.StaffRoleId" asp-items="ViewBag.StaffRoles" required>
+                    <select asp-for="Staff.StaffRoleId" asp-items="Model.StaffRoles" required>
                         <option value="">Select Role</option>
                     </select>
 
@@ -141,8 +143,8 @@
 
 
                             <!-- DELETE  BUTTON-->
-                            <form asp-controller="Admin"
-                                  asp-action="DeletestaffData"
+                            <form asp-controller="Staff"
+                                  asp-action="DeleteOneStaff"
                                   asp-route-id="@staff.Id"
                                   method="post">
 
