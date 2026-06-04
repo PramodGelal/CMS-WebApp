@@ -52,6 +52,23 @@ namespace Authentication.Controllers
             return Json(staff);
         }
 
+        //UPDATE Staff
+
+        public async Task<IActionResult> UpdateStaff(StaffViewModel vm)
+        {
+            // preserve the posted active flag if needed
+            var active = vm.Staff.IsActive;
+            if (ModelState.IsValid)
+            {
+                await _staffService.UpdateStaffAsync(vm.Staff.Id, vm.Staff);
+                return RedirectToAction("StaffData");
+            }
+            // Repopulate data needed by the view and return the view so validation
+            // messages are shown to the user.
+            vm.StaffRoles = await _staffService.GetStaffRolesAsync();
+            return RedirectToAction("StaffData");
+        }
+
 
 
 

@@ -58,6 +58,28 @@ namespace Authentication.Services
             return staff;
         }
 
+
+        //UPDATE STAFF
+
+        public async Task<Staff?> UpdateStaffAsync(int id, Staff updatedStaff)
+        {
+            var staff = await _context.Staffs.FindAsync(id);
+            if (staff == null)
+            {
+                return null;
+            }
+            staff.Name = updatedStaff.Name;
+            staff.Email = updatedStaff.Email;
+            staff.PhoneNumber = updatedStaff.PhoneNumber;
+            staff.Address = updatedStaff.Address;
+            staff.DateOfJoining = updatedStaff.DateOfJoining;
+            staff.Salary = updatedStaff.Salary;
+            staff.IsActive = updatedStaff.IsActive;
+            staff.StaffRoleId = updatedStaff.StaffRoleId;
+            await _context.SaveChangesAsync();
+            return staff;
+        }
+
         //DELETE STAFF
         public async Task<Staff?> DeleteStaff(int id)
         {

@@ -29,16 +29,15 @@
 
 
 <!------------------------------------------------------------------------------------------->
- <!--ADD  OVERLAY-->
-        <div id="overlayForm" class="popup">
-            <div class="form-container" style="position: relative;">
+ <!--ADD OVERLAY-->
+<div id="overlayForm" class="popup">
+    <div class="form-container" style="position: relative;">
 
                 <!--ADD OVERLAY  - Close Button-->
                 <button onclick="document.getElementById('overlayForm').style.display='none'"
                         style="position:absolute; top:10px; right:15px; font-size:40px; background: none ;border:none; cursor:pointer; color:black;">
                     &times;
                 </button>
-
 
             <!--ADD STAFF FORM-->
         <form asp-controller="Staff"
@@ -92,8 +91,71 @@
         </form>
                     
     </div>
-
 </div>
+<!-- ----------------------------------------------------------------------------------------------->
+                <!--EDIT OVERLAY-->
+                <div id="editOverlayForm" class="popup">
+                    <div class="form-container" style="position: relative;">
+
+                        <!--EDIT OVERLAY - Close Button-->
+                        <button onclick="document.getElementById('editOverlayForm').style.display='none'"
+                                style="position:absolute; top:10px; right:15px; font-size:40px; background: none; border:none; cursor:pointer; color:black;">
+                            &times;
+                        </button>
+
+                        <!--EDIT STAFF FORM-->
+                        <form asp-controller="Staff"
+                              asp-action="UpdateStaff"
+                              method="post">
+
+                            <input type="hidden" id="edit-id" name="Staff.Id" />
+
+                            <div class="form-section">
+                                <h2>Edit Staff</h2>
+
+                                <div class="form-grid" style="
+                                    display: grid;
+                                    grid-template-columns: 1fr 1fr;
+                                    gap: 15px;
+                                    ">
+
+                                    <input type="text" id="edit-name" name="Staff.Name" placeholder="Staff Name" required />
+                                    <input type="email" id="edit-email" name="Staff.Email" placeholder="Staff Email" required />
+                                    <input type="tel" id="edit-phone" name="Staff.PhoneNumber" placeholder="Phone Number" required />
+                                    <input type="text" id="edit-address" name="Staff.Address" placeholder="Address" required />
+
+                                    <div>
+                                        <label>Date of Joining</label>
+                                        <input type="date" id="edit-doj" name="Staff.DateOfJoining" required />
+                                    </div>
+
+                                    <select id="edit-role" name="Staff.StaffRoleId" asp-items="Model.StaffRoles" required>
+                                        <option value="">Select Role</option>
+                                    </select>
+
+                                    <input type="number" id="edit-salary" name="Staff.Salary" placeholder="Salary" required />
+
+                                    <label class="checkbox">
+                                        Is Active
+                                        <input type="checkbox" id="edit-isActive" name="Staff.IsActive" />
+                                        <span asp-validation-for="Staff.IsActive"></span>
+                                    </label>
+
+                                </div>
+                            </div>
+
+                            <!--Submit-->
+
+                            <button type="submit" class="submit-btn">
+                                <i class="fa-solid fa-pen"></i>
+                                Update Staff
+                            </button>
+
+                        </form>
+
+                    </div>
+                </div>
+
  <!------------------------------------------------------------------------------------------------->
  <!-- TABLE -->
         <table>
@@ -132,7 +194,7 @@
 
                         <div class="form_actions">
                             <!-- EDIT BUTTON -->
-                            <button class="btn-edit" onclick="openEditPopup(@staff.Id)">
+                            <button class="btn-edit" onclick="openEditForm(@staff.Id)">
                                 <i class="fa-solid fa-pen"></i> Edit
                             </button>
 
@@ -210,4 +272,26 @@
                 document.getElementById('detailsOverlay').style.display = 'none';
             }
     </script>
+
+<!--Script for Edit-->
+<script>
+    function openEditForm(id) {
+    fetch(`/Staff/GetStaffDetails/${id}`)
+        .then(res => res.json())
+        .then(staff => {
+            document.getElementById('edit-id').value = staff.id;
+            document.getElementById('edit-name').value = staff.name;
+            document.getElementById('edit-email').value = staff.email;
+            document.getElementById('edit-phone').value = staff.phoneNumber;
+            document.getElementById('edit-address').value = staff.address;
+            document.getElementById('edit-doj').value = staff.dateOfJoining.split('T')[0];
+            document.getElementById('edit-role').value = staff.staffRoleId;
+            document.getElementById('edit-salary').value = staff.salary;
+            document.getElementById('edit-isActive').checked = staff.isActive;
+
+            document.getElementById('editOverlayForm').style.display = 'flex';
+        });
+}
+</script>
+
 </body>
