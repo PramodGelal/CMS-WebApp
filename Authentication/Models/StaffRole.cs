@@ -14,8 +14,6 @@ namespace Authentication.Models
 
         [Required]
 
-
-
         // 1 Role → many Staff
         public ICollection<Staff> Staffs { get; set; } = new List<Staff>();
     }

@@ -1,4 +1,4 @@
-﻿using AspNetCoreGeneratedDocument;
+﻿
 using Authentication.Services;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Mvc;
@@ -24,9 +24,63 @@ namespace Authentication.Controllers
             var vm = new StaffViewModel
             {
                 StaffList = await _staffService.GetAllStaffAsync(),
-                StaffCount = await _staffService.GetStaffCountAsync()
-            };
+                StaffCount = await _staffService.GetStaffCountAsync(),
+                StaffRoles = await _staffService.GetStaffRolesAsync() 
+            };//create the method to add the staff to the database and return the view with the data
             return View(vm);
+        }
+
+
+        //CREATE Staff 
+
+        public async Task<IActionResult> CreateStaff(StaffViewModel vm)
+        {
+            if (ModelState.IsValid)
+            {
+                await _staffService.CreateStaffAsync(vm.Staff);
+                return RedirectToAction("StaffData");
+            }
+            vm.StaffRoles = await _staffService.GetStaffRolesAsync();
+            return View(vm);
+        }
+
+
+        // READ Staff
+        public async Task<IActionResult> GetStaffDetails(int id)
+        {
+            var staff = await _staffService.GetByIdAsync(id);
+            return Json(staff);
+        }
+
+        //UPDATE Staff
+
+        public async Task<IActionResult> UpdateStaff(StaffViewModel vm)
+        {
+            // preserve the posted active flag if needed
+            var active = vm.Staff.IsActive;
+            if (ModelState.IsValid)
+            {
+                await _staffService.UpdateStaffAsync(vm.Staff.Id, vm.Staff);
+                return RedirectToAction("StaffData");
+            }
+            // Repopulate data needed by the view and return the view so validation
+            // messages are shown to the user.
+            vm.StaffRoles = await _staffService.GetStaffRolesAsync();
+            return RedirectToAction("StaffData");
+        }
+
+
+
+
+        //DELETE Staff
+        public async Task<IActionResult> DeleteOneStaff(int id)
+        {
+            var deletedStaff = await _staffService.DeleteStaff(id);
+            if (deletedStaff == null)
+            {
+                return NotFound();
+            }
+            return RedirectToAction("StaffData");
         }
 
         public IActionResult Index()

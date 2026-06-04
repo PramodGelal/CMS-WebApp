@@ -1,22 +1,28 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Authentication.Models;
 
 
 //Staff View Model
 namespace Authentication.ViewModels
 {
+    // ViewModel used by Authentication/Views/Staff/StaffData.cshtml
+    // Adds the missing StaffRoles property (for asp-items) and other members
+    // referenced from the view: Staff, StaffList, StaffCount.
     public class StaffViewModel
     {
-        // The form data (Staff being created/edited)
+        // Bound item for the Add form
         public Staff Staff { get; set; } = new Staff();
 
-        // List of all staff members to display in the view
-        public List<Staff> StaffList { get; set; } = new List<Staff>();   // to be used in the controller
+        // List shown in the table
+        public IEnumerable<Staff> StaffList { get; set; } = Enumerable.Empty<Staff>();
 
-        // For dropdown (Roles list)
-        public List<StaffRole> Roles { get; set; } = new List<StaffRole>();
-
-        //For count 
+        // Convenience count used in the view
         public int StaffCount { get; set; }
+
+        // Fix for CS1061: provide items for the select (asp-items="Model.StaffRoles")
+        // Use SelectList or IEnumerable<SelectListItem>. Controller should populate this.
+        public IEnumerable<SelectListItem> StaffRoles { get; set; } = Enumerable.Empty<SelectListItem>();
     }
 }
