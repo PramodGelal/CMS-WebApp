@@ -559,6 +559,21 @@ namespace Authentication.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("SemesterTeacher", b =>
+                {
+                    b.Property<int>("SemestersId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("TeachersId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("SemestersId", "TeachersId");
+
+                    b.HasIndex("TeachersId");
+
+                    b.ToTable("SemesterTeacher");
+                });
+
             modelBuilder.Entity("StudentSubject", b =>
                 {
                     b.Property<int>("StudentsId")
@@ -760,6 +775,21 @@ namespace Authentication.Migrations
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("SemesterTeacher", b =>
+                {
+                    b.HasOne("Authentication.Models.Semester", null)
+                        .WithMany()
+                        .HasForeignKey("SemestersId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Authentication.Models.Teacher", null)
+                        .WithMany()
+                        .HasForeignKey("TeachersId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });

@@ -14,5 +14,6 @@ namespace Authentication.Models
         public List<Subject> Subjects { get; set; } = new List<Subject>();
         public List<Result> Results { get; set; } = new List<Result>();
         public List<Student> Students { get; set; } = new List<Student>();
+        public List<Teacher> Teachers { get; set; } = new List<Teacher>();
     }
 }

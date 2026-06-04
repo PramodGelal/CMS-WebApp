@@ -14,6 +14,7 @@
 <select id="studentSelect">
     <option selected disabled>--Select a Student--</option>
     </select>
+    <div  id="studentName" style="display:none; align-content:center; align-items:center; color:blue ;background-color:lightgray; padding:10px; margin:10px;"></div>
 
     <form asp-controller="Teacher" asp-action="Results" method="post" id="resultform">
     <div class="form-container" style="display:flex; flex-direction:column;">
@@ -147,12 +148,21 @@
 
      document.getElementById('studentSelect').addEventListener('change',async function(){
         const studentId = this.value;
-
+        const StudentSelect = document.getElementById('studentSelect');
+        const selectedOption = StudentSelect.options[StudentSelect.selectedIndex];
+      
+        const studentName=document.getElementById('studentName');
+        studentName.style.display='flex';
                 const formcontain=document.getElementById('form-contain');
                 const inputs=document.createElement('input');
                 inputs.type='hidden';
                     inputs.value=studentId;
                     inputs.name='Result.StudentId';
+             
+                    const label = document.createElement('div');
+                    label.textContent = 'Student Name: ' + selectedOption.textContent;
+                   
+                    studentName.appendChild(label);
                     formcontain.appendChild(inputs);
      
      

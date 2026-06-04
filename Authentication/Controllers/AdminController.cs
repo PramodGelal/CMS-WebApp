@@ -350,6 +350,32 @@ namespace Authentication.Controllers
             return RedirectToAction("StudentData");
 
         }
+        [HttpGet]
+        public IActionResult AssignSubject()
+        {
+
+            ViewBag.Teachers = _db.Teachers.ToList();
+            ViewBag.Subjects = _db.Subjects.ToList();
+
+            return View();
+        }
+        [HttpPost]
+        public IActionResult AssignSubject(int teacherId, int subjectId)
+        {
+
+            ViewBag.Teachers = _db.Teachers.ToList();
+            ViewBag.Subjects = _db.Subjects.ToList();
+            var teacher = _db.Teachers.Include(t => t.Subjects).FirstOrDefault(t => t.Id == teacherId);
+            if (teacher != null) {
+                teacher.Subjects.Add(_db.Subjects.Find(subjectId));
+                _db.Update(teacher);
+                _db.SaveChanges();
+                return View();
+            }
+           
+
+            return View();
+        }
 
     }
 }
