@@ -33,9 +33,18 @@ namespace Authentication.Controllers
                 StaffRoleCounts = staffList
                     .Where(s => s.StaffRole != null)
                     .GroupBy(s => s.StaffRole!.Name)
-                    .ToDictionary(g => g.Key, g => g.Count())
-
+                    .ToDictionary(g => g.Key, g => g.Count()),
                 // for counting no. of staff in each role
+
+                // Groups staff by date (year/month)  - chronological order
+                // Staff Joining  by month (dictionary sort)
+                StaffJoiningByMonth = staffList
+                    .GroupBy(s => new { s.DateOfJoining.Year, s.DateOfJoining.Month })
+                    .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
+                    .ToDictionary(
+                        g => $"{g.Key.Year}-{g.Key.Month:D2}",
+                        g => g.Count()
+                        )
 
 
             };//create the method to add the staff to the database and return the view with the data
