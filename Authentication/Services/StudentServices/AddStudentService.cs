@@ -21,6 +21,7 @@ namespace Authentication.Services.StudentServices
         {
             Random random = new Random();
             var password = "Student@" + random.Next(100, 1000);
+          student.Batchs = DateTime.Now.Year;
 
 
             var result = await _userService.CreateUserAsync(student.Email, password, "User");

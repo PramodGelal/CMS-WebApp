@@ -1,0 +1,116 @@
+﻿<style>
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #333;
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 8px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.3s ease;
+        z-index: 9999;
+        min-width: 200px;
+        text-align: center;
+    }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast.success {
+            background: #28a745;
+        }
+
+        .toast.error {
+            background: #dc3545;
+        }
+</style>
+
+<select id="selectCourse">
+    <option value="">--Select the course--</option>
+    @foreach (var course in ViewBag.Course)
+    {
+        <option value="@course.Id">@course.Name</option>
+    }
+</select>
+
+<select id="selectBatch">
+    <option value="">--Choose Course First--</option>
+</select>
+<button id="upgradebtn" type="button">Upgrade Semester</button>
+
+<div id="toast" class="toast"></div>
+<script>
+    const selectCourse = document.getElementById("selectCourse");
+    const selectBatch = document.getElementById("selectBatch");
+
+    selectCourse.addEventListener('change', async function () {
+
+        const courseId = selectCourse.value;
+
+        const res = await fetch(`/admin/GetBatchStudentByCourse?courseId=${courseId}`, {
+            method: 'POST'
+        });
+
+        const data = await res.json();
+
+        selectBatch.innerHTML = '<option value="">--Select Batch--</option>';
+
+        for (const batch of data) {
+            const option = document.createElement('option');
+            option.value = batch;
+            option.textContent = batch;
+            selectBatch.appendChild(option);
+        }
+    });
+    const upgradebtn=document.getElementById("upgradebtn");
+    upgradebtn.addEventListener('click',async function (){
+        
+    const selectCourse = document.getElementById("selectCourse");
+    const selectBatch = document.getElementById("selectBatch");
+    const course=selectCourse.value;
+    const batch=selectBatch.value;
+
+    if (!course || !batch) {
+        showToast("Please select course and batch", "error");
+        return;
+    }
+
+    upgradebtn.disabled = true;
+    upgradebtn.innerText = "Processing...";
+    const res=await fetch(`/admin/UpgradeSemester?batch=${batch}&courseId=${course}`,{
+
+         method: 'POST'
+    });
+    const data=await res.json();
+        if (data.success) {
+        showToast(data.message || "Semester upgraded", "success");
+         setTimeout(() => {
+        window.location.href = "/admin/Index";
+    }, 1000);
+    } else {
+         upgradebtn.disabled = false;
+        showToast(data.message || "Upgrade failed", "error");
+        
+    }
+    
+    
+    });
+
+
+</script>
+<script>
+    function showToast(message, type = "success") {
+        const toast = document.getElementById("toast");
+
+        toast.innerText = message;
+        toast.className = `toast show ${type}`;
+
+        setTimeout(() => {
+            toast.className = "toast";
+        }, 4000);
+    }
+</script>

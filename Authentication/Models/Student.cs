@@ -15,10 +15,13 @@ namespace Authentication.Models
         public DateOnly Dob{ get; set; }
         public int GuardianId { get; set; }
         public Guardian guardian { get; set; }
+
+        public int Batchs { get; set; }
         public int CourseId { get; set; }
         public Course? Course { get; set; }
         public int SemesterId { get; set; }
         public Semester? Semester { get; set; }
+        
         [EmailAddress]
         [Required]
         public string Email { get; set; }

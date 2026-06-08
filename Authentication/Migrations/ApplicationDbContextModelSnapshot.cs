@@ -266,6 +266,9 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("Batchs")
+                        .HasColumnType("integer");
+
                     b.Property<int>("CourseId")
                         .HasColumnType("integer");
 

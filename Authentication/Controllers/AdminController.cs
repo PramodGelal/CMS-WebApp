@@ -2,6 +2,7 @@
 using Authentication.Models;
 using Authentication.Services;
 using Authentication.Services.Account;
+using Authentication.Services.Admin;
 using Authentication.Services.StudentServices;
 using Authentication.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -20,9 +21,11 @@ namespace Authentication.Controllers
         private readonly IUserService _userService;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ApplicationDbContext _db;
+        private readonly IViewService _viewService;
 
         public AdminController(ApplicationDbContext db,
              IEmailSender emailSender,
+             IViewService viewService,
              IAddStudentService studentService,
              IUserService userService,
              UserManager<IdentityUser> userManager
@@ -30,6 +33,7 @@ namespace Authentication.Controllers
 
             )
         {
+            _viewService= viewService;
             _userService = userService;
             _emailSender = emailSender;
             _userManager = userManager;
@@ -244,15 +248,78 @@ namespace Authentication.Controllers
 
             return View(student);
         }
+        [HttpPost]
+        public IActionResult GetSemester(int courseId)
+        {
+            var sem =_viewService.GetSemestersByCourseIdAsync(courseId);
+            return Json(sem);
+        }
+        [HttpGet]
+        public async Task<IActionResult> UpgradeSemester()
+        {
+            ViewBag.Course= await _viewService.GetCoursesAsync();
+            return View();
+        }
+        [HttpPost]
+        public async Task<IActionResult> UpgradeSemester(int batch , int courseId)
+        {
+            ViewBag.Course = await _viewService.GetCoursesAsync();
+            var students = await _db.Students
+    .Include(s => s.Course)
+        .ThenInclude(c => c.Semesters)
+    .Where(s => s.CourseId == courseId && s.Batchs == batch)
+    .ToListAsync();
+            foreach (var student in students)
+            {
+                bool nextSemesterExists = student.Course.Semesters
+        .Any(sem => sem.Id == student.SemesterId + 1);
+
+                if (nextSemesterExists)
+                {
+                    student.SemesterId++;
+                }
+                else {
+
+                    return Ok(new
+                    {
+                        success = false,
+                        message = "Semester upgraded to maximum"
+                    });
+                }
+                
+            }
+            await _db.SaveChangesAsync();
+            return Ok(new
+            {
+                success = true,
+                message = "Semester upgraded successfully"
+            });
+        }
+
+        [HttpPost]
+        public IActionResult GetBatchStudentByCourse(int courseId)
+        {
+            var batches = _db.Students
+            .Where(s => s.CourseId == courseId)
+             .Select(s => s.Batchs)
+              .Distinct()
+               .ToList();
+
+            return Json(batches);
+        }
 
         [HttpGet]
         public IActionResult EditStudentData(int id)
         {
+
             var student = _db.Students.Include(s => s.guardian).Include(s => s.Semester).FirstOrDefault(s => s.Id == id);
+
+            student.Batchs =DateTime.Now.Year;
             if (student == null) return NotFound();
 
             return Json(student);
         }
+       
 
         [HttpPost]
         public IActionResult EditStudentData(Student student)
@@ -377,5 +444,34 @@ namespace Authentication.Controllers
             return View();
         }
 
+
+        public IActionResult ViewDetail()
+        {
+           var student = _viewService.GetStudentDetailsAsync().Result;
+            
+            return View(student);
+        }
+        [HttpPost]
+        public async Task<IActionResult> StudentBySemester(int semesterId)
+        {
+           var student= await _viewService.GetStudentDetailsBySemesterAsync(semesterId);
+            if (student == null) { 
+           
+                return BadRequest(new { Success = false, Message = "No students found for the selected semester." });
+               
+            }
+            return Ok(
+                new
+                { 
+                Success=true,
+                Student=student,
+               
+                message = "Students retrieved successfully for the selected semester."
+
+
+                }
+                
+                );
+        }
     }
 }

@@ -1,6 +1,7 @@
 using Authentication.Data;
 using Authentication.Services;
 using Authentication.Services.Account;
+using Authentication.Services.Admin;
 using Authentication.Services.StudentServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -19,6 +20,7 @@ builder.Services.AddControllersWithViews()
         options.JsonSerializerOptions.ReferenceHandler =
             System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
     });
+builder.Services.AddScoped<IViewService, ViewService>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
