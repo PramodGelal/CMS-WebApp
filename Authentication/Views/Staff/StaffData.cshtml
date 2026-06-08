@@ -6,7 +6,7 @@
 
 <head>
     <link rel="stylesheet" href="~/css/Sections.css">
-    <link rel="stylesheet" href="~/css/Form.css">         @*For form pop out*@
+    <link rel="stylesheet" href="~/css/CRUD.css">         @*For form pop out*@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 </head>
@@ -17,26 +17,38 @@
 
         <h1> STAFF DATA HERE</h1>
 
-
         <!--VISUALS - Cards-->
         <div class="mother-div">
+            <!--Pie Chart-->
             <div class="card" style="height: 300px; width:300px;">
                 <canvas id="staffRoleChart" ></canvas>  <!--for pie chart   -->
             </div>
 
-
+         
             <!--Line Graph-->
             <div class="card">
-                <h1> Temp 2  </h1>
+                <h1>Line graph</h1>
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="joiningLineChart"></canvas>
+                </div>
             </div>
         </div>
 
         <div class="table1">
             <!--Just for elements above the table-->
             <div class="table_top_elements">
-                <div style="display:flex">
+                <div >
                     <h1>Total Staff: @Model.StaffCount</h1>
                 </div>
+            
+                <div>
+                    <!--Search Field -->
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Search staff..."
+                           style="margin-left: -100px; margin-top: 5px;">
+                </div>
+            </div>
 
                 <!--COLUMN FILTER-->
                 <div style="position: relative; display: inline-block;">
@@ -50,10 +62,21 @@
                 + Add Staff
             </button>
 
-              
+            <!-- TABLE -->
+            <table>
+                <thead>
+                    <tr id="staffHeaderRow">
+                    </tr>
+                </thead>
 
-            </div>
+                <tbody id="staffTableBody">
+                </tbody>
+            </table>
+        </div>
 
+        <!------------------------------------------------------------------------------------------------->
+
+</div>
 <!------------------------------------------------------------------------------------------->
  <!--ADD OVERLAY-->
 <div id="overlayForm" class="popup">
@@ -119,8 +142,8 @@
     </div>
 </div>
 <!-- ----------------------------------------------------------------------------------------------->
-                <!--EDIT OVERLAY-->
-                <div id="editOverlayForm" class="popup">
+ <!--EDIT OVERLAY-->
+ <div id="editOverlayForm" class="popup">
                     <div class="form-container" style="position: relative;">
 
                         <!--EDIT OVERLAY - Close Button-->
@@ -184,23 +207,8 @@
                 </div>
 
  <!------------------------------------------------------------------------------------------------->
- <!-- TABLE -->
-        <table>
-            <thead>
-                    <tr id="staffHeaderRow">
-
-                </tr>
-            </thead>
-
-                <tbody id="staffTableBody">
-            
-                </tbody>
-        </table>
-    </div>
-
- <!------------------------------------------------------------------------------------------------->
-        <!-- DETAILS OVERLAY -->
-        <div id="detailsOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+ <!-- DETAILS OVERLAY -->
+ <div id="detailsOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
             <div style="background:white; width:400px; margin:100px auto; padding:30px; border-radius:8px; position:relative;">
         
                 <!-- Close Button -->
@@ -217,12 +225,12 @@
 
             </div>
         </div>
-        <!-------------------------------------------------------------------------------------->
-</div>
+ <!-------------------------------------------------------------------------------------->
 
 
-    <!--For Filter-->
-    <script>
+
+<!--For Filter-->
+<script>
 
             document.addEventListener('DOMContentLoaded', function () {
             const data = @Html.Raw(Json.Serialize(Model.StaffList));
@@ -233,7 +241,7 @@
                 { key: 'email',         label: 'Email',        visible: true  },
                 { key: 'phoneNumber',   label: 'Phone',        visible: true  },
                 { key: 'address',       label: 'Address',      visible: true  },
-                { key: 'dateOfJoining', label: 'Date Joined',  visible: true  },
+                { key: 'dateOfJoining', label: 'Date Joined',  visible: false  },
                 { key: 'staffRole',     label: 'Role',         visible: true  },
                 { key: 'salary',        label: 'Salary',       visible: true  },
                 { key: 'isActive',      label: 'Status',       visible: true  },
@@ -340,6 +348,19 @@
             });
     </script>
 
+<!-- Script for Search-->
+    <script>
+            function renderTable(filter = '') {
+                const rows = document.querySelectorAll('#staffTableBody tr');
+                rows.forEach(row => {
+                    const text = row.innerText.toLowerCase();
+                    row.style.display = text.includes(filter) ? '' : 'none';
+                });
+            }
+            document.getElementById('searchInput').addEventListener('input', function () {
+                renderTable(this.value.toLowerCase());
+					});
+</script>
 
 <!--Script for Details-->
     <script>
@@ -385,37 +406,52 @@
 
 <!--For charts-->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    @section Scripts {
+        <script>
+            // --- Pie Chart ---
+            const roleData = @Html.Raw(Json.Serialize(Model.StaffRoleCounts));
+            const labels = Object.keys(roleData);
+            const values = Object.values(roleData);
 
-<!--For pie chart-->
-    <script> 
-		// C# Dictionary to JavaScript Object
-        const roleData = @Html.Raw(Json.Serialize(Model.StaffRoleCounts));
+            new Chart(document.getElementById('staffRoleChart'), {
+            type: 'pie',
+            data: {
+            labels: labels,
+            datasets: [{ data: values, backgroundColor: ['#4e73df','#1cc88a','#36b9cc','#f6c23e','#e74a3b'] }]
+            },
+            options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
 
-		//extracting keys and values for Chart.js
-        const labels = Object.keys(roleData);   //values
-        const values = Object.values(roleData);  //count
+            // --- Line Chart ---
+            const joiningData = @Html.Raw(Json.Serialize(Model.StaffJoiningByMonth));
+            const lineLabels = Object.keys(joiningData);
+            const lineValues = Object.values(joiningData);
 
-        //target canvas defined above (in the div)
-        new Chart(document.getElementById('staffRoleChart'), 
-        {
-        type: 'pie',
-        data: {
-        labels: labels,
-        datasets: [{
-        data: values,
-        backgroundColor: [
-        '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b'
-        ]
-        }]
-        },
-        options: {
-        responsive: true,
-        plugins: {
-        legend: { position: 'bottom' }
-        }
-        }
-        });
-    </script>
-
+            new Chart(document.getElementById('joiningLineChart'), {
+            type: 'line',
+            data: {
+            labels: lineLabels,
+            datasets: [{
+            label: 'Staff Joined',
+            data: lineValues,
+            borderColor: 'rgba(75, 192, 192, 1)',
+            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 5
+            }]
+            },
+            options: {
+            responsive: true,
+            plugins: {
+            legend: { position: 'top' },
+            title: { display: true, text: 'Staff Joining Over Time' }
+            },
+            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+            });
+        </script>
+    }
 
 </body>

@@ -24,12 +24,13 @@
 }
 
 .table_top_elements {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    justify-content: flex-start;
     align-items: center;
     margin-bottom: 20px;
     flex-wrap: wrap;
     gap: 10px;
+  
 }
 
 
