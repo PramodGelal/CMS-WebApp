@@ -45,3 +45,26 @@
     .form_actions form {
         margin: 0; /* removes default form margin that pushes delete button out of alignment */
     }
+
+
+#columnDropdown {
+    display: none;
+}
+
+    #columnDropdown.open {
+        display: block;
+    }
+
+#columnDropdown label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+    #columnDropdown label:hover {
+        background: #f5f5f5;
+        border-radius: 4px;
+    }

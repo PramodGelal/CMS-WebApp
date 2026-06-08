@@ -21,7 +21,7 @@ namespace Authentication.Controllers
         // and stores it in StaffViewModel 
         public async Task<IActionResult> StaffData()
         {
-
+            //  List <--- Get Staff
             var staffList = await _staffService.GetAllStaffAsync();
             var vm = new StaffViewModel
             {
@@ -29,10 +29,13 @@ namespace Authentication.Controllers
                 StaffCount = await _staffService.GetStaffCountAsync(),
                 StaffRoles = await _staffService.GetStaffRolesAsync(),
 
+                // LINQ on the list   (dictionary sort)
                 StaffRoleCounts = staffList
                     .Where(s => s.StaffRole != null)
                     .GroupBy(s => s.StaffRole!.Name)
                     .ToDictionary(g => g.Key, g => g.Count())
+
+                // for counting no. of staff in each role
 
 
             };//create the method to add the staff to the database and return the view with the data
