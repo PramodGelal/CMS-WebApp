@@ -13,11 +13,12 @@ namespace Authentication.Services.StudentServices
         private readonly IUserService _userService;
 
         private readonly UserManager<IdentityUser> _userManager;
-        public AddStudentService(ApplicationDbContext db, IEmailSender emailSender, IUserService userService)
+        public AddStudentService(ApplicationDbContext db, IEmailSender emailSender, IUserService userService, UserManager<IdentityUser> userManager)
         {
             _db = db;
             _emailSender = emailSender;
             _userService = userService;
+            _userManager = userManager;
         }
         public async Task<ServiceResult> AddStudent(Student student)
         {
@@ -29,7 +30,6 @@ namespace Authentication.Services.StudentServices
             var result = await _userService.CreateUserAsync(student.Email, password, "User");
             if (result.Success)
             {
-
 
                 await _emailSender.SendEmailAsync(
            student.Email, "App login Detail", "Hello " + student.Name + " your app login detail is " + " username : " + student.Email + " Password: " + password);

@@ -249,6 +249,7 @@ namespace Authentication.Controllers
 
             if (ModelState.IsValid)
             {
+                _memoryCache.Remove("studentdata");
                var result = await _studentService.AddStudent(student);
                 if(!result.Success)
                 {

@@ -95,7 +95,7 @@ namespace Authentication.Controllers
         [HttpPost]
         public IActionResult GetSubjectsBySemester(int semesterId)
         {
-            var subjects = _db.Subjects.Where(s => s.SemesterId == semesterId).ToList();
+            var subjects = _db.Subjects.Include(s=>s.Semester).Where(s => s.Semester.Id == semesterId).ToList();
             return Json(subjects);
         }
     }
