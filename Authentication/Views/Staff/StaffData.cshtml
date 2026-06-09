@@ -420,7 +420,7 @@
             const labels = Object.keys(roleData);
             const values = Object.values(roleData);
 
-            // ID fetched here must match the canvas id in the HTML above
+			// ID fetched here must match the canvas id in the HTML above
             new Chart(document.getElementById('staffRoleChart'), {
             type: 'pie',
             data: {
@@ -472,7 +472,6 @@
             data: {
             labels: barLabels,
             datasets: [{
-            label: 'Average Salary',
             data: barValues,
             backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b']
             }]
@@ -481,7 +480,7 @@
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-            legend: { position: 'top' },
+            legend: { display: false },
             title: { display: true, text: 'Average Salary by Role' }
             },
             scales: {
