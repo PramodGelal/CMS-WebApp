@@ -46,8 +46,7 @@ namespace Authentication.Controllers
         }
 
 
-        // Added Action to use the methods inside the services 
-        // and stores it in StaffViewModel 
+        // To access staff data in various forms
         public async Task<IActionResult> StaffData()
         {
             //  List <--- Get Staff
@@ -147,15 +146,31 @@ namespace Authentication.Controllers
 
         public async Task<IActionResult> UpdateStaff(StaffViewModel vm)
         {
-            // preserve the posted active flag if needed
-            var active = vm.Staff.IsActive;
             if (ModelState.IsValid)
             {
+                // Get existing staff BEFORE updating (to find their old email)
+                var existingStaff = await _staffService.GetByIdAsync(vm.Staff.Id);
+
+                // Update the Staff table
                 await _staffService.UpdateStaffAsync(vm.Staff.Id, vm.Staff);
+
+                // Sync Identity user if email changed
+                if (existingStaff != null)
+                {
+                    var user = await _userManager.FindByEmailAsync(existingStaff.Email);
+                    if (user != null)
+                    {
+                        user.Email = vm.Staff.Email;
+                        user.UserName = vm.Staff.Email;
+                        user.NormalizedEmail = vm.Staff.Email.ToUpper();
+                        user.NormalizedUserName = vm.Staff.Email.ToUpper();
+                        await _userManager.UpdateAsync(user);
+                    }
+                }
+
                 return RedirectToAction("StaffData");
             }
-            // Repopulate data needed by the view and return the view so validation
-            // messages are shown to the user.
+
             vm.StaffRoles = await _staffService.GetStaffRolesAsync();
             return RedirectToAction("StaffData");
         }
@@ -166,11 +181,18 @@ namespace Authentication.Controllers
         //DELETE Staff
         public async Task<IActionResult> DeleteOneStaff(int id)
         {
-            var deletedStaff = await _staffService.DeleteStaff(id);
-            if (deletedStaff == null)
-            {
+            var staffToDelete = await _staffService.GetByIdAsync(id);
+            if (staffToDelete == null)
                 return NotFound();
-            }
+
+            // Delete from Identity (Users table)
+            var user = await _userManager.FindByEmailAsync(staffToDelete.Email);
+            if (user != null)
+                await _userManager.DeleteAsync(user);
+
+            // Delete from Staff table
+            await _staffService.DeleteStaff(id);
+
             return RedirectToAction("StaffData");
         }
 
