@@ -19,7 +19,7 @@ namespace Authentication.Data
         public DbSet<Teacher> Teachers { get; set; }
 
         public DbSet<Staff> Staffs { get; set; }
-        public DbSet<StaffRole> StaffRoles { get; set; }
+     
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Result> Results { get; set; }
@@ -28,13 +28,13 @@ namespace Authentication.Data
         {
             base.OnModelCreating(modelBuilder);
 
+           
 
-            modelBuilder.Entity<StaffRole>().HasData(
-                new StaffRole { Id = 1, Name = "Cleaner" },
-                new StaffRole { Id = 2, Name = "Helper" },
-                new StaffRole { Id = 3, Name = "Security Guard" }
-            );
-
+            modelBuilder.Entity<Staff>()
+                .HasOne(s => s.User)
+                .WithOne()
+                .HasForeignKey<Staff>(s => s.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
 
             // ---------------- STUDENT ----------------
             modelBuilder.Entity<Student>()
@@ -95,9 +95,9 @@ namespace Authentication.Data
             //----------------- Staff - Role ----------------
 
             modelBuilder.Entity<Staff>()
-                .HasOne(s => s.StaffRole)
-                .WithMany(r => r.Staffs)
-                .HasForeignKey(s => s.StaffRoleId);
+                .HasOne(s => s.User)
+                .WithMany()
+                .HasForeignKey(s => s.UserId);
 
 
 

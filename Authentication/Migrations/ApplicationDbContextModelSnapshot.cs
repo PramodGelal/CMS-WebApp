@@ -193,10 +193,6 @@ namespace Authentication.Migrations
                     b.Property<DateOnly>("DateOfJoining")
                         .HasColumnType("date");
 
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
@@ -210,48 +206,15 @@ namespace Authentication.Migrations
                     b.Property<decimal>("Salary")
                         .HasColumnType("numeric");
 
-                    b.Property<int>("StaffRoleId")
-                        .HasColumnType("integer");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("StaffRoleId");
-
-                    b.ToTable("Staffs");
-                });
-
-            modelBuilder.Entity("Authentication.Models.StaffRole", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Name")
+                    b.Property<string>("UserId")
                         .IsRequired()
                         .HasColumnType("text");
 
                     b.HasKey("Id");
 
-                    b.ToTable("StaffRoles");
+                    b.HasIndex("UserId");
 
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Name = "Cleaner"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Name = "Helper"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Name = "Security Guard"
-                        });
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>
@@ -685,13 +648,13 @@ namespace Authentication.Migrations
 
             modelBuilder.Entity("Authentication.Models.Staff", b =>
                 {
-                    b.HasOne("Authentication.Models.StaffRole", "StaffRole")
-                        .WithMany("Staffs")
-                        .HasForeignKey("StaffRoleId")
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("StaffRole");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>
@@ -841,11 +804,6 @@ namespace Authentication.Migrations
                     b.Navigation("Students");
 
                     b.Navigation("Subjects");
-                });
-
-            modelBuilder.Entity("Authentication.Models.StaffRole", b =>
-                {
-                    b.Navigation("Staffs");
                 });
 
             modelBuilder.Entity("Authentication.Models.Student", b =>

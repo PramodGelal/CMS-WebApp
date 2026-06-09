@@ -1,5 +1,4 @@
-﻿
-using Authentication.Data;
+﻿using Authentication.Data;
 using Authentication.Models;
 using Authentication.Services;
 using Authentication.Services.Account;
@@ -12,12 +11,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
-
 namespace Authentication.Controllers
 {
     public class StaffController : Controller
     {
-        //Injecting Staff Service to use its methods in the controller
         private readonly IEmailSender _emailSender;
         private readonly IAddStudentService _studentService;
         private readonly IUserService _userService;
@@ -32,9 +29,7 @@ namespace Authentication.Controllers
              IAddStudentService studentService,
              IUserService userService,
              UserManager<IdentityUser> userManager,
-             IStaffService staffService
-
-            )
+             IStaffService staffService)
         {
             _viewService = viewService;
             _userService = userService;
@@ -45,153 +40,136 @@ namespace Authentication.Controllers
             _staffService = staffService;
         }
 
-
-        // To access staff data in various forms
         public async Task<IActionResult> StaffData()
         {
-            //  List <--- Get Staff
             var staffList = await _staffService.GetAllStaffAsync();
+
+            // Build a role dictionary: UserId → RoleName
+            var userRoles = new Dictionary<string, string>();
+            foreach (var s in staffList.Where(s => s.User != null))
+            {
+                var role = await _staffService.GetStaffRoleAsync(s);
+                userRoles[s.UserId] = role ?? "No Role";
+            }
+
             var vm = new StaffViewModel
             {
-                StaffList = await _staffService.GetAllStaffAsync(),
+                StaffList = staffList,
                 StaffCount = await _staffService.GetStaffCountAsync(),
-                StaffRoles = await _staffService.GetStaffRolesAsync(),
+                Users = await _staffService.GetUsersAsync(),
 
-
-                // LINQ on the list   (dictionary sort)
-                StaffRoleCounts = staffList
-                    .Where(s => s.StaffRole != null)
-                    .GroupBy(s => s.StaffRole!.Name)
+                // Role distribution for pie chart
+                UserCounts = userRoles
+                    .GroupBy(r => r.Value)
                     .ToDictionary(g => g.Key, g => g.Count()),
-                // for counting no. of staff in each role
 
-                // Groups staff by date (year/month)  - chronological order
-                // Staff Joining  by month (dictionary sort)
+                // Staff joining by month for line chart
                 StaffJoiningByMonth = staffList
                     .GroupBy(s => new { s.DateOfJoining.Year, s.DateOfJoining.Month })
                     .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
                     .ToDictionary(
                         g => $"{g.Key.Year}-{g.Key.Month:D2}",
                         g => g.Count()
-                        ),
+                    ),
 
-                //For bar chart
+                // Average salary by role for bar chart
                 SalaryByRole = staffList
-                    .Where(s => s.StaffRole != null)
-                    .GroupBy(s => s.StaffRole!.Name)
+                    .Where(s => s.User != null && userRoles.ContainsKey(s.UserId))
+                    .GroupBy(s => userRoles[s.UserId])
                     .ToDictionary(
                         g => g.Key,
                         g => g.Average(s => s.Salary)
                     )
+            };
 
-            };//create the method to add the staff to the database and return the view with the data
             return View(vm);
         }
 
-
-        //CREATE Staff 
-
+        // CREATE Staff
         [HttpPost]
-        public async Task<IActionResult> AddStaff(Staff staff)
+        public async Task<IActionResult> AddStaff(Staff staff, string role)
         {
-            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
-            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
-
             if (ModelState.IsValid)
             {
-                var userexist = await _userManager.FindByEmailAsync(staff.Email);
-                if (userexist != null)
+                // Check if user already exists
+                var userExist = await _userManager.FindByEmailAsync(staff.User!.Email!);
+                if (userExist != null)
                 {
                     ViewData["FormFailed"] = "Email already exists";
-                    ModelState.AddModelError("Email", "Email already exists.");
                     return RedirectToAction("StaffData");
                 }
-                if (staff.StaffRoleId == 4)
+
+                // Create Identity user
+                var user = new IdentityUser { UserName = staff.User.Email, Email = staff.User.Email };
+                var password = "Staff@" + new Random().Next(100, 1000);
+                var result = await _userManager.CreateAsync(user, password);
+
+                if (result.Succeeded)
                 {
+                    // Assign role
+                    if (!string.IsNullOrEmpty(role))
+                        await _userManager.AddToRoleAsync(user, role);
 
-                    var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
-                    Random random = new Random();
-                    var password = "Staff@" + random.Next(100, 1000);
-                    var result = await _userManager.CreateAsync(user, password);
-                    if (result.Succeeded)
-                    {
+                    // Send credentials email
+                    await _emailSender.SendEmailAsync(
+                        user.Email!,
+                        "App Login Details",
+                        $"Hello {staff.Name}, your login details are — Username: {user.Email} Password: {password}");
 
-                        await _userManager.AddToRoleAsync(user, "Teacher");
-                        await _emailSender.SendEmailAsync(
-                   user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
-
-                        _db.Staffs.Add(staff);
-                        _db.SaveChanges();
-                        return RedirectToAction("StaffData");
-                    }
+                    // Link staff to the new Identity user
+                    staff.UserId = user.Id;
+                    staff.User = null; // prevent EF from trying to insert User again
+                    await _staffService.CreateStaffAsync(staff);
                 }
-                _db.Staffs.Add(staff);
-                _db.SaveChanges();
+
                 return RedirectToAction("StaffData");
-
-
             }
+
             return RedirectToAction("StaffData");
         }
 
-
-        // READ Staff
+        // READ Staff (for overlay/details)
         public async Task<IActionResult> GetStaffDetails(int id)
         {
             var staff = await _staffService.GetByIdAsync(id);
-            return Json(staff);
+            if (staff == null) return NotFound();
+
+            var role = await _staffService.GetStaffRoleAsync(staff);
+
+            return Json(new
+            {
+                staff.Id,
+                staff.Name,
+                email = staff.User?.Email,
+                staff.PhoneNumber,
+                staff.Address,
+                staff.DateOfJoining,
+                staff.Salary,
+                staff.IsActive,
+                role
+            });
         }
 
-        //UPDATE Staff
-
-        public async Task<IActionResult> UpdateStaff(StaffViewModel vm)
+        // UPDATE Staff
+        [HttpPost]
+        public async Task<IActionResult> UpdateStaff(StaffViewModel vm, string? newRole)
         {
             if (ModelState.IsValid)
             {
-                // Get existing staff BEFORE updating (to find their old email)
-                var existingStaff = await _staffService.GetByIdAsync(vm.Staff.Id);
-
-                // Update the Staff table
-                await _staffService.UpdateStaffAsync(vm.Staff.Id, vm.Staff);
-
-                // Sync Identity user if email changed
-                if (existingStaff != null)
-                {
-                    var user = await _userManager.FindByEmailAsync(existingStaff.Email);
-                    if (user != null)
-                    {
-                        user.Email = vm.Staff.Email;
-                        user.UserName = vm.Staff.Email;
-                        user.NormalizedEmail = vm.Staff.Email.ToUpper();
-                        user.NormalizedUserName = vm.Staff.Email.ToUpper();
-                        await _userManager.UpdateAsync(user);
-                    }
-                }
-
+                await _staffService.UpdateStaffAsync(vm.Staff!.Id, vm.Staff, newRole);
                 return RedirectToAction("StaffData");
             }
 
-            vm.StaffRoles = await _staffService.GetStaffRolesAsync();
+            vm.Users = await _staffService.GetUsersAsync();
             return RedirectToAction("StaffData");
         }
 
-
-
-
-        //DELETE Staff
+        // DELETE Staff
         public async Task<IActionResult> DeleteOneStaff(int id)
         {
-            var staffToDelete = await _staffService.GetByIdAsync(id);
-            if (staffToDelete == null)
+            var deleted = await _staffService.DeleteStaff(id);
+            if (deleted == null)
                 return NotFound();
-
-            // Delete from Identity (Users table)
-            var user = await _userManager.FindByEmailAsync(staffToDelete.Email);
-            if (user != null)
-                await _userManager.DeleteAsync(user);
-
-            // Delete from Staff table
-            await _staffService.DeleteStaff(id);
 
             return RedirectToAction("StaffData");
         }

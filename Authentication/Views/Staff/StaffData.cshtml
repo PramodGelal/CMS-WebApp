@@ -110,7 +110,7 @@
 
                     <input type="text" asp-for="Staff.Name" placeholder="Staff Name" required />
 
-                    <input type="email" asp-for="Staff.Email" placeholder="Staff Email" required />
+                    <input type="email" asp-for="Staff.User.Email" placeholder="Staff Email" required />
 
                     <input type="tel" asp-for="Staff.PhoneNumber" placeholder="Phone Number" required />
                     <input type="text" asp-for="Staff.Address" placeholder="Address" required />
@@ -120,7 +120,7 @@
                         <input type="date" asp-for="Staff.DateOfJoining" required />
                     </div>
 
-                    <select asp-for="Staff.StaffRoleId" asp-items="Model.StaffRoles" required>
+                    <select asp-for="StaffRoles" asp-items="Model.StaffRoles" required>
                         <option value="">Select Role</option>
                     </select>
 
@@ -416,7 +416,7 @@
     @section Scripts {
         <script>
             // --- Pie Chart ---
-            const roleData = @Html.Raw(Json.Serialize(Model.StaffRoleCounts));
+            const roleData = @Html.Raw(Json.Serialize(Model.Users));
             const labels = Object.keys(roleData);
             const values = Object.values(roleData);
 

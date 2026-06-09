@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -13,30 +14,24 @@ namespace Authentication.Models
         [Required]
         public string Name { get; set; } = null!;
 
-        [Required]
-        [EmailAddress]
-        public string Email { get; set; } = null!;
-
         [Phone]
         public string? PhoneNumber { get; set; }
 
         public string? Address { get; set; }
 
-
         [Required]
         public DateOnly DateOfJoining { get; set; }
 
-        [Range(0, double.MaxValue)]   //prevents -ve salaries
+        [Range(0, double.MaxValue)]
         public decimal Salary { get; set; }
 
         public bool IsActive { get; set; } = true;
 
+        // FK → AspNetUsers
+        [Required]
+        public string UserId { get; set; } = null!;
 
-        // FK → StaffRole
-        public int StaffRoleId { get; set; }
-
-        [ForeignKey("StaffRoleId")]
-        public StaffRole? StaffRole { get; set; }
-
+        [ForeignKey("UserId")]
+        public IdentityUser? User { get; set; }
     }
 }
