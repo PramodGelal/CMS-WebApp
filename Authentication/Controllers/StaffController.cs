@@ -1,18 +1,47 @@
 ﻿
+using Authentication.Data;
+using Authentication.Models;
 using Authentication.Services;
+using Authentication.Services.Account;
+using Authentication.Services.Admin;
+using Authentication.Services.StudentServices;
 using Authentication.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Authentication.Controllers
 {
     public class StaffController : Controller
     {
         //Injecting Staff Service to use its methods in the controller
+        private readonly IEmailSender _emailSender;
+        private readonly IAddStudentService _studentService;
+        private readonly IUserService _userService;
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly ApplicationDbContext _db;
+        private readonly IViewService _viewService;
         private readonly IStaffService _staffService;
 
-        //Constructor recieves the Service 
-        public StaffController(IStaffService staffService)
+        public StaffController(ApplicationDbContext db,
+             IEmailSender emailSender,
+             IViewService viewService,
+             IAddStudentService studentService,
+             IUserService userService,
+             UserManager<IdentityUser> userManager,
+             IStaffService staffService
+
+            )
         {
+            _viewService = viewService;
+            _userService = userService;
+            _emailSender = emailSender;
+            _userManager = userManager;
+            _db = db;
+            _studentService = studentService;
             _staffService = staffService;
         }
 
@@ -54,15 +83,47 @@ namespace Authentication.Controllers
 
         //CREATE Staff 
 
-        public async Task<IActionResult> CreateStaff(StaffViewModel vm)
+        [HttpPost]
+        public async Task<IActionResult> AddStaff(Staff staff)
         {
+            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
+            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
+
             if (ModelState.IsValid)
             {
-                await _staffService.CreateStaffAsync(vm.Staff);
+                var userexist = await _userManager.FindByEmailAsync(staff.Email);
+                if (userexist != null)
+                {
+                    ViewData["FormFailed"] = "Email already exists";
+                    ModelState.AddModelError("Email", "Email already exists.");
+                    return RedirectToAction("StaffData");
+                }
+                if (staff.StaffRoleId == 4)
+                {
+
+                    var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
+                    Random random = new Random();
+                    var password = "Staff@" + random.Next(100, 1000);
+                    var result = await _userManager.CreateAsync(user, password);
+                    if (result.Succeeded)
+                    {
+
+                        await _userManager.AddToRoleAsync(user, "Teacher");
+                        await _emailSender.SendEmailAsync(
+                   user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
+
+                        _db.Staffs.Add(staff);
+                        _db.SaveChanges();
+                        return RedirectToAction("StaffData");
+                    }
+                }
+                _db.Staffs.Add(staff);
+                _db.SaveChanges();
                 return RedirectToAction("StaffData");
+
+
             }
-            vm.StaffRoles = await _staffService.GetStaffRolesAsync();
-            return View(vm);
+            return RedirectToAction("StaffData");
         }
 
 

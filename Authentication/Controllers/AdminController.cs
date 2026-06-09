@@ -47,10 +47,6 @@ namespace Authentication.Controllers
 
      
 
-      
-
-
-
         // CREATE SEMESTER
         [HttpGet]
         public IActionResult CreateCourseAndSemester()
