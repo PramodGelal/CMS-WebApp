@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.FileSystemGlobbing;
 
 namespace Authentication.Controllers
 {
@@ -22,17 +24,20 @@ namespace Authentication.Controllers
         private readonly UserManager<IdentityUser> _userManager;
         private readonly ApplicationDbContext _db;
         private readonly IViewService _viewService;
+        private readonly IMemoryCache _memoryCache;
 
         public AdminController(ApplicationDbContext db,
              IEmailSender emailSender,
              IViewService viewService,
              IAddStudentService studentService,
              IUserService userService,
-             UserManager<IdentityUser> userManager
+             UserManager<IdentityUser> userManager,
+             IMemoryCache memoryCache
 
 
             )
         {
+            _memoryCache= memoryCache;
             _viewService= viewService;
             _userService = userService;
             _emailSender = emailSender;
@@ -215,12 +220,24 @@ namespace Authentication.Controllers
         public IActionResult StudentData(int count = 10)
         {
             ViewData["Count"] = count;
+            if (!_memoryCache.TryGetValue("studentdata", out List<Student> student)) {
 
-            ViewBag.Student = _db.Students
+                student = _db.Students
                 .Include(s => s.Course)
                 .Include(s => s.guardian)
                 .Take(count)
                 .ToList();
+
+                var cacheOptions = new MemoryCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10),
+                    SlidingExpiration = TimeSpan.FromMinutes(5)
+                };
+
+                _memoryCache.Set("studentdata", student, cacheOptions);
+
+            }
+            ViewBag.Student = student;
 
             ViewBag.TotalStudents = _db.Students.Count();
             ViewBag.Course = _db.Courses.ToList();
@@ -295,19 +312,34 @@ namespace Authentication.Controllers
                 message = "Semester upgraded successfully"
             });
         }
-
         [HttpPost]
         public IActionResult GetBatchStudentByCourse(int courseId)
         {
-            var batches = _db.Students
-            .Where(s => s.CourseId == courseId)
-             .Select(s => s.Batchs)
-              .Distinct()
-               .ToList();
+            string cacheKey = $"batches_{courseId}";
 
+            // Try to get data from cache
+            if (!_memoryCache.TryGetValue(cacheKey, out List<int> batches))
+            {
+                // Cache miss → fetch from database
+                batches = _db.Students
+                    .Where(s => s.CourseId == courseId)
+                    .Select(s => s.Batchs)
+                    .Distinct()
+                    .ToList();
+
+                // Store in cache with expiration
+                var cacheOptions = new MemoryCacheEntryOptions
+                {
+                    AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(10),
+                    SlidingExpiration = TimeSpan.FromMinutes(5)
+                };
+
+                _memoryCache.Set(cacheKey, batches, cacheOptions);
+            }
+
+            // Return JSON response
             return Json(batches);
         }
-
         [HttpGet]
         public IActionResult EditStudentData(int id)
         {
