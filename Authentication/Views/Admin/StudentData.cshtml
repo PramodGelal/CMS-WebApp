@@ -369,6 +369,59 @@
 </div>
 
 
+<style>
+    .student-name {
+        color: green;
+        font-size: 22px;
+        margin: 10px;
+        padding: 5px;
+        border-bottom: 1px solid #ccc;
+    }
+
+</style>
+<div>Search the Student based on the Semester
+<input type="number" id="semesterId" / palceholder="Enter the semesterId"><button type="button"id="searchBySemester">Search</button>
+</div>
+<div id="SemesterName"></div>
+<div id="displayContainer"></div>
+
+
+<!--Student based on semester-->
+<script>
+      const searchBySemester=document.getElementById("searchBySemester");
+        const SemesterName=document.getElementById("SemesterName");
+      searchBySemester.addEventListener("click",function(){
+        const semesterId=document.getElementById("semesterId").value;
+        getStudentBySemester(semesterId);
+          SemesterName.innerHTML=`Semester ${semesterId}`;
+      
+      });
+   async function getStudentBySemester( semesterId){
+      const displayContainer=document.getElementById("displayContainer");
+     const res= await fetch(`/Admin/StudentBySemester?semesterId=${semesterId}`,{
+
+        method:'POST'
+    });
+    
+    const data =await res.json();
+   
+     
+     if (data.success) {
+          displayContainer.innerHTML = "";
+         data.student.forEach(student => {
+
+             const h1 = document.createElement('h1');
+             h1.textContent = student.name; 
+              h1.classList.add("student-name");
+               displayContainer.appendChild(h1);
+         });
+
+     } else {
+         alert(data.message);
+     }}
+</script>
+
+
 @*script for edit*@
 <script>
 

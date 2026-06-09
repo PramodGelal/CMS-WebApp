@@ -1,4 +1,4 @@
-﻿using Authentication.Data;
+﻿    using Authentication.Data;
 using Authentication.Models;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;

@@ -27,8 +27,11 @@ namespace Authentication.ViewModels
         //For Pie chart
         public Dictionary<string, int> StaffRoleCounts { get; set; } = new();
 
-        //For line graph
+
         // For Line chart
         public Dictionary<string, int> StaffJoiningByMonth { get; set; } = new();
+
+        // For Bar chart
+        public Dictionary<string, decimal> SalaryByRole { get; set; } = new();
     }
 }

@@ -20,7 +20,7 @@
         <!--VISUALS - Cards-->
         <div class="card-container">
             <!--Pie Chart-->
-            <div class="card" style="height: 40vh; width: 20vw;">
+            <div class="card" style="height: 50vh; width: 30vw;">
                 <canvas id="staffRoleChart" ></canvas>  <!--for pie chart   -->
             </div>
 
@@ -29,6 +29,13 @@
             <div class="card" style="height: 50vh; width: 40vw;">
                
                     <canvas id="joiningLineChart"></canvas>
+            </div>
+
+            <!--Bar Chart-->
+            <div class="card">
+                <div style="position: relative; height: 300px; width: 100%;">
+                    <canvas id="salaryBarChart"></canvas>  <!--id  important for js-->
+                </div>
             </div>
         </div>
 
@@ -413,6 +420,7 @@
             const labels = Object.keys(roleData);
             const values = Object.values(roleData);
 
+            // ID fetched here must match the canvas id in the HTML above
             new Chart(document.getElementById('staffRoleChart'), {
             type: 'pie',
             data: {
@@ -427,6 +435,7 @@
             const lineLabels = Object.keys(joiningData);
             const lineValues = Object.values(joiningData);
 
+			// ID fetched here must match the canvas id in the HTML above
             new Chart(document.getElementById('joiningLineChart'), {
             type: 'line',
             data: {
@@ -448,6 +457,36 @@
             title: { display: true, text: 'Staff Joining Over Time' }
             },
             scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+            }
+            });
+
+
+            // --- Bar Chart ---
+            const salaryData = @Html.Raw(Json.Serialize(Model.SalaryByRole));
+            const barLabels = Object.keys(salaryData);
+            const barValues = Object.values(salaryData);
+
+			// ID fetched here must match the canvas id in the HTML above
+            new Chart(document.getElementById('salaryBarChart'), {
+            type: 'bar',
+            data: {
+            labels: barLabels,
+            datasets: [{
+            label: 'Average Salary',
+            data: barValues,
+            backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b']
+            }]
+            },
+            options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+            legend: { position: 'top' },
+            title: { display: true, text: 'Average Salary by Role' }
+            },
+            scales: {
+            y: { beginAtZero: true }
+            }
             }
             });
         </script>

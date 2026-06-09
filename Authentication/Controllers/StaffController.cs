@@ -58,6 +58,7 @@ namespace Authentication.Controllers
                 StaffCount = await _staffService.GetStaffCountAsync(),
                 StaffRoles = await _staffService.GetStaffRolesAsync(),
 
+
                 // LINQ on the list   (dictionary sort)
                 StaffRoleCounts = staffList
                     .Where(s => s.StaffRole != null)
@@ -73,8 +74,16 @@ namespace Authentication.Controllers
                     .ToDictionary(
                         g => $"{g.Key.Year}-{g.Key.Month:D2}",
                         g => g.Count()
-                        )
+                        ),
 
+                //For bar chart
+                SalaryByRole = staffList
+                    .Where(s => s.StaffRole != null)
+                    .GroupBy(s => s.StaffRole!.Name)
+                    .ToDictionary(
+                        g => g.Key,
+                        g => g.Average(s => s.Salary)
+                    )
 
             };//create the method to add the staff to the database and return the view with the data
             return View(vm);
