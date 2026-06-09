@@ -147,6 +147,7 @@ namespace Authentication.Controllers
 
         public async Task<IActionResult> UpdateStaff(StaffViewModel vm)
         {
+
             // preserve the posted active flag if needed
             var active = vm.Staff.IsActive;
             if (ModelState.IsValid)

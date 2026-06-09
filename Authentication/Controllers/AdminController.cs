@@ -343,6 +343,8 @@ namespace Authentication.Controllers
             var student = _db.Students.Include(s => s.guardian).Include(s => s.Semester).FirstOrDefault(s => s.Id == id);
 
             student.Batchs =DateTime.Now.Year;
+
+            _memoryCache.Remove("studentdata");
             if (student == null) return NotFound();
 
             return Json(student);
@@ -422,12 +424,14 @@ namespace Authentication.Controllers
         }
 
         [HttpPost]
-        public IActionResult DeleteStudentData(int id) { 
-        
+        public async Task< IActionResult> DeleteStudentData(int id) {
+
 
             var data=_db.Students.Find(id);
             if (data != null) {
-
+             var user=  await _userManager.FindByIdAsync(data.userId);
+                await _userManager.DeleteAsync(user);
+                _memoryCache.Remove("studentdata");
                 _db.Students.Remove(data);
                 _db.SaveChanges();
                 TempData["Success"] = "Successfully Deteled id " + data.Name;

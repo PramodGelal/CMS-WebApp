@@ -1,6 +1,7 @@
 ﻿using Authentication.Data;
 using Authentication.Models;
 using Authentication.Services.Account;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Authentication.Services.StudentServices
@@ -11,6 +12,7 @@ namespace Authentication.Services.StudentServices
         private readonly IEmailSender _emailSender;
         private readonly IUserService _userService;
 
+        private readonly UserManager<IdentityUser> _userManager;
         public AddStudentService(ApplicationDbContext db, IEmailSender emailSender, IUserService userService)
         {
             _db = db;
@@ -40,6 +42,8 @@ namespace Authentication.Services.StudentServices
                         .ToList();
                 }
                 student.SemesterId = course.Semesters.First().Id;
+                var user=await _userManager.FindByEmailAsync(student.Email);
+                student.userId = user.Id;
 
                 _db.Students.Add(student);
                 _db.SaveChanges();

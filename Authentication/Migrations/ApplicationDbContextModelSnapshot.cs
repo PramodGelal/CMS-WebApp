@@ -294,6 +294,10 @@ namespace Authentication.Migrations
                     b.Property<int>("SemesterId")
                         .HasColumnType("integer");
 
+                    b.Property<string>("userId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CourseId");
