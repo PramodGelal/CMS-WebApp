@@ -155,60 +155,7 @@ namespace Authentication.Controllers
         }
 
         
-        [HttpPost]
-        public async Task<IActionResult> StaffData(Staff staff)
-        {
-            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
-            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
-
-            if (ModelState.IsValid)
-            {
-                var userexist = await _userManager.FindByEmailAsync(staff.Email);
-                if (userexist != null)
-                {
-                    ViewData["FormFailed"] = "Email already exists";
-                    ModelState.AddModelError("Email", "Email already exists.");
-                    return View(staff);
-                }
-                if (staff.StaffRoleId == 4)
-                {
-                    
-                    var user = new IdentityUser { UserName = staff.Email, Email = staff.Email };
-                    Random random = new Random();
-                    var password = "Staff@" + random.Next(100, 1000);
-                    var result = await _userManager.CreateAsync(user, password);
-                    if (result.Succeeded)
-                    {
-
-                        await _userManager.AddToRoleAsync(user, "Teacher");
-                        await _emailSender.SendEmailAsync(
-                   user.Email, "App login Detail", "Hello " + staff.Name + " your app login detail is " + " username : " + staff.Email + " Password: " + password);
-
-                        _db.Staffs.Add(staff);
-                        _db.SaveChanges();
-                        return View(staff);
-                    }
-                }
-                _db.Staffs.Add(staff);
-                _db.SaveChanges();
-                return View(staff);
-
-
-            }
-            return View(staff);
-        }
-
-       
-        [HttpGet]
-        public async Task<IActionResult> StaffData(int count = 10)
-        {
-            ViewBag.StaffRoles = new SelectList(_db.StaffRoles.ToList(), "Id", "Name");
-            ViewBag.Staff = await _db.Staffs.Include(s => s.StaffRole).ToListAsync();
-            ViewBag.Course = _db.Courses.ToList();
-            ViewBag.TotalStaff = _db.Staffs.Count();
-            ViewData["Count"] = count;
-            return View();
-        }
+      
 
    
 
@@ -279,10 +226,10 @@ namespace Authentication.Controllers
         {
             ViewBag.Course = await _viewService.GetCoursesAsync();
             var students = await _db.Students
-    .Include(s => s.Course)
-        .ThenInclude(c => c.Semesters)
-    .Where(s => s.CourseId == courseId && s.Batchs == batch)
-    .ToListAsync();
+                .Include(s => s.Course)
+                .ThenInclude(c => c.Semesters)
+                .Where(s => s.CourseId == courseId && s.Batchs == batch)
+                .ToListAsync();
             foreach (var student in students)
             {
                 bool nextSemesterExists = student.Course.Semesters

@@ -1,14 +1,18 @@
 ﻿<!-- STAFF DATA -->
-@model Authentication.ViewModels.StaffViewModel;
+@model Authentication.ViewModels.StaffViewModel;  //give access to view model
 
 @{
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/Sections.css">
-    <link rel="stylesheet" href="~/css/CRUD.css">         @*For form pop out*@
-    <link rel="stylesheet" href="~/css/Dashboard.css"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/Sections.css"/>
+    <link rel="stylesheet" href="~/css/CRUD.css"/>         @*For form pop out*@
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
 </head>
 
 <body>
@@ -110,7 +114,7 @@
 
                     <input type="text" asp-for="Staff.Name" placeholder="Staff Name" required />
 
-                    <input type="email" asp-for="Staff.Email" placeholder="Staff Email" required />
+                    <input type="email" name="email" placeholder="Email" required />
 
                     <input type="tel" asp-for="Staff.PhoneNumber" placeholder="Phone Number" required />
                     <input type="text" asp-for="Staff.Address" placeholder="Address" required />
@@ -120,10 +124,10 @@
                         <input type="date" asp-for="Staff.DateOfJoining" required />
                     </div>
 
-                    <select asp-for="Staff.StaffRoleId" asp-items="Model.StaffRoles" required>
-                        <option value="">Select Role</option>
-                    </select>
-
+                    <!--Staff Role Selector-->
+                        <select name="role" asp-items="Model.StaffRoles" required>
+                            <option value="">Select Role</option>
+                        </select>
                     <input type="number" asp-for="Staff.Salary" placeholder="Salary" required />
                     <label class="checkbox">
                         Is Active
@@ -235,124 +239,110 @@
 
 
 
-<!--For Filter-->
+<!--For Table with Filter-->
 <script>
+        document.addEventListener('DOMContentLoaded', function () {
+      
+        const data = @Html.Raw(Json.Serialize(Model.StaffListJson));
 
-            document.addEventListener('DOMContentLoaded', function () {
-            const data = @Html.Raw(Json.Serialize(Model.StaffList));
+        const columns = [
+        { key: 'name',          label: 'Name',        visible: true  },
+        { key: 'email',         label: 'Email',       visible: true  },
+        { key: 'phoneNumber',   label: 'Phone',       visible: true  },
+        { key: 'address',       label: 'Address',     visible: true  },
+        { key: 'dateOfJoining', label: 'Date Joined', visible: false },
+        { key: 'role',          label: 'Role',        visible: true  },  // was 'staffRole'
+        { key: 'salary',        label: 'Salary',      visible: true  },
+        { key: 'isActive',      label: 'Status',      visible: true  },
+        ];
 
-			 // coulumn headers with initial visibility values
-            const columns = [
-                { key: 'name',          label: 'Name',         visible: true  },
-                { key: 'email',         label: 'Email',        visible: true  },
-                { key: 'phoneNumber',   label: 'Phone',        visible: true  },
-                { key: 'address',       label: 'Address',      visible: true  },
-                { key: 'dateOfJoining', label: 'Date Joined',  visible: false  },
-                { key: 'staffRole',     label: 'Role',         visible: true  },
-                { key: 'salary',        label: 'Salary',       visible: true  },
-                { key: 'isActive',      label: 'Status',       visible: true  },
-                
-            ];
+        function renderCheckboxes() {
+        const dropdown = document.getElementById('columnDropdown');
+        dropdown.innerHTML = '';
+        columns.forEach((col, i) => {
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = col.visible;
+        cb.addEventListener('change', () => {
+        columns[i].visible = cb.checked;
+        renderTable();
+        });
+        label.appendChild(cb);
+        label.appendChild(document.createTextNode(col.label));
+        dropdown.appendChild(label);
+        });
+        }
 
-			 //drop down checkboxes to select columns
-            function renderCheckboxes() {
-                const dropdown = document.getElementById('columnDropdown');
-                dropdown.innerHTML = '';
-                columns.forEach((col, i) => {
-                    const label = document.createElement('label');
-                    const cb = document.createElement('input');
-                    cb.type = 'checkbox';
-                    cb.checked = col.visible;
-                    cb.addEventListener('change', () => {
-                        columns[i].visible = cb.checked;
-                        renderTable();
-                    });
-                    label.appendChild(cb);
-                    label.appendChild(document.createTextNode(col.label));
-                    dropdown.appendChild(label);
-                });
-            }
+        function renderTable() {
+        const vis = columns.filter(c => c.visible);
 
-            function renderTable() {
-                const vis = columns.filter(c => c.visible);
+        const headerRow = document.getElementById('staffHeaderRow');
+        headerRow.innerHTML = '';
+        vis.forEach(c => {
+        const th = document.createElement('th');
+        th.textContent = c.label;
+        headerRow.appendChild(th);
+        });
 
-                // rebuild headers
-                const headerRow = document.getElementById('staffHeaderRow');
-                headerRow.innerHTML = '';
-                vis.forEach(c => {
-                    const th = document.createElement('th');
-                    th.textContent = c.label;
-                    headerRow.appendChild(th);
+        const actionTh = document.createElement('th');
+        actionTh.textContent = 'Actions';
+        headerRow.appendChild(actionTh);
 
-                });
+        const tbody = document.getElementById('staffTableBody');
+        tbody.innerHTML = '';
 
-                  // Actions header — always visible
-                 const actionTh = document.createElement('th');
-                
-                 headerRow.appendChild(actionTh);
-                  actionTh.textContent = 'Actions';
+        data.forEach(row => {
+        const tr = document.createElement('tr');
+        vis.forEach(c => {
+        const td = document.createElement('td');
 
-                // rebuild rows
-                const tbody = document.getElementById('staffTableBody');
-                tbody.innerHTML = '';
+        if (c.key === 'isActive') {
+        td.innerHTML = `<span class="badge ${row.isActive ? 'active' : 'inactive'}">
+        ${row.isActive ? 'Active' : 'Inactive'}
+        </span>`;
+        } else {
+        td.textContent = row[c.key] ?? '—';  // works for email, role, and everything else
+        }
 
+        tr.appendChild(td);
+        });
 
-                data.forEach(row => {
-                    const tr = document.createElement('tr');
-                    vis.forEach(c => {
-                        const td = document.createElement('td');
+        const actionTd = document.createElement('td');
+        actionTd.style = 'display:flex; gap:10px; justify-content:center;';
+        actionTd.innerHTML = `
+        <div class="form_actions">
+        <button class="btn-edit" onclick="openEditForm(${row.id})">
+        <i class="fa-solid fa-pen"></i> Edit
+        </button>
+        <button class="btn-edit" onclick="openDetailsPopup(${row.id})">
+        <i class="fa-solid fa-info"></i> Details
+        </button>
+        <form method="post" action="/Staff/DeleteOneStaff/${row.id}">
+        <button type="submit" class="btn-delete"
+        onclick="return confirm('Are you sure you want to delete this staff?')">
+        <i class="fa-solid fa-trash"></i> Delete
+        </button>
+        </form>
+        </div>`;
+        tr.appendChild(actionTd);
+        tbody.appendChild(tr);
+        });
+        }
 
-                        if (c.key === 'isActive') {
-                            td.innerHTML = `<span class="badge ${row.isActive ? 'active' : 'inactive'}">
-                                                ${row.isActive ? 'Active' : 'Inactive'}
-                                            </span>`;
-                        } else if (c.key === 'staffRole') {
-                            td.textContent = row.staffRole?.name ?? '—';
-                        } else {
-                            td.textContent = row[c.key] ?? '—';
-                        }
+        document.getElementById('columnFilterBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('columnDropdown').classList.toggle('open');
+        });
 
-                        tr.appendChild(td);
-                    });
+        document.addEventListener('click', () => {
+        document.getElementById('columnDropdown').classList.remove('open');
+        });
 
-           // Actions column — always visible, not in columns array
-            const actionTd = document.createElement('td');
-            actionTd.style = 'display:flex; gap:10px; justify-content:center;';
-            actionTd.innerHTML = `
-                <div class="form_actions">
-                    <button class="btn-edit" onclick="openEditForm(${row.id})">
-                        <i class="fa-solid fa-pen"></i> Edit
-                    </button>
-                    <button class="btn-edit" onclick="openDetailsPopup(${row.id})">
-                        <i class="fa-solid fa-info"></i> Details
-                    </button>
-                    <form method="post" action="/Staff/DeleteOneStaff/${row.id}">
-                        <button type="submit" class="btn-delete"
-                            onclick="return confirm('Are you sure you want to delete this staff?')">
-                            <i class="fa-solid fa-trash"></i> Delete
-                        </button>
-                    </form>
-                </div>`;
-            tr.appendChild(actionTd);
-                    tbody.appendChild(tr);
-                });
-            }
-
-            // dropdown toggle
-            document.getElementById('columnFilterBtn').addEventListener('click', (e) => {
-                e.stopPropagation();
-                document.getElementById('columnDropdown').classList.toggle('open');
-            });
-
-            document.addEventListener('click', () => {
-                document.getElementById('columnDropdown').classList.remove('open');
-            });
-
-            // kick off
-            renderCheckboxes();
-            renderTable();
-            });
-    </script>
+        renderCheckboxes();
+        renderTable();
+        });
+</script>
 
 <!-- Script for Search-->
     <script>
@@ -416,11 +406,10 @@
     @section Scripts {
         <script>
             // --- Pie Chart ---
-            const roleData = @Html.Raw(Json.Serialize(Model.StaffRoleCounts));
+            const roleData = @Html.Raw(Json.Serialize(Model.UserCounts));
             const labels = Object.keys(roleData);
             const values = Object.values(roleData);
 
-            // ID fetched here must match the canvas id in the HTML above
             new Chart(document.getElementById('staffRoleChart'), {
             type: 'pie',
             data: {
@@ -472,7 +461,6 @@
             data: {
             labels: barLabels,
             datasets: [{
-            label: 'Average Salary',
             data: barValues,
             backgroundColor: ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b']
             }]
@@ -481,7 +469,7 @@
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-            legend: { position: 'top' },
+            legend: { display: false },
             title: { display: true, text: 'Average Salary by Role' }
             },
             scales: {

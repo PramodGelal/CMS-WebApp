@@ -2,36 +2,38 @@
 using System.Linq;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Authentication.Models;
+using Microsoft.AspNetCore.Identity;
 
-
-//Staff View Model
 namespace Authentication.ViewModels
 {
-    // ViewModel used by Authentication/Views/Staff/StaffData.cshtml
-    // Adds the missing StaffRoles property (for asp-items) and other members
-    // referenced from the view: Staff, StaffList, StaffCount.
     public class StaffViewModel
     {
-        // Bound item for the Add form
+        // Bound item for the Add/Edit form
         public Staff Staff { get; set; } = new Staff();
 
-        // List shown in the table
+        // Raw list used by charts
         public IEnumerable<Staff> StaffList { get; set; } = Enumerable.Empty<Staff>();
 
-        // Convenience count used in the view
         public int StaffCount { get; set; }
 
-        
+        // Roles dropdown (from RoleManager)
         public IEnumerable<SelectListItem> StaffRoles { get; set; } = Enumerable.Empty<SelectListItem>();
 
-        //For Pie chart
-        public Dictionary<string, int> StaffRoleCounts { get; set; } = new();
+        // Users dropdown (unassigned users for Add form)
+        public IEnumerable<SelectListItem> Users { get; set; } = Enumerable.Empty<SelectListItem>();
 
+        // Role → count (for pie chart)
+        public Dictionary<string, int> UserCounts { get; set; } = new();
 
-        // For Line chart
+        // Year-Month → count (for line chart)
         public Dictionary<string, int> StaffJoiningByMonth { get; set; } = new();
 
-        // For Bar chart
+        // Role → average salary (for bar chart)
         public Dictionary<string, decimal> SalaryByRole { get; set; } = new();
+
+
+        // Flat List<object> with role +email (used by JS table)
+        public List<object> StaffListJson { get; set; } = new();
     }
 }
+
