@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard</title>
+    <title>Admin </title>
 
     <link rel="stylesheet" href="~/css/admin.css" />
     <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         .menucreatepr {
             position: relative;
@@ -37,14 +39,50 @@
     <header class="header">
 
         <div class="banner">
-            <h2>Admin Dashboard</h2>
+                
+            <div class="A">
+                <h2>CMS</h2>
+                <!-- Dark Mode -->
+                <i class="fa-solid fa-moon icon-btn"
+                   style=" margin-top: 13px;"
+                onclick="toggleDarkMode()"></i>
+            </div>
+   
+
+          <div class="B">
+                <h2>Admin Dashboard</h2>    
+          </div>
+
+          <div class="C">
+                <div class="auth">
+                    <!--Notification-->
+                    <i class="fa-regular fa-bell" style=" margin-top: 6px;"></i>
+
+             
+                    <!-- User Menu -->
+                    <div class="user-menu">
+                        <i class="fa-solid fa-user-circle icon-btn"
+                           onclick="toggleUserMenu()"></i>
+
+                        <div id="userDropdown" class="dropdown-content">
+                            <p><strong>John Doe</strong></p>
+
+                            <a href="/Account/Settings">
+                                <i class="fa-solid fa-gear"></i> User Settings
+                            </a>
+
+                            <a href="/Account/Logout">
+                                <a href="/Account/Logout" class="logout-btn">Logout</a>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+          </div>
+
         </div>
 
         <nav class="navbar">
 
-            <div class="logo">
-              <a href="/Admin/Index"><h3>CMS</h3></a>
-            </div>
 
 <!------------------------ NAV Links ------------------------------->
 <ul class="nav-links">
@@ -68,11 +106,6 @@
     
 
 </ul>
-
-            <div class="auth">
-                <button onclick="toggleDarkMode()">🌙 Dark Mode</button>
-                <a href="/Account/Logout" class="logout-btn">Logout</a>
-            </div>
 
         </nav>
 
@@ -99,6 +132,18 @@
     });
 </script>
 
+    <!--For user menu-->
+        <script>
+                function toggleUserMenu() {
+                    const menu = document.getElementById("userDropdown");
+
+                    if (menu.style.display === "block") {
+                        menu.style.display = "none";
+                    } else {
+                        menu.style.display = "block";
+                    }
+                }
+        </script>
 </body>
 
 </html>
