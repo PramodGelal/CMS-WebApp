@@ -20,7 +20,11 @@ namespace Authentication.Controllers
            
             return View();
         }
+        public IActionResult ChnageProfile(int Id)
+        {
 
+            return View();
+        }
         //Calling Student Count Service and pass to the view
         public async Task<IActionResult> Dashboard()
         {

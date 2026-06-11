@@ -1,0 +1,25 @@
+﻿<form asp-action="ChangeProfile" method="post" enctype="multipart/form-data">
+    <input id="profileimg" name="ProfileImage" type="file" accept="image/*" />
+   
+    <input type="hidden" name="username" value="@User.Identity.Name" />
+    <div id="preview"></div>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+    const preview = document.getElementById("preview");
+    const profileimg = document.getElementById("profileimg");
+
+    profileimg.addEventListener("change", () => {
+        const file = profileimg.files[0];
+
+        if (file) {
+            const imageUrl = URL.createObjectURL(file);
+
+            preview.innerHTML = `
+                <img src="${imageUrl}"
+                     style="width:150px;height:150px;object-fit:cover;border-radius:50%;">
+            `;
+        }
+    });
+</script>
