@@ -141,6 +141,23 @@ namespace Authentication.Migrations
                     b.ToTable("Guardians");
                 });
 
+            modelBuilder.Entity("Authentication.Models.Profile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Profile");
+                });
+
             modelBuilder.Entity("Authentication.Models.Result", b =>
                 {
                     b.Property<int>("Id")
@@ -273,6 +290,9 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int?>("ProfileId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("SemesterId")
                         .HasColumnType("integer");
 
@@ -284,6 +304,8 @@ namespace Authentication.Migrations
                     b.HasIndex("CourseId");
 
                     b.HasIndex("GuardianId");
+
+                    b.HasIndex("ProfileId");
 
                     b.HasIndex("SemesterId");
 
@@ -693,6 +715,10 @@ namespace Authentication.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Authentication.Models.Profile", "Profile")
+                        .WithMany()
+                        .HasForeignKey("ProfileId");
+
                     b.HasOne("Authentication.Models.Semester", "Semester")
                         .WithMany("Students")
                         .HasForeignKey("SemesterId")
@@ -700,6 +726,8 @@ namespace Authentication.Migrations
                         .IsRequired();
 
                     b.Navigation("Course");
+
+                    b.Navigation("Profile");
 
                     b.Navigation("Semester");
 

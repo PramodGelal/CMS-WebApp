@@ -1,101 +1,112 @@
-﻿/* Wrapper — centers the card */
-.login-wrapper {
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    min-width: 80vw;
-    background-color: gray;
-
-    border-radius: 50px;   
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    font-family: 'Segoe UI',sans-serif;
 }
 
-/* Card container */
-.login-card {
-    background: #ffffff;
-    border: 1px solid #d0d0d0;
-    border-radius: 12px;
-    padding: 2.5rem 2rem;
+.login-container {
     width: 100%;
-    max-width: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
 }
 
-    .login-card h2 {
-        font-size: 22px;
-        font-weight: 500;
-        margin: 0 0 1.75rem;
-        color: #111111;
+.login-card {
+    width: 420px;
+    padding: 40px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+}
+
+    .login-card h1 {
+        text-align: center;
+        margin-bottom: 10px;
+        font-size: 2.2rem;
     }
 
-    /* Form fields */
-    .login-card > div {
-        margin-bottom: 1.25rem;
-    }
+.subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+    opacity: 0.8;
+}
 
-    .login-card label {
+.input-group {
+    margin-bottom: 20px;
+}
+
+    .input-group label {
+        margin-bottom: 8px;
         display: block;
-        font-size: 13px;
-        font-weight: 500;
-        color: #555555;
-        margin-bottom: 6px;
-        letter-spacing: 0.02em;
+        font-weight: 600;
     }
 
-    .login-card .form-control {
-        width: 100%;
-        box-sizing: border-box;
-        padding: 0 12px;
-        height: 40px;
-        border: 1px solid #cccccc;
-        border-radius: 8px;
-        font-size: 14px;
-        background: #f9f9f9;
-        color: #111111;
-        outline: none;
-        transition: border-color 0.15s;
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+    .form-control::placeholder {
+        color: rgba(255,255,255,0.8);
     }
 
-        .login-card .form-control:focus {
-            border-color: #111111;
-            box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
-        }
-
-    /* Submit button */
-    .login-card button[type="submit"] {
-        width: 100%;
-        height: 40px;
-        margin-top: 0.5rem;
-        background: #111111;
-        color: #ffffff;
-        border: none;
-        border-radius: 8px;
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        letter-spacing: 0.02em;
-        transition: opacity 0.15s;
+    .form-control:focus {
+        background: rgba(255,255,255,0.3);
+        box-shadow: 0 0 10px rgba(255,255,255,0.3);
     }
 
-        .login-card button[type="submit"]:hover {
-            opacity: 0.85;
-        }
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: white;
+    color: #764ba2;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
 
-/* Links row */
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
 .login-links {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 1.25rem;
-    border-top: 1px solid #e5e5e5;
-    padding-top: 1.25rem;
+    text-align: center;
+    margin-top: 20px;
 }
 
     .login-links a {
-        font-size: 13px;
-        color: #777777;
+        color: white;
         text-decoration: none;
-        transition: color 0.15s;
+        transition: .3s;
     }
 
         .login-links a:hover {
-            color: #111111;
+            text-decoration: underline;
         }
+
+.text-danger {
+    color: #ffd6d6;
+    font-size: .9rem;
+}

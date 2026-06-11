@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.Build.Framework.Profiler;
+using System.ComponentModel.DataAnnotations;
 
 namespace Authentication.Models
 {
@@ -22,7 +23,8 @@ namespace Authentication.Models
         public Course? Course { get; set; }
         public int SemesterId { get; set; }
         public Semester? Semester { get; set; }
-        
+        public int? ProfileId { get; set; }
+        public Profile? Profile { get; set; }
         [EmailAddress]
         [Required]
         public string Email { get; set; }

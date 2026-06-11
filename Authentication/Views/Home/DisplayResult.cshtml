@@ -1,41 +1,97 @@
-﻿
-
-<style>
-tr{
-        border: 1px solid black;
-}
-
-    th {
-        border: 1px solid black;
+﻿<style>
+    .result-container {
+        max-width: 900px;
+        margin: 30px auto;
     }
 
-    td {
-        border: 1px solid black;
+    .semester-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        overflow: hidden;
+        margin-bottom: 30px;
     }
 
-  
+    .semester-header {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+        padding: 15px 20px;
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    .result-table {
+        margin: 0;
+    }
+
+    .result-table thead {
+        background: #f8fafc;
+    }
+
+    .result-table th {
+        font-weight: 600;
+        color: #334155;
+        padding: 12px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .result-table td {
+        padding: 12px;
+        vertical-align: middle;
+    }
+
+    .result-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .mark {
+        font-weight: 600;
+        color: #16a34a;
+    }
+
+    .serial {
+        width: 70px;
+        text-align: center;
+    }
 </style>
 
-@foreach(var sem in ViewBag.PublishedResult){
-    <table>
-   <thead>Semester @sem</thead>
-    
-<tr>
-<th>Subject</th>
-<th>Obtain Mark</th>     
-</tr>
+<div class="result-container">
 
-    @foreach (var results in ViewBag.Result)
+    @foreach (var sem in ViewBag.PublishedResult)
     {
-        if(sem==results.SemesterId){
-        <tr>
-        <td>@results.Subject.Name</td>
-        <td>@results.ObtainMark</td>
-         </tr>
-        }
+        int sn = 1;
+
+        <div class="semester-card">
+
+            <div class="semester-header">
+                Semester @sem Result
+            </div>
+
+            <table class="table result-table">
+                <thead>
+                    <tr>
+                        <th class="serial">SN</th>
+                        <th>Subject</th>
+                        <th>Obtained Mark</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var result in ViewBag.Result)
+                    {
+                        if (sem == result.SemesterId)
+                        {
+                            <tr>
+                                <td class="serial">@(sn++)</td>
+                                <td>@result.Subject.Name</td>
+                                <td class="mark">@result.ObtainMark</td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+
+        </div>
     }
 
-   
-</table>
-}
-
+</div>

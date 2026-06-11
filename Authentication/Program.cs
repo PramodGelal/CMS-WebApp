@@ -22,6 +22,7 @@ builder.Services.AddControllersWithViews()
     });
 builder.Services.AddScoped<IViewService, ViewService>();
 builder.Services.AddMemoryCache();
+builder.Services.AddScoped<IProfileImage, ProfileImage>();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseNpgsql(
