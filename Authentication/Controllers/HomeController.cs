@@ -1,6 +1,7 @@
 using Authentication.Data;
 using Authentication.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -11,8 +12,13 @@ namespace Authentication.Controllers
     public class HomeController : Controller
     {
         private readonly ApplicationDbContext _db;
-        public HomeController(ApplicationDbContext db)
+
+        private readonly UserManager<IdentityUser> _userManager;
+        public HomeController(ApplicationDbContext db,
+            UserManager<IdentityUser> userManager
+            )
         {
+            _userManager = userManager;
             _db = db;
         }
         public IActionResult Index()
@@ -28,6 +34,7 @@ namespace Authentication.Controllers
             if (User.Identity.IsAuthenticated)
             {
                 ViewBag.userName=User.Identity.Name;
+
                 ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Subjects).ToList();
 
                 return View();
@@ -37,12 +44,22 @@ namespace Authentication.Controllers
             return View();
         }
         [HttpGet]
-        public IActionResult DisplayResult()
+        public async Task<IActionResult> DisplayResult()
         {
             if (User.Identity.IsAuthenticated)
-            {
-                ViewBag.userName = User.Identity.Name;
-                ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Results).ThenInclude(r => r.Subject).FirstOrDefault();
+            {var username= User.Identity.Name;
+                var user1=await _userManager.FindByEmailAsync(username);
+                ViewBag.userName = username;
+
+                ViewBag.PublishedResult = _db.Results
+    .Select(r => r.SemesterId)
+    .Distinct()
+    .ToList();
+;
+
+
+                ViewBag.Result = _db.Results.Include(r => r.Student).Where(r => r.Student.userId==user1.Id);
+               ViewBag.student = _db.Students.Where(s => s.Email == User.Identity.Name).Include(s => s.Results).ThenInclude(r => r.Subject).FirstOrDefault();
                 if (ViewBag.student != null)
                 {
                     return View();

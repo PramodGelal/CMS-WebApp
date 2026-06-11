@@ -174,6 +174,9 @@ namespace Authentication.Controllers
         [HttpPost]
         public async Task<IActionResult> UpdateStaff(StaffViewModel vm, string? newRole)
         {
+
+            // preserve the posted active flag if needed
+            var active = vm.Staff.IsActive;
             if (ModelState.IsValid)
             {
                 await _staffService.UpdateStaffAsync(vm.Staff!.Id, vm.Staff, newRole);

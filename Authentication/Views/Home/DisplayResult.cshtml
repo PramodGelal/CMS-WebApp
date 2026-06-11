@@ -16,22 +16,26 @@ tr{
   
 </style>
 
+@foreach(var sem in ViewBag.PublishedResult){
     <table>
-   <thead>@ViewBag.student.Name</thead>
+   <thead>Semester @sem</thead>
     
 <tr>
 <th>Subject</th>
 <th>Obtain Mark</th>     
 </tr>
 
-
-    @foreach (var results in ViewBag.student.Results)
+    @foreach (var results in ViewBag.Result)
     {
+        if(sem==results.SemesterId){
         <tr>
         <td>@results.Subject.Name</td>
         <td>@results.ObtainMark</td>
          </tr>
+        }
     }
+
    
 </table>
+}
 

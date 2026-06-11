@@ -15,6 +15,7 @@ namespace Authentication.Models
         public DateOnly Dob{ get; set; }
         public int GuardianId { get; set; }
         public Guardian guardian { get; set; }
+        public string ?userId { get; set; }
 
         public int Batchs { get; set; }
         public int CourseId { get; set; }

@@ -123,6 +123,7 @@
 
                                     <input asp-for="Dob"
                                            type="date">
+                                           <input asp-for="userId" type="hidden"/>
 
                                     <select asp-for="CourseId" id="courseselect" required>
 
@@ -294,6 +295,7 @@
                                 <input type="email" id="editEmail" name="Email" placeholder="Email" required />
                                 <label>Date of Birth</label>
                                 <input type="date" id="editDob" name="Dob" />
+                                <input type="hidden" name="UserId"/>
                             <select id="editCourseId" name="CourseId" required>
                                 <option disabled selected>Select Course</option>
                                 @foreach (var course in ViewBag.Course)
