@@ -406,11 +406,10 @@
     @section Scripts {
         <script>
             // --- Pie Chart ---
-            const roleData = @Html.Raw(Json.Serialize(Model.Users));
+            const roleData = @Html.Raw(Json.Serialize(Model.UserCounts));
             const labels = Object.keys(roleData);
             const values = Object.values(roleData);
 
-			// ID fetched here must match the canvas id in the HTML above
             new Chart(document.getElementById('staffRoleChart'), {
             type: 'pie',
             data: {
