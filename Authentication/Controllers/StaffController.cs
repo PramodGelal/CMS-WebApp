@@ -101,7 +101,7 @@ namespace Authentication.Controllers
             return View(vm);
         }
 
-        // Add Staff
+        // CREATE : Add Staff
         [HttpPost]
         public async Task<IActionResult> AddStaff(Staff staff, string role, string email)
         {
@@ -148,6 +148,7 @@ namespace Authentication.Controllers
         }
 
         // READ Staff (for overlay/details)
+        [HttpGet]
         public async Task<IActionResult> GetStaffDetails(int id)
         {
             var staff = await _staffService.GetByIdAsync(id);
@@ -184,6 +185,7 @@ namespace Authentication.Controllers
         }
 
         // DELETE Staff
+        [HttpPost]
         public async Task<IActionResult> DeleteOneStaff(int id)
         {
             var deleted = await _staffService.DeleteStaff(id);

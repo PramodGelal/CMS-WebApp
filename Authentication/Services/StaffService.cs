@@ -24,14 +24,7 @@ namespace Authentication.Services
             return await _context.Staffs.CountAsync();
         }
 
-        public async Task<List<Staff>> GetAllStaffAsync()
-        {
-            return await _context.Staffs
-                .Include(s => s.User)
-                .AsNoTracking()
-                .ToListAsync();
-        }
-
+        // Gets a specific staff member by ID, 
         public async Task<Staff?> GetByIdAsync(int id)
         {
             return await _context.Staffs
@@ -55,11 +48,13 @@ namespace Authentication.Services
         // Gets the role name of a specific staff member
         public async Task<string?> GetStaffRoleAsync(Staff staff)
         {
-            if (staff.User == null) return null;
+            if (staff.User == null) return null; //if staff doesn't exist
+            //else
             var roles = await _userManager.GetRolesAsync(staff.User);
             return roles.FirstOrDefault();
         }
 
+        // CREATE : New Staff Row + Identity User Creation + Role Assignment
         public async Task<Staff> CreateStaffAsync(Staff staff)
         {
             _context.Staffs.Add(staff);
@@ -67,6 +62,16 @@ namespace Authentication.Services
             return staff;
         }
 
+        // READ : Get All Staff with their associated Identity User details
+        public async Task<List<Staff>> GetAllStaffAsync()
+        {
+            return await _context.Staffs
+                .Include(s => s.User)     // To fetch user details like email thruogh user ID
+                .AsNoTracking()
+                .ToListAsync();
+        }
+
+        // UPDATE : Syncs Email + Swaps Roles
         public async Task<Staff?> UpdateStaffAsync(int id, Staff updatedStaff, string? newRole = null)
         {
             var staff = await _context.Staffs
@@ -105,6 +110,7 @@ namespace Authentication.Services
             return staff;
         }
 
+        // DELETE: Cascade Delete  (Staff + User)
         public async Task<Staff?> DeleteStaff(int id)
         {
             var staff = await _context.Staffs.FindAsync(id);
@@ -127,6 +133,7 @@ namespace Authentication.Services
             return staff;
         }
 
+        // Gets all Identity users who are not already staff members, for dropdown selection when creating new staff
         public async Task<IEnumerable<SelectListItem>> GetUsersAsync()
         {
             return await _context.Users

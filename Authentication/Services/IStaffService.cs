@@ -8,14 +8,14 @@ namespace Authentication.Services
         // CREATE
         Task<Staff> CreateStaffAsync(Staff staff);
 
+        // READ
+        Task<int> GetStaffCountAsync();
+
         // UPDATE
         Task<Staff?> UpdateStaffAsync(int id, Staff staff, string? newRole = null);
 
         // DELETE
         Task<Staff?> DeleteStaff(int id);
-
-        // READ
-        Task<int> GetStaffCountAsync();
 
         Task<IEnumerable<SelectListItem>> GetUsersAsync();
         Task<List<Staff>> GetAllStaffAsync();

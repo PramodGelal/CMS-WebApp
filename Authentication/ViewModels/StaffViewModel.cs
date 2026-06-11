@@ -11,10 +11,9 @@ namespace Authentication.ViewModels
         // Bound item for the Add/Edit form
         public Staff Staff { get; set; } = new Staff();
 
-        // List shown in the table
+        // Raw list used by charts
         public IEnumerable<Staff> StaffList { get; set; } = Enumerable.Empty<Staff>();
 
-        // Convenience count
         public int StaffCount { get; set; }
 
         // Roles dropdown (from RoleManager)
@@ -31,7 +30,10 @@ namespace Authentication.ViewModels
 
         // Role → average salary (for bar chart)
         public Dictionary<string, decimal> SalaryByRole { get; set; } = new();
-        // ViewModel
+
+
+        // Flat List<object> with role +email (used by JS table)
         public List<object> StaffListJson { get; set; } = new();
     }
 }
+
