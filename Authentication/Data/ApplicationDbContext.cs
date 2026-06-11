@@ -11,6 +11,9 @@ namespace Authentication.Data
         {
             
         }
+
+        //For Calendar:
+        public DbSet<Events> Events { get; set; }
         public DbSet<Student> Students { get; set; }
         public DbSet<Guardian> Guardians { get; set; }
         public DbSet<Course> Courses { get; set; }
@@ -23,6 +26,8 @@ namespace Authentication.Data
         public DbSet<Enrollment> Enrollments { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Result> Results { get; set; }
+
+        
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

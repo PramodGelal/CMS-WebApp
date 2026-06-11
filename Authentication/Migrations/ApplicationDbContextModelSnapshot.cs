@@ -98,6 +98,25 @@ namespace Authentication.Migrations
                     b.ToTable("Enrollments");
                 });
 
+            modelBuilder.Entity("Authentication.Models.Events", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Events");
+                });
+
             modelBuilder.Entity("Authentication.Models.Guardian", b =>
                 {
                     b.Property<int>("Id")

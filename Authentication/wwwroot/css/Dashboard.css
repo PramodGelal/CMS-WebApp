@@ -42,3 +42,8 @@
     margin: auto;
     display: block;
 }
+
+.calendar_structure {
+    width: 100%; /* shrinks the whole calendar */
+    max-width: 100vw;
+}

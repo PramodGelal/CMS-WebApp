@@ -37,20 +37,20 @@ namespace Authentication.Controllers
 
             )
         {
-            _memoryCache= memoryCache;
-            _viewService= viewService;
+            _memoryCache = memoryCache;
+            _viewService = viewService;
             _userService = userService;
             _emailSender = emailSender;
             _userManager = userManager;
             _db = db;
             _studentService = studentService;
         }
-        public async Task<IActionResult> Index() 
+        public async Task<IActionResult> Index()
         {
             return View();
         }
 
-     
+
 
         // CREATE SEMESTER
         [HttpGet]
@@ -58,7 +58,7 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
-            ViewBag.Subject=_db.Subjects.ToList();
+            ViewBag.Subject = _db.Subjects.ToList();
 
 
             return View();
@@ -97,14 +97,14 @@ namespace Authentication.Controllers
                 return View(model);
             }
 
-          
+
             var course = new Course
             {
                 Name = model.CourseName,
                 Semesters = new List<Semester>()
             };
 
-   
+
             for (int i = 0; i < model.SemesterNames.Count; i++)
             {
 
@@ -115,7 +115,7 @@ namespace Authentication.Controllers
 
                 if (Request.Form.ContainsKey(subjectKey))
                 {
-                
+
                     var ids = Request.Form[subjectKey]
                         .Select(int.Parse)
                         .ToList();
@@ -125,7 +125,7 @@ namespace Authentication.Controllers
                         .ToList();
                 }
 
-        
+
                 var semester = new Semester
                 {
                     Name = model.SemesterNames[i],
@@ -136,7 +136,7 @@ namespace Authentication.Controllers
                 course.Semesters.Add(semester);
             }
 
-       
+
             _db.Courses.Add(course);
 
             _db.SaveChanges();
@@ -154,10 +154,10 @@ namespace Authentication.Controllers
             return View(staff);
         }
 
-        
-      
 
-   
+
+
+
 
         [HttpGet]
         public IActionResult StudentData(int count = 10)
@@ -191,14 +191,14 @@ namespace Authentication.Controllers
         {
 
             ViewBag.Student = _db.Students.Include(s => s.guardian).Include(s => s.Course).ToList();
-            ViewBag.Course = _db.Courses.Include(c=>c.Semesters).ToList();
+            ViewBag.Course = _db.Courses.Include(c => c.Semesters).ToList();
 
 
             if (ModelState.IsValid)
             {
                 _memoryCache.Remove("studentdata");
-               var result = await _studentService.AddStudent(student);
-                if(!result.Success)
+                var result = await _studentService.AddStudent(student);
+                if (!result.Success)
                 {
                     ModelState.AddModelError("Email", result.Message);
                     return View(student);
@@ -212,17 +212,17 @@ namespace Authentication.Controllers
         [HttpPost]
         public IActionResult GetSemester(int courseId)
         {
-            var sem =_viewService.GetSemestersByCourseIdAsync(courseId);
+            var sem = _viewService.GetSemestersByCourseIdAsync(courseId);
             return Json(sem);
         }
         [HttpGet]
         public async Task<IActionResult> UpgradeSemester()
         {
-            ViewBag.Course= await _viewService.GetCoursesAsync();
+            ViewBag.Course = await _viewService.GetCoursesAsync();
             return View();
         }
         [HttpPost]
-        public async Task<IActionResult> UpgradeSemester(int batch , int courseId)
+        public async Task<IActionResult> UpgradeSemester(int batch, int courseId)
         {
             ViewBag.Course = await _viewService.GetCoursesAsync();
             var students = await _db.Students
@@ -247,7 +247,7 @@ namespace Authentication.Controllers
                         message = "Semester upgraded to maximum"
                     });
                 }
-                
+
             }
             await _db.SaveChangesAsync();
             return Ok(new
@@ -290,14 +290,14 @@ namespace Authentication.Controllers
 
             var student = _db.Students.Include(s => s.guardian).Include(s => s.Semester).FirstOrDefault(s => s.Id == id);
 
-            student.Batchs =DateTime.Now.Year;
+            student.Batchs = DateTime.Now.Year;
 
             _memoryCache.Remove("studentdata");
             if (student == null) return NotFound();
 
             return Json(student);
         }
-       
+
 
         [HttpPost]
         public IActionResult EditStudentData(Student student)
@@ -336,7 +336,7 @@ namespace Authentication.Controllers
 
             }
 
-            if (_db.Subjects.Any(s=>s.SubjectCode==subject.SubjectCode))
+            if (_db.Subjects.Any(s => s.SubjectCode == subject.SubjectCode))
             {
 
                 ModelState.AddModelError("SubjectCode", "Subject code already exists.");
@@ -345,7 +345,7 @@ namespace Authentication.Controllers
 
             }
             _db.Subjects.Add(subject);
-          var result=  _db.SaveChanges();
+            var result = _db.SaveChanges();
             if (result > 0)
             {
                 TempData["Success"] = "Subject created successfully";
@@ -363,21 +363,21 @@ namespace Authentication.Controllers
         [HttpPost]
         public async Task<IActionResult> AddTeacher(Teacher teacher)
         {
-            if (ModelState.IsValid) { 
-            
-         await   _db.Teachers.AddAsync(teacher);
+            if (ModelState.IsValid) {
+
+                await _db.Teachers.AddAsync(teacher);
                 return RedirectToAction("Index");
             }
             return View();
         }
 
         [HttpPost]
-        public async Task< IActionResult> DeleteStudentData(int id) {
+        public async Task<IActionResult> DeleteStudentData(int id) {
 
 
-            var data=_db.Students.Find(id);
+            var data = _db.Students.Find(id);
             if (data != null) {
-             var user=  await _userManager.FindByIdAsync(data.userId);
+                var user = await _userManager.FindByIdAsync(data.userId);
                 await _userManager.DeleteAsync(user);
                 _memoryCache.Remove("studentdata");
                 _db.Students.Remove(data);
@@ -419,7 +419,7 @@ namespace Authentication.Controllers
                 _db.SaveChanges();
                 return View();
             }
-           
+
 
             return View();
         }
@@ -427,31 +427,80 @@ namespace Authentication.Controllers
 
         public IActionResult ViewDetail()
         {
-           var student = _viewService.GetStudentDetailsAsync().Result;
-            
+            var student = _viewService.GetStudentDetailsAsync().Result;
+
             return View(student);
         }
         [HttpPost]
         public async Task<IActionResult> StudentBySemester(int semesterId)
         {
-           var student= await _viewService.GetStudentDetailsBySemesterAsync(semesterId);
-            if (student == null) { 
-           
+            var student = await _viewService.GetStudentDetailsBySemesterAsync(semesterId);
+            if (student == null) {
+
                 return BadRequest(new { Success = false, Message = "No students found for the selected semester." });
-               
+
             }
             return Ok(
                 new
-                { 
-                Success=true,
-                Student=student,
-               
-                message = "Students retrieved successfully for the selected semester."
+                {
+                    Success = true,
+                    Student = student,
+
+                    message = "Students retrieved successfully for the selected semester."
 
 
                 }
-                
+
                 );
         }
+
+
+
+        // GET: fetch all events for FullCalendar
+        [AllowAnonymous]
+        [HttpGet("/api/events")]
+        public IActionResult GetEvents()
+        {
+            var events = _db.Events
+                .Select(e => new {
+                    id = e.Id,
+                    title = e.Title,
+                    start = e.Date.ToString("yyyy-MM-dd")
+                })
+                .ToList();
+
+            return Json(events);
+        }
+        //--------------------------------------------------------------------------------------------------------
+        //For Calendar: fetch a single event by ID
+
+        // POST: save a new event
+        [HttpPost("/api/events")]
+        public IActionResult SaveEvent([FromBody] Events model)
+        {
+            if (string.IsNullOrWhiteSpace(model.Title))
+                return BadRequest(new { message = "Title is required" });
+
+            _db.Events.Add(model);
+            _db.SaveChanges();
+
+            return Ok(new { message = "Event saved", id = model.Id });
+        }
+
+        // DELETE: remove an event
+        [HttpDelete("/api/events/{id}")]
+        public IActionResult DeleteEvent(int id)
+        {
+            var ev = _db.Events.Find(id);
+            if (ev == null) return NotFound();
+
+            _db.Events.Remove(ev);
+            _db.SaveChanges();
+
+            return Ok(new { message = "Event deleted" });
+
+        }
+
+        //--------------------------------------------------------------------------------------------------------
     }
 }

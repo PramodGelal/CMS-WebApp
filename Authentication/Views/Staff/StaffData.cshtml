@@ -237,8 +237,6 @@
         </div>
  <!-------------------------------------------------------------------------------------->
 
-
-
 <!--For Table with Filter-->
 <script>
         document.addEventListener('DOMContentLoaded', function () {
@@ -360,19 +358,19 @@
 
 <!--Script for Details-->
     <script>
-            function openDetailsPopup(id) {
-                fetch('/Staff/GetStaffDetails?id=' + id)
-                    .then(response => response.json())
-                    .then(data => {
-                        document.getElementById('detail-name').innerText    = data.name    ?? 'N/A';
-                        document.getElementById('detail-role').innerText    = data.staffRole.name    ?? 'N/A';
-                        document.getElementById('detail-address').innerText = data.address ?? 'N/A';
-                        document.getElementById('detail-phone').innerText   = data.phoneNumber   ?? 'N/A';
-                        document.getElementById('detail-email').innerText   = data.email   ?? 'N/A';
+        function openDetailsPopup(id) {
+        fetch('/Staff/GetStaffDetails?id=' + id)
+        .then(response => response.json())
+        .then(data => {
+        document.getElementById('detail-name').innerText    = data.name        ?? 'N/A';
+        document.getElementById('detail-role').innerText    = data.role        ?? 'N/A';  // was data.staffRole.name
+        document.getElementById('detail-address').innerText = data.address     ?? 'N/A';
+        document.getElementById('detail-phone').innerText   = data.phoneNumber ?? 'N/A';
+        document.getElementById('detail-email').innerText   = data.email       ?? 'N/A';
 
-                        document.getElementById('detailsOverlay').style.display = 'block';
-                    });
-            }
+        document.getElementById('detailsOverlay').style.display = 'block';
+        });
+        }
 
             function closeDetailsPopup() {
                 document.getElementById('detailsOverlay').style.display = 'none';
