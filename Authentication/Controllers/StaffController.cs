@@ -44,19 +44,35 @@ namespace Authentication.Controllers
         {
             var staffList = await _staffService.GetAllStaffAsync();
 
-            // Build a role dictionary: UserId → RoleName
-            var userRoles = new Dictionary<string, string>();
-            foreach (var s in staffList.Where(s => s.User != null))
+            var staffJson = new List<object>();
+            var userRoles = new Dictionary<string, string>(); // UserId → RoleName
+
+            foreach (var s in staffList)
             {
                 var role = await _staffService.GetStaffRoleAsync(s);
                 userRoles[s.UserId] = role ?? "No Role";
+
+                staffJson.Add(new
+                {
+                    id = s.Id,
+                    name = s.Name,
+                    email = s.User?.Email,
+                    phoneNumber = s.PhoneNumber,
+                    address = s.Address,
+                    dateOfJoining = s.DateOfJoining,
+                    salary = s.Salary,
+                    isActive = s.IsActive,
+                    role = role ?? "—"
+                });
             }
 
             var vm = new StaffViewModel
             {
                 StaffList = staffList,
+                StaffListJson = staffJson,
                 StaffCount = await _staffService.GetStaffCountAsync(),
                 Users = await _staffService.GetUsersAsync(),
+                StaffRoles = await _staffService.GetStaffRolesAsync(),
 
                 // Role distribution for pie chart
                 UserCounts = userRoles
@@ -85,14 +101,17 @@ namespace Authentication.Controllers
             return View(vm);
         }
 
-        // CREATE Staff
+        // Add Staff
         [HttpPost]
-        public async Task<IActionResult> AddStaff(Staff staff, string role)
+        public async Task<IActionResult> AddStaff(Staff staff, string role, string email)
         {
+            ModelState.Remove("staff.UserId");
+            ModelState.Remove("staff.User");
+
             if (ModelState.IsValid)
             {
                 // Check if user already exists
-                var userExist = await _userManager.FindByEmailAsync(staff.User!.Email!);
+                var userExist = await _userManager.FindByEmailAsync(email);
                 if (userExist != null)
                 {
                     ViewData["FormFailed"] = "Email already exists";
@@ -100,7 +119,7 @@ namespace Authentication.Controllers
                 }
 
                 // Create Identity user
-                var user = new IdentityUser { UserName = staff.User.Email, Email = staff.User.Email };
+                var user = new IdentityUser { UserName = email, Email = email };
                 var password = "Staff@" + new Random().Next(100, 1000);
                 var result = await _userManager.CreateAsync(user, password);
 
@@ -112,13 +131,13 @@ namespace Authentication.Controllers
 
                     // Send credentials email
                     await _emailSender.SendEmailAsync(
-                        user.Email!,
+                        email,
                         "App Login Details",
-                        $"Hello {staff.Name}, your login details are — Username: {user.Email} Password: {password}");
+                        $"Hello {staff.Name}, your login details are — Username: {email} Password: {password}");
 
                     // Link staff to the new Identity user
                     staff.UserId = user.Id;
-                    staff.User = null; // prevent EF from trying to insert User again
+                    staff.User = null;
                     await _staffService.CreateStaffAsync(staff);
                 }
 

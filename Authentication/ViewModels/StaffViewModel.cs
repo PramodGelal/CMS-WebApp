@@ -31,5 +31,7 @@ namespace Authentication.ViewModels
 
         // Role → average salary (for bar chart)
         public Dictionary<string, decimal> SalaryByRole { get; set; } = new();
+        // ViewModel
+        public List<object> StaffListJson { get; set; } = new();
     }
 }

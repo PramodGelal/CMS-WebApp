@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
-using System;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-
 
 //Staff
 namespace Authentication.Models
@@ -28,7 +26,6 @@ namespace Authentication.Models
         public bool IsActive { get; set; } = true;
 
         // FK → AspNetUsers
-        [Required]
         public string UserId { get; set; } = null!;
 
         [ForeignKey("UserId")]
