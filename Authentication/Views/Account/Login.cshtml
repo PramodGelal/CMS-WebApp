@@ -1,42 +1,39 @@
 ﻿@model LoginViewModel
 
-
-
 <head>
-    <link rel="stylesheet" href="~/css/Login.css"/>
+    <link rel="stylesheet" href="~/css/Login.css" />
 </head>
 
-@*Login Form *@
-
-<div class="login-wrapper">
+<div class="login-container">
     <div class="login-card">
-        <h2 style="text-align:center; font-size:3rem; ">Login</h2>
-        <form asp-action="Login"  method="post">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Sign in to continue</p>
+
+        <form asp-action="Login" method="post">
             <div asp-validation-summary="All" class="text-danger"></div>
-            <div>
+
+            <div class="input-group">
                 <label asp-for="Email"></label>
-                <input asp-for="Email" class="form-control" />
-                <span asp-validation-for="Email"></span>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
-            <div>
+            <div class="input-group">
                 <label asp-for="Password"></label>
-                <input asp-for="Password" class="form-control" />
-                <span asp-validation-for="Password"></span>
+                <input asp-for="Password" class="form-control" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
-            <button type="submit">Login</button> <br />
+            <button type="submit" class="login-btn">
+                Login
+            </button>
 
             <div class="login-links">
-                <a href="/Account/Register"> Register</a>
- 
-                <a href="/Account/ForgotPassword">Forgot Password</a>
+                <a href="/Account/ForgotPassword">Forgot Password?</a>
             </div>
-
         </form>
     </div>
 </div>
-
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
