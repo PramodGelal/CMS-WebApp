@@ -26,6 +26,11 @@ namespace Authentication.Controllers
             {
                 Courses = await _context.Courses.ToListAsync()
             };
+
+            ViewBag.TotalMembers = await _context.Users.CountAsync();
+            ViewBag.TotalSubjects = await _context.Subjects.CountAsync();
+            ViewBag.TotalBooks = await _context.Books.CountAsync();
+            ViewBag.TotalPrice = await _context.Books.SumAsync(b => b.Price ?? 0);
             return View(viewModel);
         }
 
