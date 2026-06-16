@@ -51,6 +51,27 @@ namespace Authentication.Migrations
                     b.ToTable("Attendances");
                 });
 
+            modelBuilder.Entity("Authentication.Models.Book", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Publication")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Books");
+                });
+
             modelBuilder.Entity("Authentication.Models.Course", b =>
                 {
                     b.Property<int>("Id")
@@ -371,6 +392,21 @@ namespace Authentication.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Teachers");
+                });
+
+            modelBuilder.Entity("BookSubject", b =>
+                {
+                    b.Property<int>("BooksId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("SubjectsId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("BooksId", "SubjectsId");
+
+                    b.HasIndex("SubjectsId");
+
+                    b.ToTable("BookSubject");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -742,6 +778,21 @@ namespace Authentication.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Semester");
+                });
+
+            modelBuilder.Entity("BookSubject", b =>
+                {
+                    b.HasOne("Authentication.Models.Book", null)
+                        .WithMany()
+                        .HasForeignKey("BooksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Authentication.Models.Subject", null)
+                        .WithMany()
+                        .HasForeignKey("SubjectsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
