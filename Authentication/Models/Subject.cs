@@ -6,9 +6,9 @@ namespace Authentication.Models
     {
         [Key]
         public int Id { get; set; }
-        public string Name { get; set; }
+        public string? Name { get; set; }
         [Required]
-        public string SubjectCode { get; set; }
+        public string? SubjectCode { get; set; }
         [Required]
         public int Credit { get; set; }
         public int FullMark { get; set; }
@@ -18,5 +18,7 @@ namespace Authentication.Models
         public Semester? Semester { get; set; }
         public List<Student>? Students { get; set; }
         public List<Teacher>? Teachers { get; set; }=new List<Teacher>();
+
+        public List<Book>? Books { get; set; } = new List<Book>();
     }
 }

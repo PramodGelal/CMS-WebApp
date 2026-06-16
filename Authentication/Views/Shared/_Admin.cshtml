@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="~/css/site.css" />
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
         .menucreatepr {
             position: relative;
@@ -71,9 +73,8 @@
                                 <i class="fa-solid fa-gear"></i> User Settings
                             </a>
 
-                            <a href="/Account/Logout">
-                                <a href="/Account/Logout" class="logout-btn">Logout</a>
-                            </a>
+                            <a href="/Account/Logout" class="logout-btn">Logout</a>
+                            
                         </div>
                     </div>
                 </div>
@@ -90,10 +91,11 @@
     <li><a href="/Admin/Index">Home</a></li>
      
     <li><a asp-controller="Admin" asp-action="StudentData">Students</a></li>
-     <li><a asp-controller="Admin" asp-action="AssignSubject">Assign Subject</a></li>
-      <li><a asp-controller="Admin" asp-action="ViewDetail">ViewDetails</a></li>
+    <li><a asp-controller="Admin" asp-action="AssignSubject">Assign Subject</a></li>
+    <li><a asp-controller="Admin" asp-action="ViewDetail">ViewDetails</a></li>
     <li><a asp-controller="Staff" asp-action="StaffData">Staffs</a></li>
-                <li><a asp-controller="Admin" asp-action="UpgradeSemester">UpgradeSemester</a></li>
+    <li><a asp-controller="Admin" asp-action="UpgradeSemester">UpgradeSemester</a></li>
+    <li><a asp-controller="Library" asp-action="LibraryData">Library</a></li>
 
     <li></>
         <li class="menucreatepr">
@@ -117,7 +119,7 @@
 
     @await RenderSectionAsync("Scripts", required: false)
     <script src="~/js/site.js" asp-append-version="true"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
     let menucreate = document.querySelector('.menucreatepr');
     let submenu = document.querySelector('.submenupr');
@@ -131,7 +133,7 @@
 
     });
 </script>
-
+    
     <!--For user menu-->
         <script>
                 function toggleUserMenu() {

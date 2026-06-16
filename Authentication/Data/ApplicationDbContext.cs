@@ -19,6 +19,8 @@ namespace Authentication.Data
         public DbSet<Course> Courses { get; set; }
         public DbSet<Semester> Semesters { get; set; }
         public DbSet<Subject> Subjects { get; set; }
+
+        public DbSet<Book> Books { get; set; }
         public DbSet<Teacher> Teachers { get; set; }
 
         public DbSet<Staff> Staffs { get; set; }
@@ -32,8 +34,6 @@ namespace Authentication.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
-           
 
             modelBuilder.Entity<Staff>()
                 .HasOne(s => s.User)
