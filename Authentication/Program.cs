@@ -2,6 +2,7 @@ using Authentication.Data;
 using Authentication.Services;
 using Authentication.Services.Account;
 using Authentication.Services.Admin;
+using Authentication.Services.LibraryServices;
 using Authentication.Services.StudentServices;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -29,6 +30,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     ));
 builder.Services.AddScoped<IUserService, UserService>();
+
+//For Library
+builder.Services.AddScoped<ILibraryService, LibraryService>();
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()

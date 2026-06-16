@@ -1,13 +1,262 @@
-﻿<!--Library Data-->
+﻿@model Authentication.ViewModels.LibraryViewModel
 
-@model Authentication.ViewModels.LibraryViewModel;
+<div class="container mt-4">
+    <h2>Library</h2>
 
-<head>
+    <!-- Cascading Dropdowns -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <label class="form-label">Course</label>
+            <select id="courseDropdown" class="form-select">
+                <option value="">-- Select Course --</option>
+                @foreach (var course in Model.Courses)
+                {
+                    <option value="@course.Id">@course.Name</option>
+                }
+            </select>
+        </div>
 
-</head>
+        <div class="col-md-4">
+            <label class="form-label">Semester</label>
+            <select id="semesterDropdown" class="form-select" disabled>
+                <option value="">-- Select Semester --</option>
+            </select>
+        </div>
 
-<body>
-	<h1> LIBRARY DATA HERE </h1>
+        <div class="col-md-4">
+            <label class="form-label">Subject</label>
+            <select id="subjectDropdown" class="form-select" disabled>
+                <option value="">-- Select Subject --</option>
+            </select>
+        </div>
+    </div>
 
+    <!-- Book Table (hidden until subject is selected) -->
+    <div id="bookSection" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 id="bookTableTitle"></h5>
+            <button class="btn btn-primary btn-sm" onclick="openAddModal()" style="margin-bottom: 10px;" >+ Add Book</button>
+        </div>
 
-</body>
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Publication</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="bookTableBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<!-- Overlay -->
+<div id="bookOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+
+    <div style="background:white; padding:2rem; border-radius:8px; width:400px; box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 id="overlayTitle" class="mb-0">Add Book</h5>
+            <button onclick="closeOverlay()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+
+        <input type="hidden" id="bookId" />
+
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" id="bookName" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Publication</label>
+            <input type="text" id="bookPublication" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input type="number" id="bookPrice" class="form-control" step="0.01" />
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-secondary" onclick="closeOverlay()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveBook()">Save</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let currentSubjectId = null;
+        let bookModal;
+        document.addEventListener('DOMContentLoaded', function () {
+            bookModal = new bootstrap.Modal(document.getElementById('bookModal'));
+        });
+
+        // Course changed → load semesters
+        document.getElementById('courseDropdown').addEventListener('change', async function () {
+            const courseId = this.value;
+            resetDropdown('semesterDropdown');
+            resetDropdown('subjectDropdown');
+            hideBookSection();
+
+            if (!courseId) return;
+
+            const semesters = await fetchJson(`/Library/GetSemesters?courseId=${courseId}`);
+            populateDropdown('semesterDropdown', semesters);
+        });
+
+        // Semester changed → load subjects
+        document.getElementById('semesterDropdown').addEventListener('change', async function () {
+            const semesterId = this.value;
+            resetDropdown('subjectDropdown');
+            hideBookSection();
+
+            if (!semesterId) return;
+
+            const subjects = await fetchJson(`/Library/GetSubjects?semesterId=${semesterId}`);
+            populateDropdown('subjectDropdown', subjects);
+        });
+
+        // Subject changed → load books
+        document.getElementById('subjectDropdown').addEventListener('change', async function () {
+            const subjectId = this.value;
+            hideBookSection();
+
+            if (!subjectId) return;
+
+            currentSubjectId = subjectId;
+            const subjectName = this.options[this.selectedIndex].text;
+            await loadBooks(subjectId, subjectName);
+        });
+
+        async function loadBooks(subjectId, subjectName) {
+            const books = await fetchJson(`/Library/GetBooks?subjectId=${subjectId}`);
+            const tbody = document.getElementById('bookTableBody');
+            tbody.innerHTML = '';
+
+            books.forEach(book => appendBookRow(book));
+
+            document.getElementById('bookTableTitle').textContent = `Books — ${subjectName}`;
+            document.getElementById('bookSection').style.display = 'block';
+        }
+
+        function appendBookRow(book) {
+            const tbody = document.getElementById('bookTableBody');
+            const row = document.createElement('tr');
+            row.setAttribute('data-id', book.id);
+            row.innerHTML = `
+                <td>${book.name}</td>
+                <td>${book.publication}</td>
+                <td>Rs. ${parseFloat(book.price).toFixed(2)}</td>
+                <td>
+                    <button class="btn btn-warning btn-sm" onclick="openEditModal(${book.id}, '${book.name}', '${book.publication}', ${book.price})">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteBook(${book.id})">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        function openAddModal() {
+            document.getElementById('overlayTitle').textContent = 'Add Book';
+            document.getElementById('bookId').value = '';
+            document.getElementById('bookName').value = '';
+            document.getElementById('bookPublication').value = '';
+            document.getElementById('bookPrice').value = '';
+            const overlay = document.getElementById('bookOverlay');
+            overlay.style.display = 'flex';
+        }
+
+        function openEditModal(id, name, publication, price) {
+            document.getElementById('overlayTitle').textContent = 'Edit Book';
+            document.getElementById('bookId').value = id;
+            document.getElementById('bookName').value = name;
+            document.getElementById('bookPublication').value = publication;
+            document.getElementById('bookPrice').value = price;
+            const overlay = document.getElementById('bookOverlay');
+            overlay.style.display = 'flex';
+        }
+
+        function closeOverlay() {
+            document.getElementById('bookOverlay').style.display = 'none';
+        }
+
+        async function saveBook() {
+            const id = document.getElementById('bookId').value;
+            const body = {
+                name: document.getElementById('bookName').value,
+                publication: document.getElementById('bookPublication').value,
+                price: parseFloat(document.getElementById('bookPrice').value)
+            };
+
+            if (id) {
+                // Edit
+                body.id = parseInt(id);
+                await fetch('/Library/UpdateBook', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                // Update row in place
+                const row = document.querySelector(`tr[data-id='${id}']`);
+                row.cells[0].textContent = body.name;
+                row.cells[1].textContent = body.publication;
+                row.cells[2].textContent = `Rs. ${body.price.toFixed(2)}`;
+            } else {
+                // Add
+               const response = await fetch(`/Library/AddBook?subjectId=${currentSubjectId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+                const newBook = await response.json();
+                appendBookRow(newBook);
+            }
+
+            bookModal.hide();
+        }
+
+        async function deleteBook(id) {
+            if (!confirm('Delete this book?')) return;
+
+            await fetch('/Library/DeleteBook', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(id)
+            });
+
+            document.querySelector(`tr[data-id='${id}']`).remove();
+        }
+
+        // Helpers
+        async function fetchJson(url) {
+            const res = await fetch(url);
+            return await res.json();
+        }
+
+        function populateDropdown(id, items) {
+            const select = document.getElementById(id);
+            select.innerHTML = '<option value="">-- Select --</option>';
+            items.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.id;
+                opt.textContent = item.name;
+                select.appendChild(opt);
+            });
+            select.disabled = false;
+        }
+
+        function resetDropdown(id) {
+            const select = document.getElementById(id);
+            select.innerHTML = '<option value="">-- Select --</option>';
+            select.disabled = true;
+        }
+
+        function hideBookSection() {
+            document.getElementById('bookSection').style.display = 'none';
+            currentSubjectId = null;
+        }
+    </script>
+}

@@ -63,6 +63,9 @@ namespace Authentication.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<decimal>("Price")
+                        .HasColumnType("numeric");
+
                     b.Property<string>("Publication")
                         .IsRequired()
                         .HasColumnType("text");
