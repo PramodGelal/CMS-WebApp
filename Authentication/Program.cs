@@ -53,6 +53,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseDeveloperExceptionPage();
 app.UseRouting();
 app.UseStaticFiles();
 app.UseAuthentication();

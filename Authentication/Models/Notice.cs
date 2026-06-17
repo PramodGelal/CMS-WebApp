@@ -1,5 +1,4 @@
-﻿// Notice Model
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 
 namespace Authentication.Models
 {
@@ -13,11 +12,15 @@ namespace Authentication.Models
         public string? CreatedByUserId { get; set; }
         public IdentityUser? CreatedBy { get; set; }
 
-        // When it was posted
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        // Who last edited it
+        public string? UpdatedByUserId { get; set; }
+        public IdentityUser? UpdatedBy { get; set; }
 
-        public DateTime? ExpiresAt { get; set; }   
-        public string? Category { get; set; }       // e.g. "General", "Urgent"
+        // Timestamps
+        public DateOnly CreatedAt { get; set; } = DateOnly.FromDateTime(DateTime.UtcNow);
+        public DateOnly? UpdatedAt { get; set; }
+        public DateOnly? ExpiresAt { get; set; }
+        public string? Category { get; set; }
 
         // Control visibility
         public bool IsActive { get; set; } = true;

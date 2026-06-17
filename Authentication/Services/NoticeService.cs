@@ -23,9 +23,10 @@ namespace Authentication.Services
 
         public async Task<List<Notice>> GetActiveNoticesAsync()
         {
+            var today = DateOnly.FromDateTime(DateTime.UtcNow);
             return await _context.Notices
                 .Include(n => n.CreatedBy)
-                .Where(n => n.IsActive && (n.ExpiresAt == null || n.ExpiresAt >= DateTime.UtcNow))
+                .Where(n => n.IsActive && (n.ExpiresAt == null || n.ExpiresAt >= today))
                 .OrderByDescending(n => n.CreatedAt)
                 .ToListAsync();
         }
@@ -37,14 +38,22 @@ namespace Authentication.Services
                 .FirstOrDefaultAsync(n => n.Id == id);
         }
 
-        public async Task CreateNoticeAsync(Notice notice)
+        public async Task CreateNoticeAsync(Notice notice, string userId)
         {
+            notice.CreatedByUserId = userId;
+            notice.CreatedAt = DateOnly.FromDateTime(DateTime.UtcNow);
+            notice.CreatedBy = null;
+            notice.UpdatedBy = null;
             _context.Notices.Add(notice);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateNoticeAsync(Notice notice)
+        public async Task UpdateNoticeAsync(Notice notice, string userId)
         {
+            notice.UpdatedByUserId = userId;
+            notice.UpdatedAt = DateOnly.FromDateTime(DateTime.UtcNow);
+            notice.CreatedBy = null;
+            notice.UpdatedBy = null;
             _context.Notices.Update(notice);
             await _context.SaveChangesAsync();
         }

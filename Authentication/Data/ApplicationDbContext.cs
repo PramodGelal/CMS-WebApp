@@ -108,9 +108,15 @@ namespace Authentication.Data
 
             // ------------------- Notice -----------------------
             modelBuilder.Entity<Notice>()
-                .HasOne(n => n.CreatedBy)
+               .HasOne(n => n.CreatedBy)
+               .WithMany()
+               .HasForeignKey(n => n.CreatedByUserId)
+               .OnDelete(DeleteBehavior.SetNull);
+
+            modelBuilder.Entity<Notice>()
+                .HasOne(n => n.UpdatedBy)
                 .WithMany()
-                .HasForeignKey(n => n.CreatedByUserId)
+                .HasForeignKey(n => n.UpdatedByUserId)
                 .OnDelete(DeleteBehavior.SetNull);
 
             // ---------------- OPTIONAL CONFIGS ----------------
