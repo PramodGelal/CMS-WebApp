@@ -33,6 +33,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 
 //For Library
 builder.Services.AddScoped<ILibraryService, LibraryService>();
+builder.Services.AddScoped<INoticeService, NoticeService>();    //for Notice
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
