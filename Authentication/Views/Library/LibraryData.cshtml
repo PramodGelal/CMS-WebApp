@@ -1,7 +1,38 @@
 ﻿@model Authentication.ViewModels.LibraryViewModel
 
+
+<head>
+    <link rel="stylesheet" href="~/css/Sections.css/">
+    <link rel="stylesheet" href="~/css/CRUD.css" />         @*For form pop out*@
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet " href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
 <div class="container mt-4">
-    <h2>Library</h2>
+    <h1>Library</h1>
+
+    <div class="mother-div" style="margin-top: 15px;">
+
+        <div class="card">
+            <h1><i class="fa-solid fa-users"></i> Members</h1>
+            <p>Total library members: @ViewBag.TotalMembers</p>
+        </div>
+
+        <div class="card">
+            <h1><i class="fa-solid fa-book-open"></i> Subjects</h1>
+            <p>Total subjects: @ViewBag.TotalSubjects</p>
+        </div>
+
+        <div class="card">
+            <h1><i class="fa-solid fa-book"></i> Books</h1>
+            <p>Total books: @ViewBag.TotalBooks</p>
+        </div>
+
+        <div class="card">
+            <h1><i class="fa-solid fa-money-bill"></i> Value</h1>
+            <p>Total price: Rs. @ViewBag.TotalPrice</p>
+        </div>
+    </div>
 
     <!-- Cascading Dropdowns -->
     <div class="row mb-4">
@@ -53,8 +84,8 @@
     </div>
 </div>
 
-<!-- Add/Edit Modal -->
-<!-- Overlay -->
+<!-- Add/Edit overlay -->
+
 <div id="bookOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
     background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
 

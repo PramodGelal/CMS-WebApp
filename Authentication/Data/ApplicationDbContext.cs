@@ -14,6 +14,8 @@ namespace Authentication.Data
 
         //For Calendar:
         public DbSet<Events> Events { get; set; }
+
+        public DbSet<Notice> Notices { get; set; }
         public DbSet<Student> Students { get; set; }
         public DbSet<Guardian> Guardians { get; set; }
         public DbSet<Course> Courses { get; set; }
@@ -104,7 +106,18 @@ namespace Authentication.Data
                 .WithMany()
                 .HasForeignKey(s => s.UserId);
 
+            // ------------------- Notice -----------------------
+            modelBuilder.Entity<Notice>()
+               .HasOne(n => n.CreatedBy)
+               .WithMany()
+               .HasForeignKey(n => n.CreatedByUserId)
+               .OnDelete(DeleteBehavior.SetNull);
 
+            modelBuilder.Entity<Notice>()
+                .HasOne(n => n.UpdatedBy)
+                .WithMany()
+                .HasForeignKey(n => n.UpdatedByUserId)
+                .OnDelete(DeleteBehavior.SetNull);
 
             // ---------------- OPTIONAL CONFIGS ----------------
 

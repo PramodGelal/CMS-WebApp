@@ -1,0 +1,209 @@
+﻿@model List<Authentication.Models.Notice>
+@{
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/Sections.css/" />
+    <link rel="stylesheet" href="~/css/CRUD.css" />
+    <link rel="stylesheet" href="~/css/Dashboard.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<div class="container mt-4">
+    <h1>Notice Board</h1>
+
+    <div class="d-flex justify-content-between align-items-center mb-3" style="margin-top: 15px;">
+        <span>Total Notices: @Model.Count</span>
+        <button class="btn btn-primary btn-sm" style=" margin-bottom: 10px;" onclick="openAddOverlay()">+ Add Notice</button>
+    </div>
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Content</th>
+                <th>Expires At</th>
+                <th>Active</th>
+                <th>Created By</th>
+                <th>Created At</th>
+                <th>Updated By</th>
+                <th>Updated At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="noticeTableBody">
+            @foreach (var notice in Model)
+            {
+                <tr data-id="@notice.Id">
+                    <td>@notice.Title</td>
+                    <td>@notice.Category</td>
+                    <td>@notice.Content</td>
+                    <td>@(notice.ExpiresAt.HasValue ? notice.ExpiresAt.Value.ToString("yyyy-MM-dd") : "—")</td>
+                    <td>@(notice.IsActive ? "Yes" : "No")</td>
+                    <td>@(notice.CreatedBy?.UserName ?? "—")</td>
+                    <td>@notice.CreatedAt.ToString("yyyy-MM-dd")</td>
+                    <td>@(notice.UpdatedBy?.UserName ?? "—")</td>
+                    <td>@(notice.UpdatedAt.HasValue ? notice.UpdatedAt.Value.ToString("yyyy-MM-dd") : "—")</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm"
+                                onclick="openEditOverlay(@notice.Id, '@notice.Title', '@notice.Category', '@notice.Content', '@(notice.ExpiresAt.HasValue ? notice.ExpiresAt.Value.ToString("yyyy-MM-dd") : "")', @notice.IsActive.ToString().ToLower())">
+                            Edit
+                        </button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteNotice(@notice.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Add/Edit Overlay -->
+<div id="noticeOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+    background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+
+    <div style="background:white; padding:2rem; border-radius:8px; width:480px; box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 id="overlayTitle" class="mb-0">Add Notice</h5>
+            <button onclick="closeOverlay()" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">&times;</button>
+        </div>
+
+        <input type="hidden" id="noticeId" />
+
+        <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" id="noticeTitle" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select id="noticeCategory" class="form-select">
+                <option value="">-- Select Category --</option>
+                <option value="General">General</option>
+                <option value="Urgent">Urgent</option>
+                <option value="Event">Event</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea id="noticeContent" class="form-control" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Expires At</label>
+            <input type="date" id="noticeExpiresAt" class="form-control" />
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" id="noticeIsActive" class="form-check-input" checked />
+            <label class="form-check-label">Active</label>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <button class="btn btn-secondary" onclick="closeOverlay()">Cancel</button>
+            <button class="btn btn-primary" onclick="saveNotice()">Save</button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openAddOverlay() {
+            document.getElementById('overlayTitle').textContent = 'Add Notice';
+            document.getElementById('noticeId').value = '';
+            document.getElementById('noticeTitle').value = '';
+            document.getElementById('noticeCategory').value = '';
+            document.getElementById('noticeContent').value = '';
+            document.getElementById('noticeExpiresAt').value = '';
+            document.getElementById('noticeIsActive').checked = true;
+            document.getElementById('noticeOverlay').style.display = 'flex';
+        }
+
+        function openEditOverlay(id, title, category, content, expiresAt, isActive) {
+            document.getElementById('overlayTitle').textContent = 'Edit Notice';
+            document.getElementById('noticeId').value = id;
+            document.getElementById('noticeTitle').value = title;
+            document.getElementById('noticeCategory').value = category;
+            document.getElementById('noticeContent').value = content;
+            document.getElementById('noticeExpiresAt').value = expiresAt;
+            document.getElementById('noticeIsActive').checked = isActive;
+            document.getElementById('noticeOverlay').style.display = 'flex';
+        }
+
+        function closeOverlay() {
+            document.getElementById('noticeOverlay').style.display = 'none';
+        }
+
+        async function saveNotice() {
+            const id = document.getElementById('noticeId').value;
+            const body = {
+                title: document.getElementById('noticeTitle').value,
+                category: document.getElementById('noticeCategory').value,
+                content: document.getElementById('noticeContent').value,
+                expiresAt: document.getElementById('noticeExpiresAt').value || null,
+                isActive: document.getElementById('noticeIsActive').checked
+            };
+
+            if (id) {
+                body.id = parseInt(id);
+                await fetch('/Notice/Update', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+
+                // Update row in place
+                const row = document.querySelector(`tr[data-id='${id}']`);
+                row.cells[0].textContent = body.title;
+                row.cells[1].textContent = body.category;
+                row.cells[2].textContent = body.content;
+                row.cells[3].textContent = body.expiresAt ?? '—';
+                row.cells[4].textContent = body.isActive ? 'Yes' : 'No';
+            } else {
+                const response = await fetch('/Notice/Create', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                const newNotice = await response.json();
+                appendNoticeRow(newNotice);
+            }
+
+            closeOverlay();
+        }
+
+        function appendNoticeRow(notice) {
+            const tbody = document.getElementById('noticeTableBody');
+            const row = document.createElement('tr');
+            row.setAttribute('data-id', notice.id);
+            row.innerHTML = `
+                <td>${notice.title}</td>
+                <td>${notice.category ?? '—'}</td>
+                <td>${notice.content}</td>
+                <td>${notice.expiresAt ?? '—'}</td>
+                <td>${notice.isActive ? 'Yes' : 'No'}</td>
+                <td>${notice.createdByName ?? '—'}</td>
+                <td>${notice.createdAt}</td>
+                <td>—</td>
+                <td>—</td>
+                <td>
+                    <button class="btn btn-warning btn-sm"
+                        onclick="openEditOverlay(${notice.id}, '${notice.title}', '${notice.category}', '${notice.content}', '${notice.expiresAt ?? ''}', ${notice.isActive})">
+                        Edit
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteNotice(${notice.id})">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        }
+
+        async function deleteNotice(id) {
+            if (!confirm('Delete this notice?')) return;
+
+            await fetch('/Notice/Delete', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(id)
+            });
+
+            document.querySelector(`tr[data-id='${id}']`).remove();
+        }
+    </script>
+}

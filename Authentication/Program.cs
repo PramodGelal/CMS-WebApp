@@ -33,6 +33,7 @@ builder.Services.AddScoped<IUserService, UserService>();
 
 //For Library
 builder.Services.AddScoped<ILibraryService, LibraryService>();
+builder.Services.AddScoped<INoticeService, NoticeService>();    //for Notice
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()
@@ -52,6 +53,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseDeveloperExceptionPage();
 app.UseRouting();
 app.UseStaticFiles();
 app.UseAuthentication();
