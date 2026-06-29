@@ -2,6 +2,7 @@ using Authentication.Data;
 using Authentication.Services;
 using Authentication.Services.Account;
 using Authentication.Services.Admin;
+using Authentication.Services.Agent;
 using Authentication.Services.LibraryServices;
 using Authentication.Services.StudentServices;
 using Microsoft.AspNetCore.Identity;
@@ -34,6 +35,12 @@ builder.Services.AddScoped<IUserService, UserService>();
 //For Library
 builder.Services.AddScoped<ILibraryService, LibraryService>();
 builder.Services.AddScoped<INoticeService, NoticeService>();    //for Notice
+
+// SQL AI Agent Services
+builder.Services.AddHttpClient<SqlAgentService>();  // HttpClient for Groq API calls
+builder.Services.AddScoped<SchemaService>();         // reads DB schema
+builder.Services.AddScoped<SqlValidatorService>();   // validates SQL safety
+builder.Services.AddScoped<SqlQueryService>();       // executes queries
 
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()

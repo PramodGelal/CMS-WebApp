@@ -16,11 +16,6 @@ namespace Authentication.Controllers
             _userManager = userManager;
         }
 
-        public async Task<IActionResult> NoticeView()
-        {
-            var notices = await _noticeService.GetAllNoticesAsync();
-            return View(notices);
-        }
 
         [HttpPost]
         [HttpPost]
@@ -68,6 +63,13 @@ namespace Authentication.Controllers
         {
             await _noticeService.DeleteNoticeAsync(id);
             return Json(new { success = true });
+        }
+
+        //View 
+        public async Task<IActionResult> NoticeView()
+        {
+            var notices = await _noticeService.GetAllNoticesAsync();
+            return View(notices);
         }
     }
 }
