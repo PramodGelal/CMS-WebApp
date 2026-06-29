@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "AI Database Assistant";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/AgentStyle.css" />
+</head>
+
+<div class="agent-container">
+    <div class="agent-header">
+        <h2>🤖 AI Database Assistant</h2>
+        <p>Ask anything about the database in plain English.</p>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message bot-message">
+            <span>Hello! Ask me anything about the database. For example: <em>"How many students are enrolled?"</em></span>
+        </div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="questionInput" placeholder="Ask a question..." autocomplete="off" />
+        <button id="askBtn" onclick="askQuestion()">Ask</button>
+    </div>
+</div>
+
+
+
+
+<!-- Java Script Code: -->
+<script>
+    const chatBox = document.getElementById('chatBox');
+    const input = document.getElementById('questionInput');
+    const btn = document.getElementById('askBtn');
+
+    // Allow Enter key to submit
+    input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') askQuestion();
+    });
+
+    function appendMessage(html, type) {
+        const div = document.createElement('div');
+        div.className = `message ${type}`;
+        div.innerHTML = html;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        return div;
+    }
+
+    function buildTable(columns, rows) {
+        if (rows.length === 0) return '<em>No results found.</em>';
+
+        let html = '<div class="result-table-wrapper"><table class="result-table"><thead><tr>';
+        columns.forEach(col => html += `<th>${col}</th>`);
+        html += '</tr></thead><tbody>';
+
+        rows.forEach(row => {
+            html += '<tr>';
+            columns.forEach(col => {
+                const val = row[col] ?? '<span style="color:#aaa">null</span>';
+                html += `<td>${val}</td>`;
+            });
+            html += '</tr>';
+        });
+
+        html += '</tbody></table></div>';
+        return html;
+    }
+
+    async function askQuestion() {
+        const question = input.value.trim();
+        if (!question) return;
+
+        input.value = '';
+        btn.disabled = true;
+
+        // Show user message
+        appendMessage(question, 'user-message');
+
+        // Show thinking indicator
+        const thinking = appendMessage('Thinking...', 'thinking');
+
+        try {
+            const response = await fetch('/api/agent/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question })
+            });
+
+            const data = await response.json();
+            thinking.remove();
+
+            if (!response.ok) {
+                appendMessage(`❌ ${data.error}`, 'error-message');
+                return;
+            }
+
+            // Build response with SQL + table
+            const table = buildTable(data.columns, data.rows);
+            const html = `
+                ${table}
+                <div class="row-count">✅ ${data.totalRows} row(s) returned</div>
+                <div class="sql-block">${data.generatedSql}</div>
+            `;
+
+            appendMessage(html, 'bot-message');
+
+        } catch (err) {
+            thinking.remove();
+            appendMessage('❌ Something went wrong. Please try again.', 'error-message');
+        } finally {
+            btn.disabled = false;
+            input.focus();
+        }
+    }
+</script>
