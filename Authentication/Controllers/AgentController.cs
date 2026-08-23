@@ -9,21 +9,21 @@ namespace Authentication.Controllers
         private readonly SqlValidatorService _sqlValidatorService;
         private readonly SqlQueryService _sqlQueryService;
 
-        public AgentController(
-            SqlAgentService sqlAgentService,
-            SqlValidatorService sqlValidatorService,
-            SqlQueryService sqlQueryService)
+        //Constructor DI
+        public AgentController( SqlAgentService a, SqlValidatorService b, SqlQueryService c)
         {
-            _sqlAgentService = sqlAgentService;
-            _sqlValidatorService = sqlValidatorService;
-            _sqlQueryService = sqlQueryService;
+            _sqlAgentService = a;
+            _sqlValidatorService = b;
+            _sqlQueryService = c;
         }
 
+        //View Page
         public IActionResult Index()
         {
             return View("/Views/Agent/AgentView.cshtml");
         }
 
+        // API Endpoint that is called by JS(from view page)
         [HttpPost]
         [Route("api/agent/ask")]
         public async Task<IActionResult> Ask([FromBody] AskRequest request)

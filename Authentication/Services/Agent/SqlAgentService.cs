@@ -9,6 +9,7 @@ namespace Authentication.Services.Agent
         private readonly SchemaService _schemaService;
         private readonly string _apiKey;
 
+
         public SqlAgentService(HttpClient httpClient, SchemaService schemaService, IConfiguration configuration)
         {
             _httpClient = httpClient;
@@ -34,6 +35,8 @@ namespace Authentication.Services.Agent
                 - Use correct PostgreSQL syntax.
                 - Table and column names are case-sensitive in PostgreSQL. You MUST quote every table and column name with double quotes exactly as shown in the schema. Example: SELECT "StudentId", "FullName" FROM "Students"
                 - If the question cannot be answered with the given schema, reply with exactly: UNABLE_TO_GENERATE
+                - If  a user searches for soemthing in all lower case , for example ; Name , try converting the first letter to uppercase 
+                - Make sure you don't provide details like passwords ....
                 
                 Database schema:
                 {schema}
